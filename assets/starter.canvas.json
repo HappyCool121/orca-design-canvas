@@ -1,0 +1,33 @@
+{
+  "id": "__new__",
+  "name": "Untitled Design Board",
+  "nextPinNumber": 1,
+  "nodes": [],
+  "groups": [],
+  "threads": [],
+  "focus": {
+    "nodeIds": [],
+    "groupIds": [],
+    "note": "",
+    "updatedAt": "2026-01-01T00:00:00.000Z"
+  },
+  "focusSessions": [
+    {
+      "id": "default",
+      "name": "Default",
+      "color": "amber",
+      "nodeIds": [],
+      "groupIds": [],
+      "note": "",
+      "restrictionMode": "unrestricted",
+      "allowCreate": true,
+      "exclusiveWriteLock": false,
+      "assignedAgent": null,
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z"
+    }
+  ],
+  "activeFocusSessionId": "default",
+  "currentVersion": 1,
+  "updatedAt": "2026-01-01T00:00:00.000Z"
+}

@@ -1,0 +1,180 @@
+{
+  "manifestVersion": 2,
+  "execution": "trusted-worker",
+  "id": "design-canvas",
+  "name": "Design Canvas",
+  "version": "0.2.0",
+  "description": "Collaborative infinite design canvas for humans and Orca coding agents with spatial comment pins, live website previews, Focus Sessions, version history, and auto-wired MCP.",
+  "license": "MIT",
+  "icon": "assets/icon.png",
+  "engines": {
+    "orca": ">=1.4.291"
+  },
+  "pluginApi": 1,
+  "main": "dist/worker.mjs",
+  "capabilities": [
+    { "kind": "workspace:read" },
+    { "kind": "workspace:write" },
+    { "kind": "agent:read" },
+    { "kind": "agent:launch" },
+    { "kind": "terminal:send" },
+    { "kind": "storage:own" },
+    { "kind": "settings:own" },
+    { "kind": "notifications:show" }
+  ],
+  "contributes": {
+    "customEditors": [
+      {
+        "id": "design-canvas-editor",
+        "title": "Design Canvas",
+        "icon": "assets/icon.png",
+        "extensions": [".canvas.json"],
+        "entry": "editor/index.html",
+        "priority": "default",
+        "frame": "isolated"
+      }
+    ],
+    "newFiles": [
+      {
+        "id": "new-design-canvas",
+        "title": "Design Canvas",
+        "extension": ".canvas.json",
+        "template": "assets/starter.canvas.json",
+        "icon": "assets/icon.png"
+      }
+    ],
+    "panels": [
+      {
+        "id": "design-canvas-hub",
+        "title": "Design Canvas",
+        "icon": "layers",
+        "entry": "panel/index.html",
+        "ui": "html",
+        "whenHidden": "keep"
+      }
+    ],
+    "statusBarItems": [
+      {
+        "id": "design-canvas-status",
+        "text": "Canvas",
+        "icon": "layers",
+        "tooltip": "Open Design Canvas for the active workspace",
+        "command": "canvas.openBoard"
+      }
+    ],
+    "mcpServers": [
+      {
+        "name": "design-canvas",
+        "url": "http://127.0.0.1:4310/mcp"
+      }
+    ],
+    "events": [
+      { "on": "workspace.changed" },
+      { "on": "agent.status.changed" }
+    ],
+    "hooks": [
+      { "event": "agent.launch.before", "onError": "pass" }
+    ],
+    "commands": [
+      {
+        "id": "canvas.openBoard",
+        "title": "Design Canvas: Open Workspace Board",
+        "when": "workspace"
+      },
+      {
+        "id": "canvas.openInBrowser",
+        "title": "Design Canvas: Open Live Browser Mode",
+        "when": "workspace"
+      },
+      {
+        "id": "canvas.openInEditor",
+        "title": "Design Canvas: Open in Native Editor Tab",
+        "when": "workspace"
+      },
+      {
+        "id": "canvas.newBoard",
+        "title": "Design Canvas: Create New Board",
+        "when": "workspace"
+      },
+      {
+        "id": "canvas.launchAgentOnFocus",
+        "title": "Design Canvas: Launch Agent on Active Focus Session",
+        "when": "workspace"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "canvas.openBoard",
+        "key": "Mod+Shift+D",
+        "when": "workspace"
+      }
+    ],
+    "settings": [
+      {
+        "key": "port",
+        "title": "Local Server & MCP Port",
+        "type": "integer",
+        "default": 4310,
+        "minimum": 1024,
+        "maximum": 65535,
+        "description": "Loopback port for the embedded server and MCP endpoint (restart plugin after changing)."
+      },
+      {
+        "key": "defaultOpenMode",
+        "title": "Default Open Mode",
+        "type": "string",
+        "default": "embedded-browser",
+        "enum": ["embedded-browser", "custom-editor"],
+        "enumLabels": [
+          "Orca Embedded Browser (Live localhost previews)",
+          "Native Editor Tab (.canvas.json)"
+        ],
+        "description": "How clicking the status bar or running Open Workspace Board displays Canvas."
+      },
+      {
+        "key": "defaultAgent",
+        "title": "Default Agent for Focus Launch",
+        "type": "string",
+        "default": "claude",
+        "enum": ["claude", "codex", "gemini", "opencode", "antigravity"],
+        "enumLabels": ["Claude Code", "Codex", "Gemini", "OpenCode", "Antigravity"]
+      },
+      {
+        "key": "workspaceBoardPath",
+        "title": "Default Workspace Board File",
+        "type": "string",
+        "default": ".orca/design.canvas.json",
+        "description": "Relative path created when opening a workspace's default board in the editor."
+      },
+      {
+        "key": "autoExcludeWorkspaceBoard",
+        "title": "Git-Exclude Default Workspace Board",
+        "type": "boolean",
+        "default": true,
+        "description": "Adds the default workspace board path to .git/info/exclude so it does not dirty git status."
+      },
+      {
+        "key": "notifyOnAgentActivity",
+        "title": "Notify on Agent Canvas Updates",
+        "type": "boolean",
+        "default": true,
+        "description": "Show an Orca notification when an agent drops a comment pin or updates a preview."
+      },
+      {
+        "key": "injectAgentEnv",
+        "title": "Auto-Bind Agent Workspace Board",
+        "type": "boolean",
+        "default": true,
+        "description": "Sets DESIGN_CANVAS_BOARD env var on newly launched Orca agents via agent.launch.before hook."
+      },
+      {
+        "key": "themeMode",
+        "title": "Canvas Theme",
+        "type": "string",
+        "default": "orca",
+        "enum": ["orca", "light", "dark"],
+        "enumLabels": ["Follow Orca Theme", "Light", "Dark"]
+      }
+    ]
+  }
+}
