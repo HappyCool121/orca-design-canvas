@@ -3,7 +3,7 @@
   "execution": "trusted-worker",
   "id": "design-canvas",
   "name": "Design Canvas",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "Collaborative infinite design canvas for humans and Orca coding agents with spatial comment pins, live website previews, Focus Sessions, version history, and auto-wired MCP.",
   "license": "MIT",
   "icon": "assets/icon.png",

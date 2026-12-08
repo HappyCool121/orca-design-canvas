@@ -527,7 +527,7 @@ var require_has_flag = __commonJS({
 var require_supports_color = __commonJS({
   "node_modules/.pnpm/supports-color@8.1.1/node_modules/supports-color/index.js"(exports, module) {
     "use strict";
-    var os5 = __require("os");
+    var os6 = __require("os");
     var tty = __require("tty");
     var hasFlag = require_has_flag();
     var { env } = process;
@@ -584,7 +584,7 @@ var require_supports_color = __commonJS({
         return min;
       }
       if (process.platform === "win32") {
-        const osRelease = os5.release().split(".");
+        const osRelease = os6.release().split(".");
         if (Number(osRelease[0]) >= 10 && Number(osRelease[2]) >= 10586) {
           return Number(osRelease[2]) >= 14931 ? 3 : 2;
         }
@@ -15376,11 +15376,11 @@ var require_mime_types = __commonJS({
       }
       return exts[0];
     }
-    function lookup(path10) {
-      if (!path10 || typeof path10 !== "string") {
+    function lookup(path12) {
+      if (!path12 || typeof path12 !== "string") {
         return false;
       }
-      var extension3 = extname("x." + path10).toLowerCase().slice(1);
+      var extension3 = extname("x." + path12).toLowerCase().slice(1);
       if (!extension3) {
         return false;
       }
@@ -19514,13 +19514,13 @@ var require_view = __commonJS({
   "node_modules/.pnpm/express@5.3.0/node_modules/express/lib/view.js"(exports, module) {
     "use strict";
     var debug = require_src()("express:view");
-    var path10 = __require("node:path");
-    var fs12 = __require("node:fs");
-    var dirname = path10.dirname;
-    var basename = path10.basename;
-    var extname = path10.extname;
-    var join = path10.join;
-    var resolve = path10.resolve;
+    var path12 = __require("node:path");
+    var fs11 = __require("node:fs");
+    var dirname = path12.dirname;
+    var basename = path12.basename;
+    var extname = path12.extname;
+    var join = path12.join;
+    var resolve = path12.resolve;
     module.exports = View;
     function View(name, options) {
       var opts = options || {};
@@ -19549,17 +19549,17 @@ var require_view = __commonJS({
       this.path = this.lookup(fileName);
     }
     View.prototype.lookup = function lookup(name) {
-      var path11;
+      var path13;
       var roots = [].concat(this.root);
       debug('lookup "%s"', name);
-      for (var i = 0; i < roots.length && !path11; i++) {
+      for (var i = 0; i < roots.length && !path13; i++) {
         var root = roots[i];
         var loc = resolve(root, name);
         var dir = dirname(loc);
         var file = basename(loc);
-        path11 = this.resolve(dir, file);
+        path13 = this.resolve(dir, file);
       }
-      return path11;
+      return path13;
     };
     View.prototype.render = function render(options, callback) {
       var sync = true;
@@ -19581,21 +19581,21 @@ var require_view = __commonJS({
     };
     View.prototype.resolve = function resolve2(dir, file) {
       var ext = this.ext;
-      var path11 = join(dir, file);
-      var stat = tryStat(path11);
+      var path13 = join(dir, file);
+      var stat = tryStat(path13);
       if (stat && stat.isFile()) {
-        return path11;
+        return path13;
       }
-      path11 = join(dir, basename(file, ext), "index" + ext);
-      stat = tryStat(path11);
+      path13 = join(dir, basename(file, ext), "index" + ext);
+      stat = tryStat(path13);
       if (stat && stat.isFile()) {
-        return path11;
+        return path13;
       }
     };
-    function tryStat(path11) {
-      debug('stat "%s"', path11);
+    function tryStat(path13) {
+      debug('stat "%s"', path13);
       try {
-        return fs12.statSync(path11);
+        return fs11.statSync(path13);
       } catch (e) {
         return void 0;
       }
@@ -19608,14 +19608,14 @@ var require_etag = __commonJS({
   "node_modules/.pnpm/etag@1.8.1/node_modules/etag/index.js"(exports, module) {
     "use strict";
     module.exports = etag;
-    var crypto4 = __require("crypto");
+    var crypto7 = __require("crypto");
     var Stats = __require("fs").Stats;
     var toString = Object.prototype.toString;
     function entitytag(entity) {
       if (entity.length === 0) {
         return '"0-2jmj7l5rSw0yVb/vlWAYkK/YBwk"';
       }
-      var hash = crypto4.createHash("sha1").update(entity, "utf8").digest("base64").substring(0, 27);
+      var hash = crypto7.createHash("sha1").update(entity, "utf8").digest("base64").substring(0, 27);
       var len = typeof entity === "string" ? Buffer.byteLength(entity, "utf8") : entity.length;
       return '"' + len.toString(16) + "-" + hash + '"';
     }
@@ -20782,15 +20782,15 @@ var require_dist2 = __commonJS({
       let index = 0;
       function consumeUntil(end) {
         const output = [];
-        let path10 = "";
+        let path12 = "";
         function writePath() {
-          if (!path10)
+          if (!path12)
             return;
           output.push({
             type: "text",
-            value: encodePath(path10)
+            value: encodePath(path12)
           });
-          path10 = "";
+          path12 = "";
         }
         while (index < chars.length) {
           const value = chars[index++];
@@ -20802,7 +20802,7 @@ var require_dist2 = __commonJS({
             if (index === chars.length) {
               throw new PathError(`Unexpected end after \\ at index ${index}`, str);
             }
-            path10 += chars[index++];
+            path12 += chars[index++];
             continue;
           }
           if (value === ":" || value === "*") {
@@ -20846,7 +20846,7 @@ var require_dist2 = __commonJS({
           if (value === "}" || value === "(" || value === ")" || value === "[" || value === "]" || value === "+" || value === "?" || value === "!") {
             throw new PathError(`Unexpected ${value} at index ${index - 1}`, str);
           }
-          path10 += value;
+          path12 += value;
         }
         if (end) {
           throw new PathError(`Unexpected end at index ${index}, expected ${end}`, str);
@@ -20856,17 +20856,17 @@ var require_dist2 = __commonJS({
       }
       return new TokenData(consumeUntil(""), str);
     }
-    function compile(path10, options = {}) {
+    function compile(path12, options = {}) {
       const { encode = encodeURIComponent, delimiter = DEFAULT_DELIMITER } = options;
-      const data = typeof path10 === "object" ? path10 : parse3(path10, options);
+      const data = typeof path12 === "object" ? path12 : parse3(path12, options);
       const fn = tokensToFunction(data.tokens, delimiter, encode);
-      return function path11(params = {}) {
+      return function path13(params = {}) {
         const missing = [];
-        const path12 = fn(params, missing);
+        const path14 = fn(params, missing);
         if (missing.length) {
           throw new TypeError(`Missing parameters: ${missing.join(", ")}`);
         }
-        return path12;
+        return path14;
       };
     }
     function tokensToFunction(tokens, delimiter, encode) {
@@ -20928,9 +20928,9 @@ var require_dist2 = __commonJS({
         return encodeValue(value);
       };
     }
-    function match(path10, options = {}) {
+    function match(path12, options = {}) {
       const { decode = decodeURIComponent, delimiter = DEFAULT_DELIMITER } = options;
-      const { regexp, keys } = pathToRegexp(path10, options);
+      const { regexp, keys } = pathToRegexp(path12, options);
       const decoders = keys.map((key) => {
         if (decode === false)
           return NOOP_VALUE;
@@ -20942,7 +20942,7 @@ var require_dist2 = __commonJS({
         const m = regexp.exec(input);
         if (!m)
           return false;
-        const path11 = m[0];
+        const path13 = m[0];
         const params = /* @__PURE__ */ Object.create(null);
         for (let i = 1; i < m.length; i++) {
           if (m[i] === void 0)
@@ -20951,21 +20951,21 @@ var require_dist2 = __commonJS({
           const decoder = decoders[i - 1];
           params[key.name] = decoder(m[i]);
         }
-        return { path: path11, params };
+        return { path: path13, params };
       };
     }
-    function pathToRegexp(path10, options = {}) {
+    function pathToRegexp(path12, options = {}) {
       const { delimiter = DEFAULT_DELIMITER, end = true, sensitive = false, trailing = true } = options;
       const keys = [];
       let source = "";
       let combinations = 0;
-      function process2(path11) {
-        if (Array.isArray(path11)) {
-          for (const p of path11)
+      function process2(path13) {
+        if (Array.isArray(path13)) {
+          for (const p of path13)
             process2(p);
           return;
         }
-        const data = typeof path11 === "object" ? path11 : parse3(path11, options);
+        const data = typeof path13 === "object" ? path13 : parse3(path13, options);
         flatten(data.tokens, 0, [], (tokens) => {
           if (combinations >= 256) {
             throw new PathError("Too many path combinations", data.originalPath);
@@ -20976,7 +20976,7 @@ var require_dist2 = __commonJS({
           combinations++;
         });
       }
-      process2(path10);
+      process2(path12);
       let pattern = `^(?:${source})`;
       if (trailing)
         pattern += "(?:" + escape2(delimiter) + "$)?";
@@ -21242,16 +21242,16 @@ var require_layer = __commonJS({
     var TRAILING_SLASH_REGEXP = /\/+$/;
     var MATCHING_GROUP_REGEXP = /\((?:\?<(.*?)>)?(?!\?)/g;
     module.exports = Layer;
-    function Layer(path10, options, fn) {
+    function Layer(path12, options, fn) {
       if (!(this instanceof Layer)) {
-        return new Layer(path10, options, fn);
+        return new Layer(path12, options, fn);
       }
-      debug("new %o", path10);
+      debug("new %o", path12);
       const opts = options || {};
       this.handle = fn;
       this.name = fn.name || "<anonymous>";
-      this.rawPath = Array.isArray(path10) ? path10.flat(Infinity) : path10;
-      this.slash = path10 === "/" && opts.end === false;
+      this.rawPath = Array.isArray(path12) ? path12.flat(Infinity) : path12;
+      this.slash = path12 === "/" && opts.end === false;
       function matcher(_path) {
         if (_path instanceof RegExp) {
           const keys = [];
@@ -21290,7 +21290,7 @@ var require_layer = __commonJS({
           decode: decodeParam
         });
       }
-      this.matchers = Array.isArray(this.rawPath) ? this.rawPath.map(matcher) : [matcher(path10)];
+      this.matchers = Array.isArray(this.rawPath) ? this.rawPath.map(matcher) : [matcher(path12)];
     }
     Layer.prototype.handleError = function handleError2(error2, req, res, next) {
       const fn = this.handle;
@@ -21401,15 +21401,15 @@ var require_layer = __commonJS({
         return ret;
       }
     }
-    Layer.prototype.match = function match(path10) {
+    Layer.prototype.match = function match(path12) {
       let match2;
       let i = 0;
-      if (path10 != null) {
+      if (path12 != null) {
         if (this.slash) {
           return { params: {}, path: "", keys: [], pattern: this.rawPath };
         }
         while (!match2 && i < this.matchers.length) {
-          match2 = this.matchers[i](path10);
+          match2 = this.matchers[i](path12);
           i++;
         }
       }
@@ -21437,13 +21437,13 @@ var require_layer = __commonJS({
         throw err;
       }
     }
-    function loosen(path10) {
-      if (path10 instanceof RegExp || path10 === "/") {
-        return path10;
+    function loosen(path12) {
+      if (path12 instanceof RegExp || path12 === "/") {
+        return path12;
       }
-      return Array.isArray(path10) ? path10.map(function(p) {
+      return Array.isArray(path12) ? path12.map(function(p) {
         return loosen(p);
-      }) : String(path10).replace(TRAILING_SLASH_REGEXP, "");
+      }) : String(path12).replace(TRAILING_SLASH_REGEXP, "");
     }
   }
 });
@@ -21459,9 +21459,9 @@ var require_route = __commonJS({
     var flatten = Array.prototype.flat;
     var methods = METHODS.map((method) => method.toLowerCase());
     module.exports = Route;
-    function Route(path10) {
-      debug("new %o", path10);
-      this.path = path10;
+    function Route(path12) {
+      debug("new %o", path12);
+      this.path = path12;
       this.stack = [];
       this.methods = /* @__PURE__ */ Object.create(null);
     }
@@ -21680,8 +21680,8 @@ var require_router = __commonJS({
         if (++sync > 100) {
           return setImmediate(next, err);
         }
-        const path10 = getPathname(req);
-        if (path10 == null) {
+        const path12 = getPathname(req);
+        if (path12 == null) {
           return done(layerError);
         }
         let layer;
@@ -21691,7 +21691,7 @@ var require_router = __commonJS({
           layer = stack[idx++];
           route = layer.route;
           try {
-            match = layer.match(path10);
+            match = layer.match(path12);
           } catch (err2) {
             recordError(req, err2);
             layerError = layerError || err2;
@@ -21730,18 +21730,18 @@ var require_router = __commonJS({
           } else if (route) {
             layer.handleRequest(req, res, next);
           } else {
-            trimPrefix(layer, layerError, match.path, path10);
+            trimPrefix(layer, layerError, match.path, path12);
           }
           sync = 0;
         });
       }
-      function trimPrefix(layer, layerError, layerPath, path10) {
+      function trimPrefix(layer, layerError, layerPath, path12) {
         if (layerPath.length !== 0) {
-          if (layerPath !== path10.substring(0, layerPath.length)) {
+          if (layerPath !== path12.substring(0, layerPath.length)) {
             next(layerError);
             return;
           }
-          const c = path10[layerPath.length];
+          const c = path12[layerPath.length];
           if (c && c !== "/") {
             next(layerError);
             return;
@@ -21765,7 +21765,7 @@ var require_router = __commonJS({
     };
     Router.prototype.use = function use(handler) {
       let offset = 0;
-      let path10 = "/";
+      let path12 = "/";
       if (typeof handler !== "function") {
         let arg = handler;
         while (Array.isArray(arg) && arg.length !== 0) {
@@ -21773,7 +21773,7 @@ var require_router = __commonJS({
         }
         if (typeof arg !== "function") {
           offset = 1;
-          path10 = handler;
+          path12 = handler;
         }
       }
       const callbacks = flatten.call(slice.call(arguments, offset), Infinity);
@@ -21785,8 +21785,8 @@ var require_router = __commonJS({
         if (typeof fn !== "function") {
           throw new TypeError("argument handler must be a function");
         }
-        debug("use %o %s", path10, fn.name || "<anonymous>");
-        const layer = new Layer(path10, {
+        debug("use %o %s", path12, fn.name || "<anonymous>");
+        const layer = new Layer(path12, {
           sensitive: this.caseSensitive,
           strict: false,
           end: false
@@ -21796,9 +21796,9 @@ var require_router = __commonJS({
       }
       return this;
     };
-    Router.prototype.route = function route(path10) {
-      const route2 = new Route(path10);
-      const layer = new Layer(path10, {
+    Router.prototype.route = function route(path12) {
+      const route2 = new Route(path12);
+      const layer = new Layer(path12, {
         sensitive: this.caseSensitive,
         strict: this.strict,
         end: true
@@ -21820,8 +21820,8 @@ var require_router = __commonJS({
         }
         const methods2 = route ? route._methods(true) : void 0;
         if (Array.isArray(layer.rawPath)) {
-          for (const path10 of layer.rawPath) {
-            routes.push({ path: path10, methods: methods2 && methods2.slice(), router });
+          for (const path12 of layer.rawPath) {
+            routes.push({ path: path12, methods: methods2 && methods2.slice(), router });
           }
         } else {
           routes.push({ path: layer.rawPath, methods: methods2, router });
@@ -21830,8 +21830,8 @@ var require_router = __commonJS({
       return routes;
     };
     methods.concat("all").forEach(function(method) {
-      Router.prototype[method] = function(path10) {
-        const route = this.route(path10);
+      Router.prototype[method] = function(path12) {
+        const route = this.route(path12);
         route[method].apply(route, slice.call(arguments, 1));
         return this;
       };
@@ -22081,7 +22081,7 @@ var require_application = __commonJS({
     };
     app.use = function use(fn) {
       var offset = 0;
-      var path10 = "/";
+      var path12 = "/";
       if (typeof fn !== "function") {
         var arg = fn;
         while (Array.isArray(arg) && arg.length !== 0) {
@@ -22089,7 +22089,7 @@ var require_application = __commonJS({
         }
         if (typeof arg !== "function") {
           offset = 1;
-          path10 = fn;
+          path12 = fn;
         }
       }
       var fns = flatten.call(slice.call(arguments, offset), Infinity);
@@ -22099,12 +22099,12 @@ var require_application = __commonJS({
       var router = this.router;
       fns.forEach(function(fn2) {
         if (!fn2 || !fn2.handle || !fn2.set) {
-          return router.use(path10, fn2);
+          return router.use(path12, fn2);
         }
-        debug(".use app under %s", path10);
-        fn2.mountpath = path10;
+        debug(".use app under %s", path12);
+        fn2.mountpath = path12;
         fn2.parent = this;
-        router.use(path10, function mounted_app(req, res, next) {
+        router.use(path12, function mounted_app(req, res, next) {
           var orig = req.app;
           fn2.handle(req, res, function(err) {
             Object.setPrototypeOf(req, orig.request);
@@ -22116,8 +22116,8 @@ var require_application = __commonJS({
       }, this);
       return this;
     };
-    app.route = function route(path10) {
-      return this.router.route(path10);
+    app.route = function route(path12) {
+      return this.router.route(path12);
     };
     app.engine = function engine(ext, fn) {
       if (typeof fn !== "function") {
@@ -22160,7 +22160,7 @@ var require_application = __commonJS({
       }
       return this;
     };
-    app.path = function path10() {
+    app.path = function path12() {
       return this.parent ? this.parent.path() + this.mountpath : "";
     };
     app.enabled = function enabled(setting) {
@@ -22176,17 +22176,17 @@ var require_application = __commonJS({
       return this.set(setting, false);
     };
     methods.forEach(function(method) {
-      app[method] = function(path10) {
+      app[method] = function(path12) {
         if (method === "get" && arguments.length === 1) {
-          return this.set(path10);
+          return this.set(path12);
         }
-        var route = this.route(path10);
+        var route = this.route(path12);
         route[method].apply(route, slice.call(arguments, 1));
         return this;
       };
     });
-    app.all = function all(path10) {
-      var route = this.route(path10);
+    app.all = function all(path12) {
+      var route = this.route(path12);
       var args = slice.call(arguments, 1);
       for (var i = 0; i < methods.length; i++) {
         route[methods[i]].apply(route, args);
@@ -23032,7 +23032,7 @@ var require_request = __commonJS({
       var subdomains2 = !isIP(hostname2) ? hostname2.split(".").reverse() : [hostname2];
       return subdomains2.slice(offset);
     });
-    defineGetter(req, "path", function path10() {
+    defineGetter(req, "path", function path12() {
       return parse3(this).pathname;
     });
     defineGetter(req, "host", function host() {
@@ -23374,17 +23374,17 @@ var require_dist3 = __commonJS({
 // node_modules/.pnpm/cookie-signature@1.2.2/node_modules/cookie-signature/index.js
 var require_cookie_signature = __commonJS({
   "node_modules/.pnpm/cookie-signature@1.2.2/node_modules/cookie-signature/index.js"(exports) {
-    var crypto4 = __require("crypto");
+    var crypto7 = __require("crypto");
     exports.sign = function(val, secret) {
       if ("string" != typeof val) throw new TypeError("Cookie value must be provided as a string.");
       if (null == secret) throw new TypeError("Secret key must be provided.");
-      return val + "." + crypto4.createHmac("sha256", secret).update(val).digest("base64").replace(/\=+$/, "");
+      return val + "." + crypto7.createHmac("sha256", secret).update(val).digest("base64").replace(/\=+$/, "");
     };
     exports.unsign = function(input, secret) {
       if ("string" != typeof input) throw new TypeError("Signed cookie string must be provided.");
       if (null == secret) throw new TypeError("Secret key must be provided.");
       var tentativeValue = input.slice(0, input.lastIndexOf(".")), expectedInput = exports.sign(tentativeValue, secret), expectedBuffer = Buffer.from(expectedInput), inputBuffer = Buffer.from(input);
-      return expectedBuffer.length === inputBuffer.length && crypto4.timingSafeEqual(expectedBuffer, inputBuffer) ? tentativeValue : false;
+      return expectedBuffer.length === inputBuffer.length && crypto7.timingSafeEqual(expectedBuffer, inputBuffer) ? tentativeValue : false;
     };
   }
 });
@@ -23565,32 +23565,32 @@ var require_send = __commonJS({
     var escapeHtml = require_escape_html();
     var etag = require_etag();
     var fresh = require_fresh();
-    var fs12 = __require("fs");
+    var fs11 = __require("fs");
     var mime = require_mime_types();
     var ms = require_ms();
     var onFinished = require_on_finished();
     var parseRange = require_range_parser();
-    var path10 = __require("path");
+    var path12 = __require("path");
     var statuses = require_statuses();
     var Stream = __require("stream");
     var util2 = __require("util");
-    var extname = path10.extname;
-    var join = path10.join;
-    var normalize = path10.normalize;
-    var resolve = path10.resolve;
-    var sep = path10.sep;
+    var extname = path12.extname;
+    var join = path12.join;
+    var normalize = path12.normalize;
+    var resolve = path12.resolve;
+    var sep = path12.sep;
     var BYTES_RANGE_REGEXP = /^ *bytes=/;
     var MAX_MAXAGE = 60 * 60 * 24 * 365 * 1e3;
     var UP_PATH_REGEXP = /(?:^|[\\/])\.\.(?:[\\/]|$)/;
     module.exports = send;
-    function send(req, path11, options) {
-      return new SendStream(req, path11, options);
+    function send(req, path13, options) {
+      return new SendStream(req, path13, options);
     }
-    function SendStream(req, path11, options) {
+    function SendStream(req, path13, options) {
       Stream.call(this);
       var opts = options || {};
       this.options = opts;
-      this.path = path11;
+      this.path = path13;
       this.req = req;
       this._acceptRanges = opts.acceptRanges !== void 0 ? Boolean(opts.acceptRanges) : true;
       this._cacheControl = opts.cacheControl !== void 0 ? Boolean(opts.cacheControl) : true;
@@ -23611,7 +23611,7 @@ var require_send = __commonJS({
     util2.inherits(SendStream, Stream);
     SendStream.prototype.error = function error2(status, err) {
       if (hasListeners(this, "error")) {
-        return this.emit("error", createHttpError(status, err));
+        return this.emit("error", createHttpError2(status, err));
       }
       var res = this.res;
       var msg = statuses.message[status] || String(status);
@@ -23704,10 +23704,10 @@ var require_send = __commonJS({
       var lastModified = this.res.getHeader("Last-Modified");
       return parseHttpDate(lastModified) <= parseHttpDate(ifRange);
     };
-    SendStream.prototype.redirect = function redirect2(path11) {
+    SendStream.prototype.redirect = function redirect2(path13) {
       var res = this.res;
       if (hasListeners(this, "directory")) {
-        this.emit("directory", res, path11);
+        this.emit("directory", res, path13);
         return;
       }
       if (this.hasTrailingSlash()) {
@@ -23727,38 +23727,38 @@ var require_send = __commonJS({
     SendStream.prototype.pipe = function pipe2(res) {
       var root = this._root;
       this.res = res;
-      var path11 = decode(this.path);
-      if (path11 === -1) {
+      var path13 = decode(this.path);
+      if (path13 === -1) {
         this.error(400);
         return res;
       }
-      if (~path11.indexOf("\0")) {
+      if (~path13.indexOf("\0")) {
         this.error(400);
         return res;
       }
       var parts;
       if (root !== null) {
-        if (path11) {
-          path11 = normalize("." + sep + path11);
+        if (path13) {
+          path13 = normalize("." + sep + path13);
         }
-        if (UP_PATH_REGEXP.test(path11)) {
-          debug('malicious path "%s"', path11);
+        if (UP_PATH_REGEXP.test(path13)) {
+          debug('malicious path "%s"', path13);
           this.error(403);
           return res;
         }
-        parts = path11.split(sep);
-        path11 = normalize(join(root, path11));
+        parts = path13.split(sep);
+        path13 = normalize(join(root, path13));
       } else {
-        if (UP_PATH_REGEXP.test(path11)) {
-          debug('malicious path "%s"', path11);
+        if (UP_PATH_REGEXP.test(path13)) {
+          debug('malicious path "%s"', path13);
           this.error(403);
           return res;
         }
-        parts = normalize(path11).split(sep);
-        path11 = resolve(path11);
+        parts = normalize(path13).split(sep);
+        path13 = resolve(path13);
       }
       if (containsDotFile(parts)) {
-        debug('%s dotfile "%s"', this._dotfiles, path11);
+        debug('%s dotfile "%s"', this._dotfiles, path13);
         switch (this._dotfiles) {
           case "allow":
             break;
@@ -23772,13 +23772,13 @@ var require_send = __commonJS({
         }
       }
       if (this._index.length && this.hasTrailingSlash()) {
-        this.sendIndex(path11);
+        this.sendIndex(path13);
         return res;
       }
-      this.sendFile(path11);
+      this.sendFile(path13);
       return res;
     };
-    SendStream.prototype.send = function send2(path11, stat) {
+    SendStream.prototype.send = function send2(path13, stat) {
       var len = stat.size;
       var options = this.options;
       var opts = {};
@@ -23790,9 +23790,9 @@ var require_send = __commonJS({
         this.headersAlreadySent();
         return;
       }
-      debug('pipe "%s"', path11);
-      this.setHeader(path11, stat);
-      this.type(path11);
+      debug('pipe "%s"', path13);
+      this.setHeader(path13, stat);
+      this.type(path13);
       if (this.isConditionalGET()) {
         if (this.isPreconditionFailure()) {
           this.error(412);
@@ -23841,30 +23841,30 @@ var require_send = __commonJS({
         res.end();
         return;
       }
-      this.stream(path11, opts);
+      this.stream(path13, opts);
     };
-    SendStream.prototype.sendFile = function sendFile(path11) {
+    SendStream.prototype.sendFile = function sendFile(path13) {
       var i = 0;
       var self = this;
-      debug('stat "%s"', path11);
-      fs12.stat(path11, function onstat(err, stat) {
-        var pathEndsWithSep = path11[path11.length - 1] === sep;
-        if (err && err.code === "ENOENT" && !extname(path11) && !pathEndsWithSep) {
+      debug('stat "%s"', path13);
+      fs11.stat(path13, function onstat(err, stat) {
+        var pathEndsWithSep = path13[path13.length - 1] === sep;
+        if (err && err.code === "ENOENT" && !extname(path13) && !pathEndsWithSep) {
           return next(err);
         }
         if (err) return self.onStatError(err);
-        if (stat.isDirectory()) return self.redirect(path11);
+        if (stat.isDirectory()) return self.redirect(path13);
         if (pathEndsWithSep) return self.error(404);
-        self.emit("file", path11, stat);
-        self.send(path11, stat);
+        self.emit("file", path13, stat);
+        self.send(path13, stat);
       });
       function next(err) {
         if (self._extensions.length <= i) {
           return err ? self.onStatError(err) : self.error(404);
         }
-        var p = path11 + "." + self._extensions[i++];
+        var p = path13 + "." + self._extensions[i++];
         debug('stat "%s"', p);
-        fs12.stat(p, function(err2, stat) {
+        fs11.stat(p, function(err2, stat) {
           if (err2) return next(err2);
           if (stat.isDirectory()) return next();
           self.emit("file", p, stat);
@@ -23872,7 +23872,7 @@ var require_send = __commonJS({
         });
       }
     };
-    SendStream.prototype.sendIndex = function sendIndex(path11) {
+    SendStream.prototype.sendIndex = function sendIndex(path13) {
       var i = -1;
       var self = this;
       function next(err) {
@@ -23880,9 +23880,9 @@ var require_send = __commonJS({
           if (err) return self.onStatError(err);
           return self.error(404);
         }
-        var p = join(path11, self._index[i]);
+        var p = join(path13, self._index[i]);
         debug('stat "%s"', p);
-        fs12.stat(p, function(err2, stat) {
+        fs11.stat(p, function(err2, stat) {
           if (err2) return next(err2);
           if (stat.isDirectory()) return next();
           self.emit("file", p, stat);
@@ -23891,10 +23891,10 @@ var require_send = __commonJS({
       }
       next();
     };
-    SendStream.prototype.stream = function stream(path11, options) {
+    SendStream.prototype.stream = function stream(path13, options) {
       var self = this;
       var res = this.res;
-      var stream2 = fs12.createReadStream(path11, options);
+      var stream2 = fs11.createReadStream(path13, options);
       this.emit("stream", stream2);
       stream2.pipe(res);
       function cleanup() {
@@ -23909,17 +23909,17 @@ var require_send = __commonJS({
         self.emit("end");
       });
     };
-    SendStream.prototype.type = function type(path11) {
+    SendStream.prototype.type = function type(path13) {
       var res = this.res;
       if (res.getHeader("Content-Type")) return;
-      var ext = extname(path11);
+      var ext = extname(path13);
       var type2 = mime.contentType(ext) || "application/octet-stream";
       debug("content-type %s", type2);
       res.setHeader("Content-Type", type2);
     };
-    SendStream.prototype.setHeader = function setHeader(path11, stat) {
+    SendStream.prototype.setHeader = function setHeader(path13, stat) {
       var res = this.res;
-      this.emit("headers", res, path11, stat);
+      this.emit("headers", res, path13, stat);
       if (this._acceptRanges && !res.getHeader("Accept-Ranges")) {
         debug("accept ranges");
         res.setHeader("Accept-Ranges", "bytes");
@@ -23971,15 +23971,15 @@ var require_send = __commonJS({
     function createHtmlDocument(title, body) {
       return '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<title>' + title + "</title>\n</head>\n<body>\n<pre>" + body + "</pre>\n</body>\n</html>\n";
     }
-    function createHttpError(status, err) {
+    function createHttpError2(status, err) {
       if (!err) {
         return createError(status);
       }
       return err instanceof Error ? createError(status, err, { expose: false }) : createError(status, err);
     }
-    function decode(path11) {
+    function decode(path13) {
       try {
-        return decodeURIComponent(path11);
+        return decodeURIComponent(path13);
       } catch (err) {
         return -1;
       }
@@ -24123,7 +24123,7 @@ var require_response = __commonJS({
     var http2 = __require("node:http");
     var onFinished = require_on_finished();
     var mime = require_mime_types();
-    var path10 = __require("node:path");
+    var path12 = __require("node:path");
     var pathIsAbsolute = __require("node:path").isAbsolute;
     var statuses = require_statuses();
     var sign = require_cookie_signature().sign;
@@ -24132,9 +24132,9 @@ var require_response = __commonJS({
     var setCharset = require_utils3().setCharset;
     var cookie = require_cookie();
     var send = require_send();
-    var extname = path10.extname;
-    var resolve = path10.resolve;
-    var basename = path10.basename;
+    var extname = path12.extname;
+    var resolve = path12.resolve;
+    var basename = path12.basename;
     var vary = require_vary();
     var { Buffer: Buffer2 } = __require("node:buffer");
     var res = Object.create(http2.ServerResponse.prototype);
@@ -24278,26 +24278,26 @@ var require_response = __commonJS({
       this.type("txt");
       return this.send(body);
     };
-    res.sendFile = function sendFile(path11, options, callback) {
+    res.sendFile = function sendFile(path13, options, callback) {
       var done = callback;
       var req = this.req;
       var res2 = this;
       var next = req.next;
       var opts = options || {};
-      if (!path11) {
+      if (!path13) {
         throw new TypeError("path argument is required to res.sendFile");
       }
-      if (typeof path11 !== "string") {
+      if (typeof path13 !== "string") {
         throw new TypeError("path must be a string to res.sendFile");
       }
       if (typeof options === "function") {
         done = options;
         opts = {};
       }
-      if (!opts.root && !pathIsAbsolute(path11)) {
+      if (!opts.root && !pathIsAbsolute(path13)) {
         throw new TypeError("path must be absolute or specify root to res.sendFile");
       }
-      var pathname = encodeURI(path11);
+      var pathname = encodeURI(path13);
       opts.etag = this.app.enabled("etag");
       var file = send(req, pathname, opts);
       sendfile(res2, file, opts, function(err) {
@@ -24308,7 +24308,7 @@ var require_response = __commonJS({
         }
       });
     };
-    res.download = function download(path11, filename, options, callback) {
+    res.download = function download(path13, filename, options, callback) {
       var done = callback;
       var name = filename;
       var opts = options || null;
@@ -24325,7 +24325,7 @@ var require_response = __commonJS({
         opts = filename;
       }
       var headers = {
-        "Content-Disposition": contentDisposition.create(basename(name || path11))
+        "Content-Disposition": contentDisposition.create(basename(name || path13))
       };
       if (opts && opts.headers) {
         var keys = Object.keys(opts.headers);
@@ -24338,7 +24338,7 @@ var require_response = __commonJS({
       }
       opts = Object.create(opts);
       opts.headers = headers;
-      var fullPath = !opts.root ? resolve(path11) : path11;
+      var fullPath = !opts.root ? resolve(path13) : path13;
       return this.sendFile(fullPath, opts, done);
     };
     res.contentType = res.type = function contentType3(type) {
@@ -24622,11 +24622,11 @@ var require_serve_static = __commonJS({
         }
         var forwardError = !fallthrough;
         var originalUrl = parseUrl.original(req);
-        var path10 = parseUrl(req).pathname;
-        if (path10 === "/" && originalUrl.pathname.substr(-1) !== "/") {
-          path10 = "";
+        var path12 = parseUrl(req).pathname;
+        if (path12 === "/" && originalUrl.pathname.substr(-1) !== "/") {
+          path12 = "";
         }
-        var stream = send(req, path10, opts);
+        var stream = send(req, path12, opts);
         stream.on("directory", onDirectory);
         if (setHeaders) {
           stream.on("headers", setHeaders);
@@ -33826,11 +33826,11 @@ var require_mime_types2 = __commonJS({
       }
       return exts[0];
     }
-    function lookup(path10) {
-      if (!path10 || typeof path10 !== "string") {
+    function lookup(path12) {
+      if (!path12 || typeof path12 !== "string") {
         return false;
       }
-      var extension3 = extname("x." + path10).toLowerCase().substr(1);
+      var extension3 = extname("x." + path12).toLowerCase().substr(1);
       if (!extension3) {
         return false;
       }
@@ -34339,19 +34339,19 @@ var require_utils4 = __commonJS({
       if (decode)
         return decode(data, hint);
     }
-    function basename(path10) {
-      if (typeof path10 !== "string")
+    function basename(path12) {
+      if (typeof path12 !== "string")
         return "";
-      for (let i = path10.length - 1; i >= 0; --i) {
-        switch (path10.charCodeAt(i)) {
+      for (let i = path12.length - 1; i >= 0; --i) {
+        switch (path12.charCodeAt(i)) {
           case 47:
           // '/'
           case 92:
-            path10 = path10.slice(i + 1);
-            return path10 === ".." || path10 === "." ? "" : path10;
+            path12 = path12.slice(i + 1);
+            return path12 === ".." || path12 === "." ? "" : path12;
         }
       }
-      return path10 === ".." || path10 === "." ? "" : path10;
+      return path12 === ".." || path12 === "." ? "" : path12;
     }
     var TOKEN = [
       0,
@@ -38334,10 +38334,10 @@ var require_make_middleware = __commonJS({
 // node_modules/.pnpm/multer@2.5.0/node_modules/multer/storage/disk.js
 var require_disk = __commonJS({
   "node_modules/.pnpm/multer@2.5.0/node_modules/multer/storage/disk.js"(exports, module) {
-    var fs12 = __require("fs");
-    var os5 = __require("os");
-    var path10 = __require("path");
-    var crypto4 = __require("crypto");
+    var fs11 = __require("fs");
+    var os6 = __require("os");
+    var path12 = __require("path");
+    var crypto7 = __require("crypto");
     var pipeline = __require("stream").pipeline;
     var MulterError = require_multer_error();
     var openStreams = /* @__PURE__ */ new WeakMap();
@@ -38349,19 +38349,19 @@ var require_disk = __commonJS({
       if (flush.onClosed) flush.onClosed();
     }
     function getFilename(req, file, cb) {
-      crypto4.randomBytes(16, function(err, raw) {
+      crypto7.randomBytes(16, function(err, raw) {
         cb(err, err ? void 0 : raw.toString("hex"));
       });
     }
     function getDestination(req, file, cb) {
-      cb(null, os5.tmpdir());
+      cb(null, os6.tmpdir());
     }
     function DiskStorage(opts) {
       opts = opts || {};
       this.getFilename = opts.filename || getFilename;
       this.flush = opts.flush;
       if (typeof opts.destination === "string") {
-        fs12.mkdirSync(opts.destination, { recursive: true });
+        fs11.mkdirSync(opts.destination, { recursive: true });
         this.getDestination = function($0, $1, cb) {
           cb(null, opts.destination);
         };
@@ -38375,9 +38375,9 @@ var require_disk = __commonJS({
         if (err) return cb(err);
         that.getFilename(req, file, function(err2, filename) {
           if (err2) return cb(err2);
-          var finalPath = path10.join(destination, filename);
+          var finalPath = path12.join(destination, filename);
           if (file.stream.destroyed) return cb(new MulterError("STREAM_DESTROYED"));
-          var outStream = fs12.createWriteStream(finalPath);
+          var outStream = fs11.createWriteStream(finalPath);
           file.path = finalPath;
           openStreams.set(file, outStream);
           outStream.once("close", function() {
@@ -38399,13 +38399,13 @@ var require_disk = __commonJS({
               });
             };
             if (!that.flush) return done();
-            fs12.open(finalPath, "r+", function(err4, fd) {
+            fs11.open(finalPath, "r+", function(err4, fd) {
               if (err4) {
                 endFlush(file);
                 return done(err4);
               }
-              fs12.fsync(fd, function(syncErr) {
-                fs12.close(fd, function(closeErr) {
+              fs11.fsync(fd, function(syncErr) {
+                fs11.close(fd, function(closeErr) {
                   endFlush(file);
                   done(syncErr || closeErr);
                 });
@@ -38416,15 +38416,15 @@ var require_disk = __commonJS({
       });
     };
     DiskStorage.prototype._removeFile = function _removeFile(req, file, cb) {
-      var path11 = file.path;
+      var path13 = file.path;
       delete file.destination;
       delete file.filename;
       delete file.path;
       function unlink() {
         var flush = flushingFiles.get(file);
-        if (!flush) return fs12.unlink(path11, cb);
+        if (!flush) return fs11.unlink(path13, cb);
         flush.onClosed = function() {
-          fs12.unlink(path11, cb);
+          fs11.unlink(path13, cb);
         };
       }
       var outStream = openStreams.get(file);
@@ -46152,8 +46152,8 @@ var require_utils5 = __commonJS({
       }
       return ind;
     }
-    function removeDotSegments(path10) {
-      let input = path10;
+    function removeDotSegments(path12) {
+      let input = path12;
       const output = [];
       let nextSlash = -1;
       let len = 0;
@@ -46227,11 +46227,11 @@ var require_utils5 = __commonJS({
       }
       return output.join("");
     }
-    function removeDotSegmentsRelative(path10) {
-      if (path10 === "" || path10[0] === "/") {
-        return removeDotSegments(path10);
+    function removeDotSegmentsRelative(path12) {
+      if (path12 === "" || path12[0] === "/") {
+        return removeDotSegments(path12);
       }
-      const segments = path10.split("/");
+      const segments = path12.split("/");
       const last = segments.length - 1;
       const output = [];
       let trailingDirectory = false;
@@ -46594,8 +46594,8 @@ var require_schemes = __commonJS({
       }
       if (wsComponent.resourceName) {
         const queryIndex = wsComponent.resourceName.indexOf("?");
-        const path10 = queryIndex === -1 ? wsComponent.resourceName : wsComponent.resourceName.slice(0, queryIndex);
-        wsComponent.path = path10 && path10 !== "/" ? path10 : void 0;
+        const path12 = queryIndex === -1 ? wsComponent.resourceName : wsComponent.resourceName.slice(0, queryIndex);
+        wsComponent.path = path12 && path12 !== "/" ? path12 : void 0;
         wsComponent.query = queryIndex === -1 ? void 0 : wsComponent.resourceName.slice(queryIndex + 1);
         wsComponent.resourceName = void 0;
       }
@@ -50132,12 +50132,12 @@ var require_dist4 = __commonJS({
         throw new Error(`Unknown format "${name}"`);
       return f;
     };
-    function addFormats(ajv, list, fs12, exportName) {
+    function addFormats(ajv, list, fs11, exportName) {
       var _a;
       var _b;
       (_a = (_b = ajv.opts.code).formats) !== null && _a !== void 0 ? _a : _b.formats = (0, codegen_1._)`require("ajv-formats/dist/formats").${exportName}`;
       for (const f of list)
-        ajv.addFormat(f, fs12[f]);
+        ajv.addFormat(f, fs11[f]);
     }
     module.exports = exports = formatsPlugin;
     Object.defineProperty(exports, "__esModule", { value: true });
@@ -50146,9 +50146,10 @@ var require_dist4 = __commonJS({
 });
 
 // plugin/worker.ts
-import fs11 from "node:fs";
-import os4 from "node:os";
-import path9 from "node:path";
+import crypto6 from "node:crypto";
+import fs10 from "node:fs";
+import os5 from "node:os";
+import path11 from "node:path";
 import { fileURLToPath as fileURLToPath2 } from "node:url";
 
 // node_modules/.pnpm/nanoid@5.1.16/node_modules/nanoid/index.js
@@ -50188,13 +50189,16 @@ function nanoid(size = 21) {
 }
 
 // server/board-manager.ts
+import { execFileSync } from "node:child_process";
+import crypto4 from "node:crypto";
 import fs6 from "node:fs";
-import os2 from "node:os";
+import os3 from "node:os";
 import path6 from "node:path";
 import { EventEmitter as EventEmitter2 } from "node:events";
 
 // server/store.ts
 import fs3 from "node:fs";
+import os from "node:os";
 import path3 from "node:path";
 import { EventEmitter } from "node:events";
 
@@ -50273,9 +50277,34 @@ function parseWebp(buf) {
   }
   return null;
 }
+function isSvgDocumentHead(head) {
+  let cursor = head.replace(/^\uFEFF/, "").trimStart();
+  while (cursor.length > 0) {
+    if (cursor.startsWith("<?xml")) {
+      const end = cursor.indexOf("?>");
+      if (end === -1) return false;
+      cursor = cursor.slice(end + 2).trimStart();
+      continue;
+    }
+    if (cursor.startsWith("<!--")) {
+      const end = cursor.indexOf("-->");
+      if (end === -1) return false;
+      cursor = cursor.slice(end + 3).trimStart();
+      continue;
+    }
+    if (/^<!DOCTYPE\s+svg\b/i.test(cursor)) {
+      const end = cursor.indexOf(">");
+      if (end === -1) return false;
+      cursor = cursor.slice(end + 1).trimStart();
+      continue;
+    }
+    break;
+  }
+  return /^<svg(?:\s|>|\/)/i.test(cursor);
+}
 function parseSvg(buf) {
   const head = buf.subarray(0, Math.min(buf.length, 4096)).toString("utf-8").trimStart();
-  if (!head.startsWith("<") || !/<svg[\s>]/i.test(head)) return null;
+  if (!isSvgDocumentHead(head)) return null;
   const svgTagMatch = head.match(/<svg\b[^>]*>/i);
   if (!svgTagMatch) return null;
   const tag = svgTagMatch[0];
@@ -50314,9 +50343,26 @@ function probeImageDimensions(buffer) {
   if (!Buffer.isBuffer(buffer) || buffer.length < 4) return null;
   return parsePng(buffer) ?? parseJpeg(buffer) ?? parseWebp(buffer) ?? parseGif(buffer) ?? parseAvif(buffer) ?? parseSvg(buffer);
 }
-function sniffImageMimeType(buffer, fallback = "image/png") {
+function detectImageFormat(buffer) {
+  if (!Buffer.isBuffer(buffer) || buffer.length < 4) return null;
   const probed = probeImageDimensions(buffer);
-  switch (probed?.format) {
+  if (probed && probed.format !== "unknown") return probed.format;
+  const head = buffer.subarray(0, Math.min(buffer.length, 4096)).toString("utf-8").trimStart();
+  if (isSvgDocumentHead(head)) return "svg";
+  if (buffer.length >= 16 && buffer.subarray(4, 8).toString("ascii") === "ftyp") {
+    const brandSlice = buffer.subarray(8, Math.min(buffer.length, 32)).toString("ascii");
+    if (brandSlice.includes("avif") || brandSlice.includes("avis") || brandSlice.includes("mif1")) {
+      return "avif";
+    }
+  }
+  return null;
+}
+function isValidImageBuffer(buffer) {
+  return detectImageFormat(buffer) !== null;
+}
+function sniffImageMimeType(buffer, fallback = "image/png") {
+  const format = detectImageFormat(buffer);
+  switch (format) {
     case "png":
       return "image/png";
     case "jpeg":
@@ -50332,6 +50378,145 @@ function sniffImageMimeType(buffer, fallback = "image/png") {
     default:
       return fallback;
   }
+}
+var MAX_DECODE_INPUT_PIXELS = 64e6;
+var sharpDecodeLoaderPromise = null;
+async function loadSharpForDecode() {
+  if (process.env.CANVAS_DISABLE_SHARP === "1") return null;
+  if (!sharpDecodeLoaderPromise) {
+    sharpDecodeLoaderPromise = (async () => {
+      try {
+        const modName = "sharp";
+        const mod = await import(
+          /* @vite-ignore */
+          modName
+        );
+        return typeof mod.default === "function" ? mod.default : null;
+      } catch {
+        return null;
+      }
+    })();
+  }
+  return sharpDecodeLoaderPromise;
+}
+function isWellFormedSvgDocument(buffer) {
+  const text = buffer.toString("utf-8");
+  if (!isSvgDocumentHead(text)) return false;
+  const openTagMatch = text.match(/<svg\b[^>]*>/i);
+  if (!openTagMatch) return false;
+  if (/\/>\s*$/.test(openTagMatch[0])) return true;
+  return /<\/svg\s*>/i.test(text);
+}
+function hasMinimalRasterPayloadStructure(buffer, format) {
+  if (format === "png") {
+    return buffer.includes(Buffer.from("IDAT")) && buffer.includes(Buffer.from("IEND"));
+  }
+  if (format === "jpeg") {
+    return buffer.includes(Buffer.from([255, 218])) && buffer.includes(Buffer.from([255, 217]));
+  }
+  if (format === "gif") {
+    return buffer.length >= 14 && buffer[buffer.length - 1] === 59;
+  }
+  if (format === "webp") {
+    return buffer.length >= 30 && buffer.readUInt32LE(4) + 8 <= buffer.length;
+  }
+  if (format === "avif") {
+    return buffer.includes(Buffer.from("mdat")) && buffer.includes(Buffer.from("ispe"));
+  }
+  return false;
+}
+function mapSharpFormat(sharpFormat, headerFormat) {
+  switch (sharpFormat) {
+    case "png":
+      return "png";
+    case "jpeg":
+    case "jpg":
+      return "jpeg";
+    case "webp":
+      return "webp";
+    case "gif":
+      return "gif";
+    case "avif":
+      return "avif";
+    case "heif":
+      return headerFormat === "avif" ? "avif" : null;
+    default:
+      return null;
+  }
+}
+async function verifyImageBuffer(buffer) {
+  if (!Buffer.isBuffer(buffer) || buffer.length < 4) {
+    throw new Error("Image buffer is empty or truncated.");
+  }
+  const headerFormat = detectImageFormat(buffer);
+  if (!headerFormat) {
+    throw new Error(
+      "Buffer does not contain a valid supported image header (supported: png, jpg, webp, gif, avif, svg)."
+    );
+  }
+  if (headerFormat === "svg") {
+    if (!isWellFormedSvgDocument(buffer)) {
+      throw new Error("SVG image is malformed or missing a closing </svg> element.");
+    }
+    const parsed = parseSvg(buffer);
+    return {
+      format: "svg",
+      width: parsed?.width ?? 800,
+      height: parsed?.height ?? 600,
+      mimeType: "image/svg+xml"
+    };
+  }
+  const sharpFactory = await loadSharpForDecode();
+  if (sharpFactory) {
+    let meta;
+    try {
+      meta = await sharpFactory(buffer, {
+        limitInputPixels: MAX_DECODE_INPUT_PIXELS,
+        failOn: "error"
+      }).metadata();
+    } catch (err) {
+      throw new Error(
+        `Failed to decode ${headerFormat.toUpperCase()} image metadata: ${err instanceof Error ? err.message : String(err)}`
+      );
+    }
+    const width = typeof meta.width === "number" ? meta.width : 0;
+    const height = typeof meta.height === "number" ? meta.height : 0;
+    if (width <= 0 || height <= 0) {
+      throw new Error(`Decoded ${headerFormat.toUpperCase()} image has invalid dimensions (${width}x${height}).`);
+    }
+    const verifiedFormat = mapSharpFormat(meta.format, headerFormat);
+    if (!verifiedFormat) {
+      throw new Error(`Unsupported decoded image format "${meta.format ?? "unknown"}".`);
+    }
+    try {
+      await sharpFactory(buffer, {
+        limitInputPixels: MAX_DECODE_INPUT_PIXELS,
+        failOn: "error"
+      }).resize(1, 1).raw().toBuffer();
+    } catch (err) {
+      throw new Error(
+        `Failed to decode ${verifiedFormat.toUpperCase()} pixel stream: ${err instanceof Error ? err.message : String(err)}`
+      );
+    }
+    return {
+      format: verifiedFormat,
+      width,
+      height,
+      mimeType: sniffImageMimeType(buffer, `image/${verifiedFormat}`)
+    };
+  }
+  const probed = probeImageDimensions(buffer);
+  if (!probed || probed.width <= 0 || probed.height <= 0 || !hasMinimalRasterPayloadStructure(buffer, headerFormat)) {
+    throw new Error(
+      `Image appears truncated or corrupt (${headerFormat.toUpperCase()} payload could not be verified).`
+    );
+  }
+  return {
+    format: headerFormat,
+    width: probed.width,
+    height: probed.height,
+    mimeType: sniffImageMimeType(buffer, `image/${headerFormat}`)
+  };
 }
 
 // shared/types.ts
@@ -50407,13 +50592,15 @@ import fs from "node:fs";
 import path from "node:path";
 import { promisify } from "node:util";
 var execFileAsync = promisify(execFile);
+var ALLOWED_VIDEO_EXTENSIONS = /* @__PURE__ */ new Set([".mp4", ".webm", ".mov", ".m4v", ".ogv", ".avi"]);
 var VIDEO_MIME_TO_EXT = {
   "video/mp4": ".mp4",
   "video/webm": ".webm",
   "video/quicktime": ".mov",
   "video/x-m4v": ".m4v",
   "video/ogg": ".ogv",
-  "video/x-matroska": ".mkv"
+  "video/x-msvideo": ".avi",
+  "video/avi": ".avi"
 };
 var VIDEO_EXT_TO_MIME = {
   ".mp4": "video/mp4",
@@ -50421,23 +50608,67 @@ var VIDEO_EXT_TO_MIME = {
   ".mov": "video/quicktime",
   ".m4v": "video/mp4",
   ".ogv": "video/ogg",
-  ".ogg": "video/ogg",
-  ".mkv": "video/x-matroska"
+  ".avi": "video/x-msvideo"
 };
+function detectVideoContainer(buffer) {
+  if (!Buffer.isBuffer(buffer) || buffer.length < 12) return null;
+  const boxType = buffer.subarray(4, 8).toString("ascii");
+  if (boxType === "ftyp" || boxType === "moov" || boxType === "mdat" || boxType === "wide" || boxType === "free") {
+    const brand = boxType === "ftyp" ? buffer.subarray(8, 12).toString("ascii").trim() : "";
+    if (brand === "qt") {
+      return { mimeType: "video/quicktime", ext: ".mov" };
+    }
+    if (brand === "M4V") {
+      return { mimeType: "video/x-m4v", ext: ".m4v" };
+    }
+    return { mimeType: "video/mp4", ext: ".mp4" };
+  }
+  if (buffer[0] === 26 && buffer[1] === 69 && buffer[2] === 223 && buffer[3] === 163) {
+    return { mimeType: "video/webm", ext: ".webm" };
+  }
+  if (buffer.subarray(0, 4).toString("ascii") === "OggS") {
+    return { mimeType: "video/ogg", ext: ".ogv" };
+  }
+  if (buffer.subarray(0, 4).toString("ascii") === "RIFF" && buffer.subarray(8, 12).toString("ascii") === "AVI ") {
+    return { mimeType: "video/x-msvideo", ext: ".avi" };
+  }
+  return null;
+}
+function hasValidVideoSignature(buffer) {
+  return detectVideoContainer(buffer) !== null;
+}
 function isVideoMimeOrExt(mimeType, filename) {
   const normalizedMime = (mimeType || "").toLowerCase().split(";")[0].trim();
-  if (normalizedMime.startsWith("video/")) return true;
+  if (normalizedMime in VIDEO_MIME_TO_EXT || normalizedMime.startsWith("video/")) return true;
   if (filename) {
     const ext = path.extname(filename).toLowerCase();
     if (ext in VIDEO_EXT_TO_MIME) return true;
   }
   return false;
 }
-function resolveVideoMimeAndExt(mimeType, filename) {
+function resolveVideoMimeAndExt(mimeType, filename, headerBuffer) {
   const origExt = filename ? path.extname(filename).toLowerCase() : "";
   const normalizedMime = (mimeType || "").toLowerCase().split(";")[0].trim();
-  const resolvedMime = (normalizedMime.startsWith("video/") ? normalizedMime : void 0) || VIDEO_EXT_TO_MIME[origExt] || "video/mp4";
-  const resolvedExt = VIDEO_MIME_TO_EXT[resolvedMime] || (origExt && origExt in VIDEO_EXT_TO_MIME ? origExt : ".mp4");
+  const detected = headerBuffer ? detectVideoContainer(headerBuffer) : null;
+  const mimeMappedExt = VIDEO_MIME_TO_EXT[normalizedMime];
+  const origAllowedExt = origExt && ALLOWED_VIDEO_EXTENSIONS.has(origExt) ? origExt : void 0;
+  let resolvedExt;
+  if (detected) {
+    const isoVariants = /* @__PURE__ */ new Set([".mp4", ".mov", ".m4v"]);
+    if (isoVariants.has(detected.ext) && mimeMappedExt && isoVariants.has(mimeMappedExt)) {
+      resolvedExt = mimeMappedExt;
+    } else if (isoVariants.has(detected.ext) && origAllowedExt && isoVariants.has(origAllowedExt)) {
+      resolvedExt = origAllowedExt;
+    } else {
+      resolvedExt = detected.ext;
+    }
+  } else {
+    resolvedExt = mimeMappedExt || origAllowedExt || ".mp4";
+  }
+  if (!ALLOWED_VIDEO_EXTENSIONS.has(resolvedExt)) {
+    resolvedExt = ".mp4";
+  }
+  const resolvedMime = VIDEO_EXT_TO_MIME[resolvedExt] || detected?.mimeType || "video/mp4";
   return { mimeType: resolvedMime, ext: resolvedExt };
 }
 function formatVideoTimestamp(seconds) {
@@ -50470,19 +50701,26 @@ async function probeVideoMetadata(filePath) {
     const stream = parsed.streams?.[0];
     let width = typeof stream?.width === "number" && stream.width > 0 ? stream.width : void 0;
     let height = typeof stream?.height === "number" && stream.height > 0 ? stream.height : void 0;
+    if (!width || !height || width <= 0 || height <= 0) {
+      return { probeStatus: "invalid_media" };
+    }
     const tagRotate = stream?.tags?.rotate ? Math.abs(Number(stream.tags.rotate)) : 0;
     const sideRotate = stream?.side_data_list?.find((d) => typeof d.rotation === "number")?.rotation;
     const rotation = Math.abs(sideRotate ?? tagRotate) % 360;
-    if (width && height && (rotation === 90 || rotation === 270)) {
+    if (rotation === 90 || rotation === 270) {
       const tmp = width;
       width = height;
       height = tmp;
     }
     const rawDuration = parsed.format?.duration ? Number(parsed.format.duration) : void 0;
     const duration3 = rawDuration !== void 0 && Number.isFinite(rawDuration) && rawDuration >= 0 ? Number(rawDuration.toFixed(2)) : void 0;
-    return { width, height, duration: duration3 };
-  } catch {
-    return {};
+    return { probeStatus: "ok", width, height, duration: duration3 };
+  } catch (err) {
+    const errCode = err && typeof err === "object" && "code" in err ? String(err.code ?? "") : "";
+    if (errCode === "ENOENT") {
+      return { probeStatus: "tool_missing" };
+    }
+    return { probeStatus: "invalid_media" };
   }
 }
 async function extractVideoPoster(videoPath, posterPath, timestampSec) {
@@ -51317,6 +51555,29 @@ function collectAssetFilenamesFromDoc(doc) {
   }
   return files;
 }
+function deepEqual(a, b) {
+  if (Object.is(a, b)) return true;
+  if (a === null || b === null || typeof a !== "object" || typeof b !== "object") {
+    return false;
+  }
+  if (Array.isArray(a) || Array.isArray(b)) {
+    if (!Array.isArray(a) || !Array.isArray(b) || a.length !== b.length) return false;
+    for (let i = 0; i < a.length; i++) {
+      if (!deepEqual(a[i], b[i])) return false;
+    }
+    return true;
+  }
+  const objA = a;
+  const objB = b;
+  const keysA = Object.keys(objA).filter((k) => objA[k] !== void 0);
+  const keysB = Object.keys(objB).filter((k) => objB[k] !== void 0);
+  if (keysA.length !== keysB.length) return false;
+  for (const key of keysA) {
+    if (!Object.prototype.hasOwnProperty.call(objB, key)) return false;
+    if (!deepEqual(objA[key], objB[key])) return false;
+  }
+  return true;
+}
 function buildFullRevertDocument(currentDoc, targetSnapshot, targetVersion, options) {
   const restored = structuredClone(targetSnapshot);
   restored.nextPinNumber = Math.max(currentDoc.nextPinNumber, restored.nextPinNumber);
@@ -51354,72 +51615,223 @@ function buildFullRevertDocument(currentDoc, targetSnapshot, targetVersion, opti
     affectedWebPreviewIds: Array.from(new Set(affectedWebPreviewIds)),
     assetsToRestore,
     assetsToArchive,
-    summary: `Restored full board to v${targetVersion}`
+    summary: `Restored full board to v${targetVersion}`,
+    skippedConflicts: []
   };
 }
-function applyNodeFieldUndo(target, before, fields) {
+function applyNodeFieldUndo(target, before, after, fields, skippedConflicts) {
   let previewChanged = false;
+  let anyApplied = false;
+  const recordConflict = (field) => {
+    skippedConflicts.push({
+      entityKind: "node",
+      entityId: target.id,
+      entityTitle: target.title,
+      field,
+      reason: `Field "${field}" was modified by a later edit and was preserved instead of overwritten.`
+    });
+  };
   for (const f of fields) {
     switch (f.field) {
       case "title":
-        target.title = before.title;
+        if (after && !deepEqual(target.title, after.title)) {
+          recordConflict("title");
+        } else {
+          target.title = before.title;
+          anyApplied = true;
+        }
         break;
       case "description":
-        target.description = before.description;
+        if (after && !deepEqual(target.description, after.description)) {
+          recordConflict("description");
+        } else {
+          target.description = before.description;
+          anyApplied = true;
+        }
         break;
       case "position":
-        target.x = before.x;
-        target.y = before.y;
+        if (after && !deepEqual(
+          { x: Math.round(target.x), y: Math.round(target.y) },
+          { x: Math.round(after.x), y: Math.round(after.y) }
+        )) {
+          recordConflict("position");
+        } else {
+          target.x = before.x;
+          target.y = before.y;
+          anyApplied = true;
+        }
         break;
       case "size":
-        target.width = before.width;
-        target.height = before.height;
+        if (after && !deepEqual(
+          { width: Math.round(target.width), height: Math.round(target.height) },
+          { width: Math.round(after.width), height: Math.round(after.height) }
+        )) {
+          recordConflict("size");
+        } else {
+          target.width = before.width;
+          target.height = before.height;
+          anyApplied = true;
+        }
         break;
       case "groupId":
-        target.groupId = before.groupId ?? null;
+        if (after && !deepEqual(target.groupId ?? null, after.groupId ?? null)) {
+          recordConflict("groupId");
+        } else {
+          target.groupId = before.groupId ?? null;
+          anyApplied = true;
+        }
+        break;
+      case "crop":
+        if (target.type === "image" && before.type === "image") {
+          const afterCrop = after && after.type === "image" ? normalizeImageCrop(after.crop) : void 0;
+          if (after && after.type === "image" && !deepEqual(normalizeImageCrop(target.crop), afterCrop)) {
+            recordConflict("crop");
+          } else {
+            target.crop = before.crop ? structuredClone(before.crop) : null;
+            anyApplied = true;
+          }
+        }
         break;
       case "content":
-        if (target.type === "note" && before.type === "note") target.content = before.content;
+        if (target.type === "note" && before.type === "note") {
+          if (after && after.type === "note" && !deepEqual(target.content, after.content)) {
+            recordConflict("content");
+          } else {
+            target.content = before.content;
+            anyApplied = true;
+          }
+        }
         break;
       case "color":
-        if (target.type === "note" && before.type === "note") target.color = before.color;
+        if (target.type === "note" && before.type === "note") {
+          if (after && after.type === "note" && !deepEqual(target.color, after.color)) {
+            recordConflict("color");
+          } else {
+            target.color = before.color;
+            anyApplied = true;
+          }
+        }
         break;
       case "loop":
-        if (target.type === "video" && before.type === "video") target.loop = before.loop;
+        if (target.type === "video" && before.type === "video") {
+          if (after && after.type === "video" && !deepEqual(target.loop, after.loop)) {
+            recordConflict("loop");
+          } else {
+            target.loop = before.loop;
+            anyApplied = true;
+          }
+        }
         break;
       case "muted":
-        if (target.type === "video" && before.type === "video") target.muted = before.muted;
+        if (target.type === "video" && before.type === "video") {
+          if (after && after.type === "video" && !deepEqual(target.muted, after.muted)) {
+            recordConflict("muted");
+          } else {
+            target.muted = before.muted;
+            anyApplied = true;
+          }
+        }
         break;
       case "source":
+        if (target.type === "web-preview" && before.type === "web-preview") {
+          if (after && after.type === "web-preview" && !deepEqual(target.source, after.source)) {
+            recordConflict("source");
+          } else {
+            target.source = structuredClone(before.source);
+            previewChanged = true;
+            anyApplied = true;
+          }
+        }
+        break;
       case "source.url":
+        if (target.type === "web-preview" && before.type === "web-preview") {
+          if (target.source.kind !== "url" || before.source.kind !== "url") {
+            recordConflict("source.url");
+          } else if (after && after.type === "web-preview" && (after.source.kind !== "url" || !deepEqual(target.source.url, after.source.url))) {
+            recordConflict("source.url");
+          } else {
+            target.source.url = before.source.url;
+            previewChanged = true;
+            anyApplied = true;
+          }
+        }
+        break;
       case "source.html":
+        if (target.type === "web-preview" && before.type === "web-preview") {
+          if (target.source.kind !== "html" || before.source.kind !== "html") {
+            recordConflict("source.html");
+          } else if (after && after.type === "web-preview" && (after.source.kind !== "html" || !deepEqual(target.source.html, after.source.html))) {
+            recordConflict("source.html");
+          } else {
+            target.source = {
+              ...target.source,
+              html: before.source.html
+            };
+            previewChanged = true;
+            anyApplied = true;
+          }
+        }
+        break;
       case "source.css":
         if (target.type === "web-preview" && before.type === "web-preview") {
-          target.source = structuredClone(before.source);
-          previewChanged = true;
+          if (target.source.kind !== "html" || before.source.kind !== "html") {
+            recordConflict("source.css");
+          } else if (after && after.type === "web-preview" && (after.source.kind !== "html" || !deepEqual(target.source.css ?? "", after.source.css ?? ""))) {
+            recordConflict("source.css");
+          } else {
+            target.source = {
+              ...target.source,
+              css: before.source.css
+            };
+            previewChanged = true;
+            anyApplied = true;
+          }
         }
         break;
       case "viewportPreset":
         if (target.type === "web-preview" && before.type === "web-preview") {
-          target.viewportPreset = before.viewportPreset;
-          previewChanged = true;
+          if (after && after.type === "web-preview" && !deepEqual(target.viewportPreset, after.viewportPreset)) {
+            recordConflict("viewportPreset");
+          } else {
+            target.viewportPreset = before.viewportPreset;
+            previewChanged = true;
+            anyApplied = true;
+          }
         }
         break;
       case "viewportSize":
         if (target.type === "web-preview" && before.type === "web-preview") {
-          target.viewportWidth = before.viewportWidth;
-          target.viewportHeight = before.viewportHeight;
-          previewChanged = true;
+          if (after && after.type === "web-preview" && !deepEqual(
+            { viewportWidth: target.viewportWidth, viewportHeight: target.viewportHeight },
+            { viewportWidth: after.viewportWidth, viewportHeight: after.viewportHeight }
+          )) {
+            recordConflict("viewportSize");
+          } else {
+            target.viewportWidth = before.viewportWidth;
+            target.viewportHeight = before.viewportHeight;
+            previewChanged = true;
+            anyApplied = true;
+          }
         }
         break;
       case "aspectLocked":
         if (target.type === "web-preview" && before.type === "web-preview") {
-          target.aspectLocked = before.aspectLocked;
+          if (after && after.type === "web-preview" && !deepEqual(Boolean(target.aspectLocked), Boolean(after.aspectLocked))) {
+            recordConflict("aspectLocked");
+          } else {
+            target.aspectLocked = before.aspectLocked;
+            anyApplied = true;
+          }
         }
         break;
       case "renderMode":
         if (target.type === "web-preview" && before.type === "web-preview") {
-          target.renderMode = before.renderMode;
+          if (after && after.type === "web-preview" && !deepEqual(target.renderMode ?? "auto", after.renderMode ?? "auto")) {
+            recordConflict("renderMode");
+          } else {
+            target.renderMode = before.renderMode;
+            anyApplied = true;
+          }
         }
         break;
       default:
@@ -51429,55 +51841,213 @@ function applyNodeFieldUndo(target, before, fields) {
   if (previewChanged && target.type === "web-preview") {
     target.revision = (target.revision || 1) + 1;
   }
-  target.updatedAt = (/* @__PURE__ */ new Date()).toISOString();
+  if (anyApplied) {
+    target.updatedAt = (/* @__PURE__ */ new Date()).toISOString();
+  }
   return previewChanged;
 }
-function applyGroupFieldUndo(target, before, fields) {
+function applyGroupFieldUndo(target, before, after, fields, skippedConflicts) {
+  let anyApplied = false;
+  const recordConflict = (field) => {
+    skippedConflicts.push({
+      entityKind: "group",
+      entityId: target.id,
+      entityTitle: target.title,
+      field,
+      reason: `Field "${field}" was modified by a later edit and was preserved instead of overwritten.`
+    });
+  };
   for (const f of fields) {
     switch (f.field) {
       case "title":
-        target.title = before.title;
+        if (after && !deepEqual(target.title, after.title)) {
+          recordConflict("title");
+        } else {
+          target.title = before.title;
+          anyApplied = true;
+        }
         break;
       case "description":
-        target.description = before.description;
+        if (after && !deepEqual(target.description, after.description)) {
+          recordConflict("description");
+        } else {
+          target.description = before.description;
+          anyApplied = true;
+        }
         break;
       case "color":
-        target.color = before.color;
+        if (after && !deepEqual(target.color, after.color)) {
+          recordConflict("color");
+        } else {
+          target.color = before.color;
+          anyApplied = true;
+        }
         break;
       case "position":
-        target.x = before.x;
-        target.y = before.y;
+        if (after && !deepEqual(
+          { x: Math.round(target.x), y: Math.round(target.y) },
+          { x: Math.round(after.x), y: Math.round(after.y) }
+        )) {
+          recordConflict("position");
+        } else {
+          target.x = before.x;
+          target.y = before.y;
+          anyApplied = true;
+        }
         break;
       case "size":
-        target.width = before.width;
-        target.height = before.height;
+        if (after && !deepEqual(
+          { width: Math.round(target.width), height: Math.round(target.height) },
+          { width: Math.round(after.width), height: Math.round(after.height) }
+        )) {
+          recordConflict("size");
+        } else {
+          target.width = before.width;
+          target.height = before.height;
+          anyApplied = true;
+        }
         break;
       case "collapsed":
-        target.collapsed = before.collapsed;
+        if (after && !deepEqual(target.collapsed, after.collapsed)) {
+          recordConflict("collapsed");
+        } else {
+          target.collapsed = before.collapsed;
+          anyApplied = true;
+        }
         break;
       default:
         break;
     }
   }
-  target.updatedAt = (/* @__PURE__ */ new Date()).toISOString();
+  if (anyApplied) {
+    target.updatedAt = (/* @__PURE__ */ new Date()).toISOString();
+  }
 }
-function applyThreadFieldUndo(target, before, after, fields) {
+function applyThreadFieldUndo(target, before, after, fields, skippedConflicts) {
+  let anyApplied = false;
+  const recordConflict = (field) => {
+    skippedConflicts.push({
+      entityKind: "thread",
+      entityId: target.id,
+      entityTitle: `Pin #${target.pinNumber}`,
+      field,
+      reason: `Field "${field}" was modified by a later edit and was preserved instead of overwritten.`
+    });
+  };
   for (const f of fields) {
     if (f.field === "status") {
-      target.status = before.status;
+      if (after && !deepEqual(target.status, after.status)) {
+        recordConflict("status");
+      } else {
+        target.status = before.status;
+        anyApplied = true;
+      }
     } else if (f.field === "anchor") {
-      target.anchor = structuredClone(before.anchor);
+      if (after && !deepEqual(target.anchor, after.anchor)) {
+        recordConflict("anchor");
+      } else {
+        target.anchor = structuredClone(before.anchor);
+        anyApplied = true;
+      }
     } else if (f.field === "messages" && after) {
       const beforeIds = new Set(before.messages.map((m) => m.id));
       const addedIds = new Set(after.messages.filter((m) => !beforeIds.has(m.id)).map((m) => m.id));
       if (addedIds.size > 0) {
-        target.messages = target.messages.filter((m) => !addedIds.has(m.id));
+        const nextMsgs = target.messages.filter((m) => !addedIds.has(m.id));
+        if (nextMsgs.length !== target.messages.length) {
+          target.messages = nextMsgs;
+          anyApplied = true;
+        }
+      } else if (!deepEqual(target.messages, after.messages)) {
+        recordConflict("messages");
       } else {
         target.messages = structuredClone(before.messages);
+        anyApplied = true;
       }
     }
   }
-  target.updatedAt = (/* @__PURE__ */ new Date()).toISOString();
+  if (anyApplied) {
+    target.updatedAt = (/* @__PURE__ */ new Date()).toISOString();
+  }
+}
+function getNodeChangesSinceCreation(live, created) {
+  const changed = [];
+  if (!deepEqual(live.title, created.title)) changed.push("title");
+  if (!deepEqual(live.description, created.description)) changed.push("description");
+  if (!deepEqual(
+    { x: Math.round(live.x), y: Math.round(live.y) },
+    { x: Math.round(created.x), y: Math.round(created.y) }
+  )) {
+    changed.push("position");
+  }
+  if (!deepEqual(
+    { width: Math.round(live.width), height: Math.round(live.height) },
+    { width: Math.round(created.width), height: Math.round(created.height) }
+  )) {
+    changed.push("size");
+  }
+  if (!deepEqual(live.groupId ?? null, created.groupId ?? null)) changed.push("groupId");
+  if (live.type === "note" && created.type === "note") {
+    if (!deepEqual(live.content, created.content)) changed.push("content");
+    if (!deepEqual(live.color, created.color)) changed.push("color");
+  } else if (live.type === "image" && created.type === "image") {
+    if (!deepEqual(normalizeImageCrop(live.crop), normalizeImageCrop(created.crop))) changed.push("crop");
+  } else if (live.type === "video" && created.type === "video") {
+    if (!deepEqual(live.loop, created.loop)) changed.push("loop");
+    if (!deepEqual(live.muted, created.muted)) changed.push("muted");
+  } else if (live.type === "web-preview" && created.type === "web-preview") {
+    if (!deepEqual(live.source, created.source)) changed.push("source");
+    if (!deepEqual(live.viewportPreset, created.viewportPreset)) changed.push("viewportPreset");
+    if (!deepEqual(
+      { width: live.viewportWidth, height: live.viewportHeight },
+      { width: created.viewportWidth, height: created.viewportHeight }
+    )) {
+      changed.push("viewportSize");
+    }
+    if (!deepEqual(Boolean(live.aspectLocked), Boolean(created.aspectLocked))) changed.push("aspectLocked");
+    if (!deepEqual(live.renderMode ?? "auto", created.renderMode ?? "auto")) changed.push("renderMode");
+  }
+  return changed;
+}
+function getGroupChangesSinceCreation(live, created) {
+  const changed = [];
+  if (!deepEqual(live.title, created.title)) changed.push("title");
+  if (!deepEqual(live.description, created.description)) changed.push("description");
+  if (!deepEqual(live.color, created.color)) changed.push("color");
+  if (!deepEqual(Boolean(live.collapsed), Boolean(created.collapsed))) changed.push("collapsed");
+  if (!deepEqual(
+    { x: Math.round(live.x), y: Math.round(live.y) },
+    { x: Math.round(created.x), y: Math.round(created.y) }
+  )) {
+    changed.push("position");
+  }
+  if (!deepEqual(
+    { width: Math.round(live.width), height: Math.round(live.height) },
+    { width: Math.round(created.width), height: Math.round(created.height) }
+  )) {
+    changed.push("size");
+  }
+  return changed;
+}
+function getThreadChangesSinceCreation(live, created) {
+  const changed = [];
+  if (!deepEqual(live.status, created.status)) changed.push("status");
+  if (!deepEqual(live.messages, created.messages)) changed.push("messages");
+  if (!deepEqual(live.anchor, created.anchor)) changed.push("anchor");
+  return changed;
+}
+function getFocusChangesSinceCreation(live, created) {
+  const changed = [];
+  if (!deepEqual(live.name, created.name)) changed.push("name");
+  if (!deepEqual(live.color, created.color)) changed.push("color");
+  if (!deepEqual(live.note, created.note)) changed.push("note");
+  if (!deepEqual(live.restrictionMode, created.restrictionMode)) changed.push("restrictionMode");
+  if (!deepEqual(live.allowCreate, created.allowCreate)) changed.push("allowCreate");
+  if (!deepEqual(live.exclusiveWriteLock, created.exclusiveWriteLock)) changed.push("exclusiveWriteLock");
+  if (!deepEqual(live.assignedAgent ?? null, created.assignedAgent ?? null)) changed.push("assignedAgent");
+  if (!deepEqual([...live.nodeIds].sort(), [...created.nodeIds].sort())) changed.push("nodeIds");
+  if (!deepEqual([...live.groupIds].sort(), [...created.groupIds].sort())) changed.push("groupIds");
+  return changed;
 }
 function buildSurgicalRevertDocument(currentDoc, targetDetail, options) {
   const nextDoc = structuredClone(currentDoc);
@@ -51511,7 +52081,7 @@ function buildSurgicalRevertDocument(currentDoc, targetDetail, options) {
         } else {
           nextDoc.nodes.push(cloned);
           if (options.autoAddRestoredToSessionId) {
-            const s = nextDoc.focusSessions.find((fs12) => fs12.id === options.autoAddRestoredToSessionId);
+            const s = nextDoc.focusSessions.find((fs11) => fs11.id === options.autoAddRestoredToSessionId);
             if (s && !s.nodeIds.includes(cloned.id)) s.nodeIds.push(cloned.id);
           }
         }
@@ -51537,7 +52107,7 @@ function buildSurgicalRevertDocument(currentDoc, targetDetail, options) {
         else {
           nextDoc.groups.push(cloned);
           if (options.autoAddRestoredToSessionId) {
-            const s = nextDoc.focusSessions.find((fs12) => fs12.id === options.autoAddRestoredToSessionId);
+            const s = nextDoc.focusSessions.find((fs11) => fs11.id === options.autoAddRestoredToSessionId);
             if (s && !s.groupIds.includes(cloned.id)) s.groupIds.push(cloned.id);
           }
         }
@@ -51572,9 +52142,11 @@ function buildSurgicalRevertDocument(currentDoc, targetDetail, options) {
       affectedWebPreviewIds: Array.from(affectedWebPreviewIds),
       assetsToRestore: Array.from(nextAssets2).filter((f) => !currentAssets2.has(f)),
       assetsToArchive: Array.from(currentAssets2).filter((f) => !nextAssets2.has(f)),
-      summary: `Restored ${entityKind} "${label2}" to v${targetDetail.version}`
+      summary: `Restored ${entityKind} "${label2}" to v${targetDetail.version}`,
+      skippedConflicts: []
     };
   }
+  const skippedConflicts = [];
   let selectedChanges = targetDetail.changes.filter((c) => {
     if (options?.entityKind && c.entityKind !== options.entityKind) return false;
     if (options?.entityId && c.entityId !== options.entityId) return false;
@@ -51604,18 +52176,98 @@ function buildSurgicalRevertDocument(currentDoc, targetDetail, options) {
   }
   const order = { canvas: 0, group: 1, node: 2, thread: 3, focus: 4 };
   selectedChanges.sort((a, b) => order[a.entityKind] - order[b.entityKind]);
+  const sameVersionCreatedThreadIds = new Set(
+    targetDetail.changes.filter((c) => c.entityKind === "thread" && c.operation === "created").map((c) => c.entityId)
+  );
+  const preservedCreatedGroupIds = /* @__PURE__ */ new Set();
   for (const ch of selectedChanges) {
     if (ch.entityKind === "canvas" && ch.operation === "updated" && ch.before) {
       const prev = ch.before;
-      if (prev.name) nextDoc.name = prev.name;
+      const after = ch.after ?? null;
+      if (prev.name) {
+        if (after?.name !== void 0 && !deepEqual(nextDoc.name, after.name)) {
+          skippedConflicts.push({
+            entityKind: "canvas",
+            entityId: nextDoc.id,
+            entityTitle: nextDoc.name,
+            field: "name",
+            reason: `Field "name" was modified by a later edit and was preserved instead of overwritten.`
+          });
+        } else {
+          nextDoc.name = prev.name;
+        }
+      }
     } else if (ch.entityKind === "group") {
       if (ch.operation === "created") {
-        nextDoc.groups = nextDoc.groups.filter((g) => g.id !== ch.entityId);
-        for (const n of nextDoc.nodes) {
-          if (n.groupId === ch.entityId) n.groupId = null;
-        }
-        for (const s of nextDoc.focusSessions) {
-          s.groupIds = s.groupIds.filter((id) => id !== ch.entityId);
+        const liveGroup = nextDoc.groups.find((g) => g.id === ch.entityId);
+        if (liveGroup) {
+          const createdAfter = ch.after ?? null;
+          const changedFields = createdAfter ? getGroupChangesSinceCreation(liveGroup, createdAfter) : [];
+          const initialMemberIds = new Set(
+            targetDetail.snapshot ? targetDetail.snapshot.nodes.filter((n) => n.groupId === ch.entityId).map((n) => n.id) : targetDetail.changes.filter((c) => c.entityKind === "node" && c.after?.groupId === ch.entityId).map((c) => c.entityId)
+          );
+          const addedMembers = nextDoc.nodes.filter(
+            (n) => n.groupId === ch.entityId && !initialMemberIds.has(n.id)
+          );
+          const initialFocusSessionIdsForGroup = new Set(
+            targetDetail.snapshot ? targetDetail.snapshot.focusSessions.filter((s) => s.groupIds.includes(ch.entityId)).map((s) => s.id) : targetDetail.changes.filter(
+              (c) => c.entityKind === "focus" && Array.isArray(c.after?.groupIds) && c.after.groupIds.includes(ch.entityId)
+            ).map((c) => c.entityId)
+          );
+          const laterFocusSessionsForGroup = nextDoc.focusSessions.filter(
+            (s) => s.groupIds.includes(ch.entityId) && !initialFocusSessionIdsForGroup.has(s.id)
+          );
+          if (changedFields.length > 0 || addedMembers.length > 0 || laterFocusSessionsForGroup.length > 0) {
+            preservedCreatedGroupIds.add(liveGroup.id);
+            if (changedFields.length > 0) {
+              skippedConflicts.push({
+                entityKind: "group",
+                entityId: liveGroup.id,
+                entityTitle: liveGroup.title,
+                field: changedFields.join(", "),
+                reason: `Group "${liveGroup.title}" was modified after creation (${changedFields.join(", ")}) and was preserved instead of deleted.`
+              });
+            }
+            if (addedMembers.length > 0) {
+              skippedConflicts.push({
+                entityKind: "group",
+                entityId: liveGroup.id,
+                entityTitle: liveGroup.title,
+                field: "members",
+                reason: `Group "${liveGroup.title}" contains ${addedMembers.length} member node(s) added after creation and was preserved instead of deleted.`
+              });
+            }
+            let addedHiddenGroupSessionConflict = false;
+            for (const laterSession of laterFocusSessionsForGroup) {
+              const visible = options?.canSeeSession ? options.canSeeSession(laterSession.id) : true;
+              if (visible) {
+                skippedConflicts.push({
+                  entityKind: "group",
+                  entityId: liveGroup.id,
+                  entityTitle: liveGroup.title,
+                  field: "focusSessions",
+                  reason: `Group "${liveGroup.title}" was added to Focus Session "${laterSession.name}" after creation and was preserved instead of deleted.`
+                });
+              } else if (!addedHiddenGroupSessionConflict) {
+                addedHiddenGroupSessionConflict = true;
+                skippedConflicts.push({
+                  entityKind: "group",
+                  entityId: liveGroup.id,
+                  entityTitle: liveGroup.title,
+                  field: "focusSessions",
+                  reason: "Entity is referenced by another Focus Session"
+                });
+              }
+            }
+          } else {
+            nextDoc.groups = nextDoc.groups.filter((g) => g.id !== ch.entityId);
+            for (const n of nextDoc.nodes) {
+              if (n.groupId === ch.entityId) n.groupId = null;
+            }
+            for (const s of nextDoc.focusSessions) {
+              s.groupIds = s.groupIds.filter((id) => id !== ch.entityId);
+            }
+          }
         }
       } else if (ch.operation === "deleted" && ch.before) {
         const restoredGroup = structuredClone(ch.before);
@@ -51624,25 +52276,89 @@ function buildSurgicalRevertDocument(currentDoc, targetDetail, options) {
           nextDoc.groups.push(restoredGroup);
         }
         if (options?.autoAddRestoredToSessionId) {
-          const s = nextDoc.focusSessions.find((fs12) => fs12.id === options.autoAddRestoredToSessionId);
+          const s = nextDoc.focusSessions.find((fs11) => fs11.id === options.autoAddRestoredToSessionId);
           if (s && !s.groupIds.includes(restoredGroup.id)) s.groupIds.push(restoredGroup.id);
         }
       } else if (ch.operation === "updated" && ch.before) {
         const live = nextDoc.groups.find((g) => g.id === ch.entityId);
         if (live) {
-          applyGroupFieldUndo(live, ch.before, ch.fields);
+          applyGroupFieldUndo(
+            live,
+            ch.before,
+            ch.after ?? null,
+            ch.fields,
+            skippedConflicts
+          );
         }
       }
     } else if (ch.entityKind === "node") {
       if (ch.operation === "created") {
         const existing = nextDoc.nodes.find((n) => n.id === ch.entityId);
-        if (existing?.type === "web-preview") affectedWebPreviewIds.add(existing.id);
-        nextDoc.nodes = nextDoc.nodes.filter((n) => n.id !== ch.entityId);
-        nextDoc.threads = nextDoc.threads.filter(
-          (t) => !(t.anchor.kind === "node-point" && t.anchor.nodeId === ch.entityId)
-        );
-        for (const s of nextDoc.focusSessions) {
-          s.nodeIds = s.nodeIds.filter((id) => id !== ch.entityId);
+        if (existing) {
+          const createdAfter = ch.after ?? null;
+          const changedFields = createdAfter ? getNodeChangesSinceCreation(existing, createdAfter) : [];
+          const laterThreads = nextDoc.threads.filter(
+            (t) => t.anchor.kind === "node-point" && t.anchor.nodeId === ch.entityId && !sameVersionCreatedThreadIds.has(t.id)
+          );
+          const initialFocusSessionIdsForNode = new Set(
+            targetDetail.snapshot ? targetDetail.snapshot.focusSessions.filter((s) => s.nodeIds.includes(ch.entityId)).map((s) => s.id) : targetDetail.changes.filter(
+              (c) => c.entityKind === "focus" && Array.isArray(c.after?.nodeIds) && c.after.nodeIds.includes(ch.entityId)
+            ).map((c) => c.entityId)
+          );
+          const laterFocusSessionsForNode = nextDoc.focusSessions.filter(
+            (s) => s.nodeIds.includes(ch.entityId) && !initialFocusSessionIdsForNode.has(s.id)
+          );
+          if (changedFields.length > 0 || laterThreads.length > 0 || laterFocusSessionsForNode.length > 0) {
+            if (changedFields.length > 0) {
+              skippedConflicts.push({
+                entityKind: "node",
+                entityId: existing.id,
+                entityTitle: existing.title,
+                field: changedFields.join(", "),
+                reason: `Node "${existing.title}" was modified after creation (${changedFields.join(", ")}) and was preserved instead of deleted.`
+              });
+            }
+            if (laterThreads.length > 0) {
+              skippedConflicts.push({
+                entityKind: "node",
+                entityId: existing.id,
+                entityTitle: existing.title,
+                field: "threads",
+                reason: `Node "${existing.title}" has ${laterThreads.length} comment thread(s) anchored after creation and was preserved instead of deleted.`
+              });
+            }
+            let addedHiddenNodeSessionConflict = false;
+            for (const laterSession of laterFocusSessionsForNode) {
+              const visible = options?.canSeeSession ? options.canSeeSession(laterSession.id) : true;
+              if (visible) {
+                skippedConflicts.push({
+                  entityKind: "node",
+                  entityId: existing.id,
+                  entityTitle: existing.title,
+                  field: "focusSessions",
+                  reason: `Node "${existing.title}" was added to Focus Session "${laterSession.name}" after creation and was preserved instead of deleted.`
+                });
+              } else if (!addedHiddenNodeSessionConflict) {
+                addedHiddenNodeSessionConflict = true;
+                skippedConflicts.push({
+                  entityKind: "node",
+                  entityId: existing.id,
+                  entityTitle: existing.title,
+                  field: "focusSessions",
+                  reason: "Entity is referenced by another Focus Session"
+                });
+              }
+            }
+          } else {
+            if (existing.type === "web-preview") affectedWebPreviewIds.add(existing.id);
+            nextDoc.nodes = nextDoc.nodes.filter((n) => n.id !== ch.entityId);
+            nextDoc.threads = nextDoc.threads.filter(
+              (t) => !(t.anchor.kind === "node-point" && t.anchor.nodeId === ch.entityId)
+            );
+            for (const s of nextDoc.focusSessions) {
+              s.nodeIds = s.nodeIds.filter((id) => id !== ch.entityId);
+            }
+          }
         }
       } else if (ch.operation === "deleted" && ch.before) {
         const restoredNode = structuredClone(ch.before);
@@ -51658,22 +52374,47 @@ function buildSurgicalRevertDocument(currentDoc, targetDetail, options) {
           nextDoc.nodes.push(restoredNode);
         }
         if (options?.autoAddRestoredToSessionId) {
-          const s = nextDoc.focusSessions.find((fs12) => fs12.id === options.autoAddRestoredToSessionId);
+          const s = nextDoc.focusSessions.find((fs11) => fs11.id === options.autoAddRestoredToSessionId);
           if (s && !s.nodeIds.includes(restoredNode.id)) s.nodeIds.push(restoredNode.id);
         }
       } else if (ch.operation === "updated" && ch.before) {
         const live = nextDoc.nodes.find((n) => n.id === ch.entityId);
         if (live) {
-          const previewChanged = applyNodeFieldUndo(live, ch.before, ch.fields);
-          if (live.groupId && !nextDoc.groups.some((g) => g.id === live.groupId)) {
-            live.groupId = null;
+          const afterNode = ch.after ?? null;
+          const isOnlyPreservedGroupAttach = ch.fields.length === 1 && ch.fields[0].field === "groupId" && Boolean(afterNode?.groupId && preservedCreatedGroupIds.has(afterNode.groupId));
+          if (!isOnlyPreservedGroupAttach) {
+            const previewChanged = applyNodeFieldUndo(
+              live,
+              ch.before,
+              afterNode,
+              ch.fields,
+              skippedConflicts
+            );
+            if (live.groupId && !nextDoc.groups.some((g) => g.id === live.groupId)) {
+              live.groupId = null;
+            }
+            if (previewChanged) affectedWebPreviewIds.add(live.id);
           }
-          if (previewChanged) affectedWebPreviewIds.add(live.id);
         }
       }
     } else if (ch.entityKind === "thread") {
       if (ch.operation === "created") {
-        nextDoc.threads = nextDoc.threads.filter((t) => t.id !== ch.entityId);
+        const liveThread = nextDoc.threads.find((t) => t.id === ch.entityId);
+        if (liveThread) {
+          const createdAfter = ch.after ?? null;
+          const changedFields = createdAfter ? getThreadChangesSinceCreation(liveThread, createdAfter) : [];
+          if (changedFields.length > 0) {
+            skippedConflicts.push({
+              entityKind: "thread",
+              entityId: liveThread.id,
+              entityTitle: `Pin #${liveThread.pinNumber}`,
+              field: changedFields.join(", "),
+              reason: `Comment thread Pin #${liveThread.pinNumber} was modified after creation (${changedFields.join(", ")}) and was preserved instead of deleted.`
+            });
+          } else {
+            nextDoc.threads = nextDoc.threads.filter((t) => t.id !== ch.entityId);
+          }
+        }
       } else if (ch.operation === "deleted" && ch.before) {
         const restoredThread = structuredClone(ch.before);
         const anchorValid = restoredThread.anchor.kind === "canvas-point" || nextDoc.nodes.some((n) => n.id === restoredThread.anchor.nodeId);
@@ -51684,17 +52425,36 @@ function buildSurgicalRevertDocument(currentDoc, targetDetail, options) {
       } else if (ch.operation === "updated" && ch.before) {
         const live = nextDoc.threads.find((t) => t.id === ch.entityId);
         if (live) {
-          applyThreadFieldUndo(live, ch.before, ch.after ?? null, ch.fields);
+          applyThreadFieldUndo(
+            live,
+            ch.before,
+            ch.after ?? null,
+            ch.fields,
+            skippedConflicts
+          );
         }
       }
     } else if (ch.entityKind === "focus") {
       const validNodeIds = new Set(nextDoc.nodes.map((n) => n.id));
       const validGroupIds = new Set(nextDoc.groups.map((g) => g.id));
       if (ch.operation === "created") {
-        if (nextDoc.focusSessions.length > 1) {
-          nextDoc.focusSessions = nextDoc.focusSessions.filter((s) => s.id !== ch.entityId);
-          if (nextDoc.activeFocusSessionId === ch.entityId) {
-            nextDoc.activeFocusSessionId = nextDoc.focusSessions[0]?.id ?? null;
+        const liveSession = nextDoc.focusSessions.find((s) => s.id === ch.entityId);
+        if (liveSession) {
+          const createdAfter = ch.after ?? null;
+          const changedFields = createdAfter ? getFocusChangesSinceCreation(liveSession, createdAfter) : [];
+          if (changedFields.length > 0) {
+            skippedConflicts.push({
+              entityKind: "focus",
+              entityId: liveSession.id,
+              entityTitle: liveSession.name,
+              field: changedFields.join(", "),
+              reason: `Focus session "${liveSession.name}" was modified after creation (${changedFields.join(", ")}) and was preserved instead of deleted.`
+            });
+          } else if (nextDoc.focusSessions.length > 1) {
+            nextDoc.focusSessions = nextDoc.focusSessions.filter((s) => s.id !== ch.entityId);
+            if (nextDoc.activeFocusSessionId === ch.entityId) {
+              nextDoc.activeFocusSessionId = nextDoc.focusSessions[0]?.id ?? null;
+            }
           }
         }
       } else if (ch.operation === "deleted" && ch.before) {
@@ -51708,30 +52468,109 @@ function buildSurgicalRevertDocument(currentDoc, targetDetail, options) {
       } else if (ch.operation === "updated" && ch.before) {
         const live = nextDoc.focusSessions.find((s) => s.id === ch.entityId);
         const prev = ch.before;
+        const after = ch.after ?? null;
         if (live) {
-          live.name = prev.name;
-          live.color = prev.color;
-          live.note = prev.note;
-          live.nodeIds = prev.nodeIds.filter((id) => validNodeIds.has(id));
-          live.groupIds = prev.groupIds.filter((id) => validGroupIds.has(id));
-          live.restrictionMode = prev.restrictionMode;
-          live.allowCreate = prev.allowCreate;
-          live.exclusiveWriteLock = prev.exclusiveWriteLock;
-          live.assignedAgent = prev.assignedAgent ?? null;
-          live.updatedAt = now;
+          let focusApplied = false;
+          const recordFocusConflict = (field) => {
+            skippedConflicts.push({
+              entityKind: "focus",
+              entityId: live.id,
+              entityTitle: live.name,
+              field,
+              reason: `Field "${field}" was modified by a later edit and was preserved instead of overwritten.`
+            });
+          };
+          for (const f of ch.fields) {
+            switch (f.field) {
+              case "name":
+                if (after && !deepEqual(live.name, after.name)) recordFocusConflict("name");
+                else {
+                  live.name = prev.name;
+                  focusApplied = true;
+                }
+                break;
+              case "color":
+                if (after && !deepEqual(live.color, after.color)) recordFocusConflict("color");
+                else {
+                  live.color = prev.color;
+                  focusApplied = true;
+                }
+                break;
+              case "note":
+                if (after && !deepEqual(live.note, after.note)) recordFocusConflict("note");
+                else {
+                  live.note = prev.note;
+                  focusApplied = true;
+                }
+                break;
+              case "restrictionMode":
+                if (after && !deepEqual(live.restrictionMode, after.restrictionMode)) recordFocusConflict("restrictionMode");
+                else {
+                  live.restrictionMode = prev.restrictionMode;
+                  focusApplied = true;
+                }
+                break;
+              case "allowCreate":
+                if (after && !deepEqual(live.allowCreate, after.allowCreate)) recordFocusConflict("allowCreate");
+                else {
+                  live.allowCreate = prev.allowCreate;
+                  focusApplied = true;
+                }
+                break;
+              case "exclusiveWriteLock":
+                if (after && !deepEqual(live.exclusiveWriteLock, after.exclusiveWriteLock)) recordFocusConflict("exclusiveWriteLock");
+                else {
+                  live.exclusiveWriteLock = prev.exclusiveWriteLock;
+                  focusApplied = true;
+                }
+                break;
+              case "assignedAgent":
+                if (after && !deepEqual(live.assignedAgent ?? null, after.assignedAgent ?? null)) recordFocusConflict("assignedAgent");
+                else {
+                  live.assignedAgent = prev.assignedAgent ?? null;
+                  focusApplied = true;
+                }
+                break;
+              case "nodeIds":
+                if (after && !deepEqual(live.nodeIds, after.nodeIds)) recordFocusConflict("nodeIds");
+                else {
+                  live.nodeIds = prev.nodeIds.filter((id) => validNodeIds.has(id));
+                  focusApplied = true;
+                }
+                break;
+              case "groupIds":
+                if (after && !deepEqual(live.groupIds, after.groupIds)) recordFocusConflict("groupIds");
+                else {
+                  live.groupIds = prev.groupIds.filter((id) => validGroupIds.has(id));
+                  focusApplied = true;
+                }
+                break;
+              default:
+                break;
+            }
+          }
+          if (focusApplied) {
+            live.updatedAt = now;
+          }
         }
       }
     }
   }
   const currentAssets = collectAssetFilenamesFromDoc(currentDoc);
   const nextAssets = collectAssetFilenamesFromDoc(nextDoc);
-  const label = options?.entityId && selectedChanges[0] ? `Undid v${targetDetail.version} on ${selectedChanges[0].entityKind} "${selectedChanges[0].entityTitle}"` : `Undid change v${targetDetail.version} (${targetDetail.summary})`;
+  let label = options?.entityId && selectedChanges[0] ? `Undid v${targetDetail.version} on ${selectedChanges[0].entityKind} "${selectedChanges[0].entityTitle}"` : `Undid change v${targetDetail.version} (${targetDetail.summary})`;
+  if (skippedConflicts.length > 0) {
+    const fieldList = skippedConflicts.map((c) => `${c.entityTitle}.${c.field}`).slice(0, 3).join(", ");
+    const extra = skippedConflicts.length > 3 ? ` (+${skippedConflicts.length - 3} more)` : "";
+    label += ` \u2014 preserved ${skippedConflicts.length} newer edit${skippedConflicts.length === 1 ? "" : "s"} (${fieldList}${extra})`;
+  }
   return {
     nextDoc,
     affectedWebPreviewIds: Array.from(affectedWebPreviewIds),
     assetsToRestore: Array.from(nextAssets).filter((f) => !currentAssets.has(f)),
     assetsToArchive: Array.from(currentAssets).filter((f) => !nextAssets.has(f)),
-    summary: label
+    summary: label,
+    skippedConflicts
   };
 }
 var HistoryManager = class {
@@ -51817,6 +52656,9 @@ var HistoryManager = class {
     const changes = computeDocumentChanges(params.beforeDoc, params.afterDoc);
     if (changes.length === 0 && !params.forceRecord && !params.checkpointLabel) {
       return null;
+    }
+    if (params.minVersion !== void 0 && this.index.nextVersion < params.minVersion) {
+      this.index.nextVersion = params.minVersion;
     }
     const version2 = this.index.nextVersion++;
     const timestamp = params.afterDoc.updatedAt || (/* @__PURE__ */ new Date()).toISOString();
@@ -52061,6 +52903,7 @@ var HistoryManager = class {
 };
 
 // server/sandbox.ts
+import crypto3 from "node:crypto";
 var SandboxError = class extends Error {
   statusCode;
   code;
@@ -52079,6 +52922,155 @@ var SandboxError = class extends Error {
     }
   }
 };
+var ORCA_SESSION_COOKIE_NAME = "dc_orca_session";
+function constantTimeEquals(a, b) {
+  const bufA = Buffer.from(a, "utf-8");
+  const bufB = Buffer.from(b, "utf-8");
+  if (bufA.length !== bufB.length) return false;
+  return crypto3.timingSafeEqual(bufA, bufB);
+}
+function parseCookieHeader(cookieHeader, name) {
+  if (!cookieHeader) return void 0;
+  const parts = cookieHeader.split(";");
+  for (const part of parts) {
+    const eqIdx = part.indexOf("=");
+    if (eqIdx === -1) continue;
+    const key = part.slice(0, eqIdx).trim();
+    if (key !== name) continue;
+    const rawVal = part.slice(eqIdx + 1).trim();
+    if (!rawVal) return void 0;
+    try {
+      return decodeURIComponent(rawVal);
+    } catch {
+      return rawVal;
+    }
+  }
+  return void 0;
+}
+var CAPABILITY_PREFIX = "dc1";
+function createCapabilitySecret() {
+  return crypto3.randomBytes(32).toString("hex");
+}
+function issueCapabilityToken(secret, claims) {
+  if (!secret) {
+    throw new Error("Capability secret is required to issue a token.");
+  }
+  const jti = claims.jti?.trim() || crypto3.randomBytes(6).toString("hex");
+  const normalized = {
+    role: claims.role,
+    ...claims.boardId ? { boardId: claims.boardId.trim() } : {},
+    ...claims.focusSessionId ? { focusSessionId: claims.focusSessionId.trim() } : {},
+    ...claims.agentName ? { agentName: claims.agentName.trim() } : {},
+    ...claims.principalId ? { principalId: claims.principalId.trim() } : {},
+    ...claims.nodeId ? { nodeId: claims.nodeId.trim() } : {},
+    ...claims.sessionCookie === true ? { sessionCookie: true } : {},
+    ...typeof claims.port === "number" && Number.isInteger(claims.port) && claims.port > 0 ? { port: claims.port } : {},
+    jti,
+    iat: typeof claims.iat === "number" && Number.isFinite(claims.iat) ? claims.iat : Math.floor(Date.now() / 1e3),
+    ...typeof claims.exp === "number" && Number.isFinite(claims.exp) ? { exp: claims.exp } : {}
+  };
+  const payloadB64 = Buffer.from(JSON.stringify(normalized), "utf-8").toString("base64url");
+  const sigB64 = crypto3.createHmac("sha256", secret).update(payloadB64).digest("base64url");
+  return `${CAPABILITY_PREFIX}.${payloadB64}.${sigB64}`;
+}
+function issueOrcaSessionCookie(secret, port, ttlSeconds = 12 * 60 * 60) {
+  if (!Number.isInteger(port) || port <= 0) {
+    throw new Error("Valid bound port is required to issue an Orca session cookie.");
+  }
+  return issueCapabilityToken(secret, {
+    role: "human",
+    sessionCookie: true,
+    port,
+    exp: Math.floor(Date.now() / 1e3) + ttlSeconds
+  });
+}
+function verifyOrcaSessionCookie(secret, cookieValue, expectedPort) {
+  if (!Number.isInteger(expectedPort) || expectedPort <= 0) return null;
+  const claims = verifyCapabilityToken(secret, cookieValue);
+  if (!claims) return null;
+  if (claims.role !== "human" || claims.sessionCookie !== true) return null;
+  if (claims.nodeId || claims.boardId || claims.focusSessionId) return null;
+  if (claims.port !== expectedPort) return null;
+  return claims;
+}
+function verifyCapabilityToken(secret, token) {
+  if (!secret || !token || typeof token !== "string") return null;
+  const trimmed = token.trim();
+  if (!trimmed) return null;
+  const parts = trimmed.split(".");
+  if (parts.length !== 3 || parts[0] !== CAPABILITY_PREFIX) return null;
+  const [, payloadB64, sigB64] = parts;
+  if (!payloadB64 || !sigB64) return null;
+  const expectedSig = crypto3.createHmac("sha256", secret).update(payloadB64).digest("base64url");
+  const providedBuf = Buffer.from(sigB64, "utf-8");
+  const expectedBuf = Buffer.from(expectedSig, "utf-8");
+  if (providedBuf.length !== expectedBuf.length || !crypto3.timingSafeEqual(providedBuf, expectedBuf)) {
+    return null;
+  }
+  let parsed;
+  try {
+    parsed = JSON.parse(Buffer.from(payloadB64, "base64url").toString("utf-8"));
+  } catch {
+    return null;
+  }
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return null;
+  const obj = parsed;
+  if (obj.role !== "human" && obj.role !== "agent") return null;
+  if (typeof obj.iat !== "number" || !Number.isFinite(obj.iat)) return null;
+  if (obj.exp !== void 0) {
+    if (typeof obj.exp !== "number" || !Number.isFinite(obj.exp)) return null;
+    const now = obj.exp < 1e12 ? Date.now() / 1e3 : Date.now();
+    if (now > obj.exp) return null;
+  }
+  if (obj.boardId !== void 0 && typeof obj.boardId !== "string") return null;
+  if (obj.focusSessionId !== void 0 && typeof obj.focusSessionId !== "string") return null;
+  if (obj.agentName !== void 0 && typeof obj.agentName !== "string") return null;
+  if (obj.principalId !== void 0 && typeof obj.principalId !== "string") return null;
+  if (obj.nodeId !== void 0 && typeof obj.nodeId !== "string") return null;
+  if (obj.jti !== void 0 && typeof obj.jti !== "string") return null;
+  if (obj.sessionCookie !== void 0 && typeof obj.sessionCookie !== "boolean") return null;
+  if (obj.port !== void 0 && (typeof obj.port !== "number" || !Number.isInteger(obj.port) || obj.port <= 0)) {
+    return null;
+  }
+  return {
+    role: obj.role,
+    ...obj.boardId?.trim() ? { boardId: obj.boardId.trim() } : {},
+    ...obj.focusSessionId?.trim() ? { focusSessionId: obj.focusSessionId.trim() } : {},
+    ...obj.agentName?.trim() ? { agentName: obj.agentName.trim() } : {},
+    ...obj.principalId?.trim() ? { principalId: obj.principalId.trim() } : {},
+    ...obj.nodeId?.trim() ? { nodeId: obj.nodeId.trim() } : {},
+    ...obj.jti?.trim() ? { jti: obj.jti.trim() } : {},
+    ...obj.sessionCookie === true ? { sessionCookie: true } : {},
+    ...typeof obj.port === "number" ? { port: obj.port } : {},
+    iat: obj.iat,
+    ...typeof obj.exp === "number" ? { exp: obj.exp } : {}
+  };
+}
+function actorFromCapabilityClaims(claims) {
+  const isAgent = claims.role === "agent";
+  const principalId = claims.principalId?.trim() || `cap:${claims.role}:${crypto3.createHash("sha256").update(
+    JSON.stringify({
+      role: claims.role,
+      boardId: claims.boardId ?? null,
+      focusSessionId: claims.focusSessionId ?? null,
+      agentName: claims.agentName ?? null,
+      nodeId: claims.nodeId ?? null,
+      jti: claims.jti ?? null,
+      iat: claims.iat,
+      exp: claims.exp ?? null
+    })
+  ).digest("hex").slice(0, 16)}`;
+  return {
+    role: claims.role,
+    agentName: claims.agentName || (isAgent ? "Design Agent" : "You"),
+    principalId,
+    boundFocusSession: claims.focusSessionId,
+    isHardBound: isAgent && Boolean(claims.focusSessionId),
+    boundBoardId: claims.boardId,
+    boundNodeId: claims.nodeId,
+    authenticatedByCapability: true
+  };
+}
 var HUMAN_ACTOR = {
   role: "human",
   agentName: "You",
@@ -52094,9 +53086,13 @@ function normalizeAgentActor(baseActor, overrides) {
   return {
     role,
     agentName,
+    principalId: baseActor?.principalId,
     boundFocusSession: baseActor?.boundFocusSession,
     requestedFocusSession: overrides?.focusSession?.trim() || baseActor?.requestedFocusSession,
-    isHardBound
+    isHardBound,
+    boundBoardId: baseActor?.boundBoardId,
+    boundNodeId: baseActor?.boundNodeId,
+    authenticatedByCapability: baseActor?.authenticatedByCapability
   };
 }
 function findFocusSession(doc, ref) {
@@ -52709,14 +53705,13 @@ function toVersionActor(doc, actor) {
 }
 
 // server/store.ts
-var MIME_TO_EXT = {
-  "image/png": ".png",
-  "image/jpeg": ".jpg",
-  "image/jpg": ".jpg",
-  "image/webp": ".webp",
-  "image/gif": ".gif",
-  "image/svg+xml": ".svg",
-  "image/avif": ".avif"
+var FORMAT_TO_IMAGE_META = {
+  png: { mimeType: "image/png", ext: ".png" },
+  jpeg: { mimeType: "image/jpeg", ext: ".jpg" },
+  webp: { mimeType: "image/webp", ext: ".webp" },
+  gif: { mimeType: "image/gif", ext: ".gif" },
+  svg: { mimeType: "image/svg+xml", ext: ".svg" },
+  avif: { mimeType: "image/avif", ext: ".avif" }
 };
 var EXT_TO_MIME = {
   ".png": "image/png",
@@ -52727,6 +53722,15 @@ var EXT_TO_MIME = {
   ".svg": "image/svg+xml",
   ".avif": "image/avif"
 };
+function createHttpError(message, statusCode) {
+  const err = new Error(message);
+  err.statusCode = statusCode;
+  return err;
+}
+function isPathInsideDir(realDir, realTarget) {
+  const rel = path3.relative(realDir, realTarget);
+  return rel !== "" && !rel.startsWith("..") && !path3.isAbsolute(rel);
+}
 var FOCUS_COLOR_CYCLE = ["amber", "indigo", "emerald", "rose", "violet", "sky"];
 var PREVIEW_LIFECYCLE_BRIDGE = `<style data-dc-bridge>html.dc-paused *,html.dc-paused *::before,html.dc-paused *::after{animation-play-state:paused!important;transition:none!important;}</style><script data-dc-bridge>(function(){if(window.__dcLifecycleInstalled)return;window.__dcLifecycleInstalled=true;var origRAF=window.requestAnimationFrame.bind(window);var origCAF=window.cancelAnimationFrame.bind(window);var paused=false;var nextId=1000000;var queued=new Map();window.requestAnimationFrame=function(cb){if(!paused)return origRAF(cb);var id=nextId++;queued.set(id,cb);return id;};window.cancelAnimationFrame=function(id){if(queued.has(id)){queued.delete(id);return;}origCAF(id);};window.addEventListener("message",function(ev){var d=ev&&ev.data;if(!d||d.type!=="design-canvas:set-active")return;var nextPaused=!d.active;if(nextPaused===paused)return;paused=nextPaused;document.documentElement.classList.toggle("dc-paused",paused);if(!paused&&queued.size>0){var cbs=Array.from(queued.values());queued.clear();for(var i=0;i<cbs.length;i++){origRAF(cbs[i]);}}});})();</script>`;
 function createEmptyFocus() {
@@ -52787,6 +53791,7 @@ function createEmptyCanvasDocument(id = "default", name = "Untitled Design Board
     focusSessions: [defaultSession],
     activeFocusSessionId: defaultSession.id,
     currentVersion: 1,
+    stateRevision: 1,
     updatedAt: defaultSession.updatedAt
   };
 }
@@ -52826,6 +53831,8 @@ function normalizeCanvasDocument(parsed, fallbackId = "default", fallbackName = 
     focusSessions = [migrated];
   }
   const activeId = typeof parsed.activeFocusSessionId === "string" && focusSessions.some((s) => s.id === parsed.activeFocusSessionId) ? parsed.activeFocusSessionId : focusSessions[0].id;
+  const currentVersion = typeof parsed.currentVersion === "number" ? parsed.currentVersion : 1;
+  const parsedStateRev = typeof parsed.stateRevision === "number" && Number.isFinite(parsed.stateRevision) && parsed.stateRevision >= 1 ? Math.floor(parsed.stateRevision) : 1;
   const doc = {
     id: typeof parsed.id === "string" && parsed.id.trim() && parsed.id !== "__new__" ? parsed.id.trim() : fallbackId,
     name: typeof parsed.name === "string" && parsed.name.trim() ? parsed.name.trim() : fallbackName,
@@ -52836,7 +53843,8 @@ function normalizeCanvasDocument(parsed, fallbackId = "default", fallbackName = 
     focus: createEmptyFocus(),
     focusSessions,
     activeFocusSessionId: activeId,
-    currentVersion: typeof parsed.currentVersion === "number" ? parsed.currentVersion : 1,
+    currentVersion,
+    stateRevision: Math.max(1, currentVersion, parsedStateRev),
     updatedAt: now
   };
   syncLegacyFocusProjection(doc);
@@ -52864,18 +53872,37 @@ var CanvasStore = class {
   defaultName;
   events = new EventEmitter();
   doc;
+  disposed = false;
+  allowedImportRoots = [];
+  revertIdempotencyCache = /* @__PURE__ */ new Map();
+  dispose() {
+    this.disposed = true;
+  }
+  isDisposed() {
+    return this.disposed;
+  }
+  setAllowedImportRoots(roots) {
+    this.allowedImportRoots = roots.map((r) => r.trim()).filter((r) => r.length > 0).map((r) => path3.resolve(r));
+  }
   constructor(dataDir, options) {
     this.boardId = options?.boardId?.trim() || "default";
     this.defaultName = options?.defaultName?.trim() || "Untitled Design Board";
     this.dataDir = path3.resolve(dataDir || process.env.CANVAS_DATA_DIR || path3.join(process.cwd(), "data"));
     this.assetsDir = path3.join(this.dataDir, "assets");
     this.docPath = path3.join(this.dataDir, "canvas.json");
+    if (options?.allowedImportRoots) {
+      this.setAllowedImportRoots(options.allowedImportRoots);
+    }
     fs3.mkdirSync(this.assetsDir, { recursive: true });
     this.history = new HistoryManager(this.dataDir);
     this.doc = this.loadFromDisk();
     const baseline = this.history.ensureBaseline(this.doc);
     if (this.doc.currentVersion !== baseline.version) {
       this.doc.currentVersion = baseline.version;
+      this.doc.stateRevision = Math.max(1, this.doc.stateRevision ?? 1, baseline.version);
+      this.saveToDisk(this.doc);
+    } else if (typeof this.doc.stateRevision !== "number" || this.doc.stateRevision < this.doc.currentVersion) {
+      this.doc.stateRevision = Math.max(1, this.doc.currentVersion);
       this.saveToDisk(this.doc);
     }
   }
@@ -52898,36 +53925,69 @@ var CanvasStore = class {
   /**
    * Synchronizes an externally loaded or edited CanvasDocument (e.g. from an Orca .canvas.json
    * custom editor session or disk edit) into this live store without creating noisy no-op versions.
+   * Never regresses `currentVersion`, and records an external-sync history entry whenever
+   * incoming content actually differs from the live document.
    */
   hydrateDocument(incoming, options) {
+    if (this.disposed) {
+      throw createHttpError(`Canvas store "${this.boardId}" has been disposed.`, 409);
+    }
     const normalized = normalizeCanvasDocument(incoming, this.boardId, this.defaultName);
     const beforeDoc = structuredClone(this.doc);
     const changes = computeDocumentChanges(beforeDoc, normalized);
     if (changes.length === 0) {
       return this.getCanvas();
     }
+    const floorVersion = Math.max(this.doc.currentVersion, normalized.currentVersion || 1);
+    const prevStateRevision = Math.max(1, this.doc.stateRevision ?? this.doc.currentVersion ?? 1);
+    const incomingStateRevision = Math.max(1, normalized.stateRevision ?? normalized.currentVersion ?? 1);
     this.doc = normalized;
-    if (options?.recordHistory) {
-      return this.commit(beforeDoc, {
-        action: "node:updated",
-        actor: HUMAN_ACTOR,
-        summary: `Synced external edit to "${normalized.name}"`
-      }).doc;
+    this.doc.currentVersion = floorVersion;
+    if (options?.recordHistory === false) {
+      this.doc.stateRevision = Math.max(prevStateRevision, incomingStateRevision, floorVersion) + 1;
+      this.doc.updatedAt = normalized.updatedAt || (/* @__PURE__ */ new Date()).toISOString();
+      syncLegacyFocusProjection(this.doc);
+      this.saveToDisk(this.doc);
+      const snapshot = structuredClone(this.doc);
+      this.events.emit("change", snapshot);
+      return snapshot;
     }
-    this.doc.updatedAt = (/* @__PURE__ */ new Date()).toISOString();
-    syncLegacyFocusProjection(this.doc);
-    this.saveToDisk(this.doc);
-    const snapshot = structuredClone(this.doc);
-    this.events.emit("change", snapshot);
-    return snapshot;
+    this.doc.stateRevision = Math.max(prevStateRevision, incomingStateRevision);
+    return this.commit(beforeDoc, {
+      action: "node:updated",
+      actor: HUMAN_ACTOR,
+      summary: `Synced external edit to "${normalized.name}"`,
+      minVersion: floorVersion + 1
+    }).doc;
+  }
+  assertExpectedVersion(expectedVersion) {
+    if (expectedVersion === void 0) return;
+    if (this.doc.currentVersion === expectedVersion) return;
+    let diffHint = "";
+    try {
+      const cmp = this.compareVersions(expectedVersion, this.doc.currentVersion);
+      const actors = cmp.actors.length > 0 ? ` by ${cmp.actors.join(", ")}` : "";
+      diffHint = ` Intervening changes${actors}: ${cmp.summary}. Call get_canvas or compare_versions(${expectedVersion}, ${this.doc.currentVersion}) before retrying.`;
+    } catch {
+      diffHint = " Call get_canvas to refresh before retrying.";
+    }
+    throw new SandboxError(
+      `Version conflict: expected canvas v${expectedVersion}, but current board "${this.doc.name}" is at v${this.doc.currentVersion}.${diffHint}`,
+      409,
+      "VERSION_CONFLICT"
+    );
   }
   saveToDisk(doc) {
+    if (this.disposed) return;
     fs3.mkdirSync(this.dataDir, { recursive: true });
     const tmpPath = `${this.docPath}.${process.pid}.${Date.now()}.tmp`;
     fs3.writeFileSync(tmpPath, JSON.stringify(doc, null, 2), "utf-8");
     fs3.renameSync(tmpPath, this.docPath);
   }
   commit(beforeDoc, meta) {
+    if (this.disposed) {
+      throw createHttpError(`Canvas store "${this.boardId}" has been disposed.`, 409);
+    }
     syncLegacyFocusProjection(this.doc);
     this.doc.updatedAt = (/* @__PURE__ */ new Date()).toISOString();
     const versionActor = toVersionActor(this.doc, meta.actor ?? HUMAN_ACTOR);
@@ -52941,11 +54001,18 @@ var CanvasStore = class {
       checkpointLabel: meta.checkpointLabel,
       forceRecord: meta.forceRecord,
       revertedFromVersion: meta.revertedFromVersion,
-      revertScope: meta.revertScope
+      revertScope: meta.revertScope,
+      minVersion: meta.minVersion
     });
     if (recorded) {
       this.doc.currentVersion = recorded.version;
     }
+    const prevStateRevision = Math.max(
+      1,
+      beforeDoc.stateRevision ?? beforeDoc.currentVersion ?? 1,
+      this.doc.stateRevision ?? 1
+    );
+    this.doc.stateRevision = Math.max(prevStateRevision + 1, this.doc.currentVersion);
     this.saveToDisk(this.doc);
     const snapshot = structuredClone(this.doc);
     this.events.emit("change", snapshot);
@@ -52970,6 +54037,7 @@ var CanvasStore = class {
     return () => this.events.off("history", listener);
   }
   emitAgentActivity(action, detail, extra) {
+    const actorId = extra?.actorId ?? extra?.actor?.principalId;
     const activity = {
       id: nanoid(10),
       action,
@@ -52977,7 +54045,8 @@ var CanvasStore = class {
       nodeId: extra?.nodeId,
       groupId: extra?.groupId,
       threadId: extra?.threadId,
-      agentName: extra?.agentName,
+      agentName: extra?.agentName ?? extra?.actor?.agentName,
+      ...actorId ? { actorId } : {},
       focusSessionId: extra?.focusSessionId,
       focusSessionName: extra?.focusSessionName,
       version: extra?.version ?? this.doc.currentVersion,
@@ -52987,6 +54056,9 @@ var CanvasStore = class {
     return activity;
   }
   getCanvas(actor) {
+    return filterDocumentForActor(this.doc, actor);
+  }
+  getScopedCanvas(actor) {
     return filterDocumentForActor(this.doc, actor);
   }
   getNode(nodeId, actor) {
@@ -53073,14 +54145,203 @@ var CanvasStore = class {
     const found = this.doc.threads.find((t) => t.id === threadId);
     return found ? structuredClone(found) : void 0;
   }
+  lstatExists(targetPath) {
+    try {
+      fs3.lstatSync(targetPath);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+  resolveContainedAssetPath(fileName) {
+    const safeName = path3.basename(fileName);
+    const candidate = path3.join(this.assetsDir, safeName);
+    const resolvedDir = path3.resolve(this.assetsDir);
+    const resolvedCandidate = path3.resolve(candidate);
+    if (!isPathInsideDir(resolvedDir, resolvedCandidate)) {
+      throw createHttpError(`Asset path escapes board assets directory: ${safeName}`, 403);
+    }
+    const existsOnDisk = fs3.existsSync(candidate) || this.lstatExists(candidate);
+    if (!existsOnDisk) {
+      return resolvedCandidate;
+    }
+    const realAssetsDir = fs3.realpathSync(this.assetsDir);
+    let realTarget;
+    try {
+      realTarget = fs3.realpathSync(candidate);
+    } catch {
+      throw createHttpError(`Asset symlink could not be resolved safely: ${safeName}`, 403);
+    }
+    if (!isPathInsideDir(realAssetsDir, realTarget)) {
+      throw createHttpError(`Asset symlink escapes board assets directory: ${safeName}`, 403);
+    }
+    return realTarget;
+  }
+  openContainedAssetFd(filename) {
+    const safeName = path3.basename(filename);
+    const diskPath = this.resolveContainedAssetPath(safeName);
+    if (!fs3.existsSync(diskPath)) {
+      throw createHttpError(`Asset not found: ${safeName}`, 404);
+    }
+    const fd = fs3.openSync(diskPath, "r");
+    try {
+      const stat = fs3.fstatSync(fd);
+      if (!stat.isFile()) {
+        throw createHttpError(`Asset is not a regular file: ${safeName}`, 403);
+      }
+      const realAssetsDir = fs3.realpathSync(this.assetsDir);
+      const realDiskPath = fs3.realpathSync(diskPath);
+      if (!isPathInsideDir(realAssetsDir, realDiskPath)) {
+        throw createHttpError(`Asset symlink escapes board assets directory: ${safeName}`, 403);
+      }
+      const pathStat = fs3.statSync(realDiskPath);
+      if (pathStat.dev !== stat.dev || pathStat.ino !== stat.ino) {
+        throw createHttpError(`Asset changed concurrently during open: ${safeName}`, 409);
+      }
+      const fileKey = `${stat.dev}:${stat.ino}:${stat.mtimeMs}:${stat.size}`;
+      return { fd, diskPath: realDiskPath, stat, fileKey };
+    } catch (err) {
+      try {
+        fs3.closeSync(fd);
+      } catch {
+      }
+      throw err;
+    }
+  }
+  readContainedAssetBuffer(filename) {
+    const opened = this.openContainedAssetFd(filename);
+    try {
+      const size = opened.stat.size;
+      const buf = Buffer.allocUnsafe(size);
+      let offset = 0;
+      while (offset < size) {
+        const bytesRead = fs3.readSync(opened.fd, buf, offset, size - offset, offset);
+        if (bytesRead <= 0) break;
+        offset += bytesRead;
+      }
+      return {
+        buffer: offset === size ? buf : buf.subarray(0, offset),
+        diskPath: opened.diskPath,
+        stat: opened.stat,
+        fileKey: opened.fileKey
+      };
+    } finally {
+      try {
+        fs3.closeSync(opened.fd);
+      } catch {
+      }
+    }
+  }
   getAssetDiskPath(node) {
     const fileName = path3.basename(node.assetUrl);
-    return path3.join(this.assetsDir, fileName);
+    return this.resolveContainedAssetPath(fileName);
   }
   getPosterDiskPath(node) {
     if (!node.posterUrl) return null;
     const fileName = path3.basename(node.posterUrl);
-    return path3.join(this.assetsDir, fileName);
+    return this.resolveContainedAssetPath(fileName);
+  }
+  /**
+   * P1-06: Opens the video via a verified contained descriptor, stages bytes into a private
+   * temporary file from that verified FD (never reopening the asset path), runs ffmpeg on the
+   * staged copy, and deletes the temporary directory in `finally`.
+   */
+  async extractContainedVideoFrame(node, timestampSec = 0) {
+    const safeName = path3.basename(node.assetUrl.split("?")[0]);
+    const opened = this.openContainedAssetFd(safeName);
+    let tmpDir = null;
+    let fdClosed = false;
+    const closeOpened = () => {
+      if (fdClosed) return;
+      fdClosed = true;
+      try {
+        fs3.closeSync(opened.fd);
+      } catch {
+      }
+    };
+    try {
+      tmpDir = fs3.mkdtempSync(path3.join(os.tmpdir(), "dc-video-stage-"));
+      try {
+        fs3.chmodSync(tmpDir, 448);
+      } catch {
+      }
+      const rawExt = path3.extname(safeName).toLowerCase();
+      const safeExt = ALLOWED_VIDEO_EXTENSIONS.has(rawExt) ? rawExt : ".mp4";
+      const stagedPath = path3.join(tmpDir, `input${safeExt}`);
+      const outFd = fs3.openSync(stagedPath, "wx", 384);
+      try {
+        const chunkSize = 256 * 1024;
+        const buf = Buffer.allocUnsafe(chunkSize);
+        let position = 0;
+        while (true) {
+          const bytesRead = fs3.readSync(opened.fd, buf, 0, chunkSize, position);
+          if (bytesRead <= 0) break;
+          let written = 0;
+          while (written < bytesRead) {
+            const n = fs3.writeSync(outFd, buf, written, bytesRead - written);
+            if (n <= 0) break;
+            written += n;
+          }
+          position += bytesRead;
+        }
+      } finally {
+        fs3.closeSync(outFd);
+      }
+      closeOpened();
+      return await extractVideoFrameBuffer(stagedPath, timestampSec);
+    } finally {
+      closeOpened();
+      if (tmpDir) {
+        try {
+          fs3.rmSync(tmpDir, { recursive: true, force: true });
+        } catch {
+        }
+      }
+    }
+  }
+  resolveContainedImportPath(filePath, kindLabel = "Import") {
+    const rawResolved = path3.resolve(filePath);
+    if (!fs3.existsSync(rawResolved)) {
+      throw createHttpError(`${kindLabel} file not found: ${rawResolved}`, 404);
+    }
+    const lstat = fs3.lstatSync(rawResolved);
+    if (!lstat.isFile() && !lstat.isSymbolicLink()) {
+      throw createHttpError(`${kindLabel} path is not a regular file: ${rawResolved}`, 400);
+    }
+    let realPath;
+    try {
+      realPath = fs3.realpathSync(rawResolved);
+    } catch {
+      throw createHttpError(`${kindLabel} path cannot be resolved: ${rawResolved}`, 400);
+    }
+    const stat = fs3.statSync(realPath);
+    if (!stat.isFile()) {
+      throw createHttpError(`${kindLabel} path is not a regular file: ${realPath}`, 400);
+    }
+    const envRootRaw = process.env.CANVAS_IMPORT_ROOT?.trim() || "";
+    const envImportRoots = envRootRaw ? envRootRaw.split(path3.delimiter).map((r) => r.trim()).filter(Boolean) : [];
+    const configuredRoots = [...this.allowedImportRoots, ...envImportRoots];
+    if (configuredRoots.length > 0) {
+      const resolvedRoots = [];
+      for (const root of configuredRoots) {
+        try {
+          resolvedRoots.push(fs3.realpathSync(path3.resolve(root)));
+        } catch {
+        }
+      }
+      if (resolvedRoots.length === 0) {
+        throw createHttpError(`Configured CANVAS_IMPORT_ROOT does not exist: ${envRootRaw || configuredRoots[0]}`, 403);
+      }
+      const allowed = resolvedRoots.some((realRoot) => isPathInsideDir(realRoot, realPath));
+      if (!allowed) {
+        const label = envImportRoots.length > 0 ? "CANVAS_IMPORT_ROOT" : "allowed import roots";
+        throw createHttpError(`${kindLabel} path "${realPath}" is outside allowed ${label}`, 403);
+      }
+    }
+    return { realPath, stat };
+  }
+  resolveValidatedImportFile(filePath, kindLabel) {
+    return this.resolveContainedImportPath(filePath, kindLabel);
   }
   cleanupNodeAssets(node) {
     if (node.type === "image" || node.type === "video") {
@@ -53167,13 +54428,24 @@ var CanvasStore = class {
       y: Math.round(topMost)
     };
   }
-  renameCanvas(name, actor) {
+  renameCanvas(name, actor, expectedVersion) {
     assertCanRenameCanvas(this.doc, actor);
+    this.assertExpectedVersion(expectedVersion);
     const beforeDoc = structuredClone(this.doc);
     this.doc.name = name.trim();
     return this.commit(beforeDoc, { action: "canvas:renamed", actor }).doc;
   }
-  async addImageNodeFromBuffer(params, actor) {
+  async addImageNodeFromBuffer(params, actor, options) {
+    const isCancelled = params.isCancelled ?? options?.isCancelled;
+    const checkCancelled = () => {
+      if (isCancelled?.()) {
+        throw createHttpError("Upload cancelled", 499);
+      }
+    };
+    checkCancelled();
+    if (this.disposed) {
+      throw createHttpError(`Canvas store "${this.boardId}" has been disposed.`, 409);
+    }
     const effectiveActor = actor ?? {
       role: params.createdBy ?? "human",
       agentName: params.createdByName,
@@ -53183,64 +54455,128 @@ var CanvasStore = class {
       kind: "node",
       groupId: params.groupId
     });
-    const origExt = path3.extname(params.filename).toLowerCase();
-    const mimeType = params.mimeType || EXT_TO_MIME[origExt] || "image/png";
-    const ext = MIME_TO_EXT[mimeType] || (origExt || ".png");
+    const detectedFormat = detectImageFormat(params.buffer);
+    if (!detectedFormat || !isValidImageBuffer(params.buffer)) {
+      throw createHttpError(
+        `Uploaded image "${params.filename}" does not contain a valid supported image header (supported: png, jpg, webp, gif, avif, svg).`,
+        400
+      );
+    }
+    let verified;
+    try {
+      verified = await verifyImageBuffer(params.buffer);
+    } catch (err) {
+      throw createHttpError(
+        `Uploaded image "${params.filename}" failed decode verification: ${err instanceof Error ? err.message : String(err)}`,
+        400
+      );
+    }
+    checkCancelled();
+    if (this.disposed) {
+      throw createHttpError(`Canvas store "${this.boardId}" was disposed before image import could commit.`, 409);
+    }
+    const liveGroupId = params.groupId && this.doc.groups.some((g) => g.id === params.groupId) ? params.groupId : null;
+    const { autoAddToSessionId: liveAutoAddToSessionId } = assertCanCreate(this.doc, effectiveActor, {
+      kind: "node",
+      groupId: liveGroupId
+    });
+    const { mimeType, ext } = FORMAT_TO_IMAGE_META[verified.format];
     const assetId = nanoid(12);
     const storedFileName = `${assetId}${ext}`;
     const fullPath = path3.join(this.assetsDir, storedFileName);
+    checkCancelled();
     fs3.writeFileSync(fullPath, params.buffer);
-    let naturalWidth = 800;
-    let naturalHeight = 600;
-    const probed = probeImageDimensions(params.buffer);
-    if (probed && probed.width > 0 && probed.height > 0) {
-      naturalWidth = probed.width;
-      naturalHeight = probed.height;
+    try {
+      checkCancelled();
+      const naturalWidth = verified.width;
+      const naturalHeight = verified.height;
+      const fitted = fitInitialCanvasSize(naturalWidth, naturalHeight);
+      const width = params.width ?? fitted.width;
+      const height = params.height ?? fitted.height;
+      const suggested = this.suggestPlacement(width);
+      const now = (/* @__PURE__ */ new Date()).toISOString();
+      const baseName = path3.basename(params.filename, path3.extname(params.filename)) || "Image";
+      const createdBy = params.createdBy ?? effectiveActor.role;
+      checkCancelled();
+      const beforeDoc = structuredClone(this.doc);
+      const node = {
+        id: nanoid(10),
+        type: "image",
+        title: params.title?.trim() || baseName,
+        description: params.description ?? "",
+        x: params.x ?? suggested.x,
+        y: params.y ?? suggested.y,
+        width,
+        height,
+        zIndex: this.nextZIndex(),
+        ...liveGroupId ? { groupId: liveGroupId } : {},
+        createdBy,
+        createdByName: params.createdByName || effectiveActor.agentName || defaultAuthorName(createdBy),
+        createdAt: now,
+        updatedAt: now,
+        assetId,
+        assetUrl: `/assets/${storedFileName}`,
+        filename: params.filename,
+        mimeType,
+        naturalWidth,
+        naturalHeight
+      };
+      this.doc.nodes.push(node);
+      this.autoJoinFocusSession(liveAutoAddToSessionId ?? autoAddToSessionId, { nodeId: node.id });
+      this.commit(beforeDoc, { action: "node:created", actor: effectiveActor });
+      return structuredClone(node);
+    } catch (err) {
+      if (fs3.existsSync(fullPath)) {
+        try {
+          fs3.unlinkSync(fullPath);
+        } catch {
+        }
+      }
+      throw err;
     }
-    const fitted = fitInitialCanvasSize(naturalWidth, naturalHeight);
-    const width = params.width ?? fitted.width;
-    const height = params.height ?? fitted.height;
-    const suggested = this.suggestPlacement(width);
-    const now = (/* @__PURE__ */ new Date()).toISOString();
-    const baseName = path3.basename(params.filename, path3.extname(params.filename)) || "Image";
-    const createdBy = params.createdBy ?? effectiveActor.role;
-    const beforeDoc = structuredClone(this.doc);
-    const node = {
-      id: nanoid(10),
-      type: "image",
-      title: params.title?.trim() || baseName,
-      description: params.description ?? "",
-      x: params.x ?? suggested.x,
-      y: params.y ?? suggested.y,
-      width,
-      height,
-      zIndex: this.nextZIndex(),
-      ...params.groupId ? { groupId: params.groupId } : {},
-      createdBy,
-      createdByName: params.createdByName || effectiveActor.agentName || defaultAuthorName(createdBy),
-      createdAt: now,
-      updatedAt: now,
-      assetId,
-      assetUrl: `/assets/${storedFileName}`,
-      filename: params.filename,
-      mimeType,
-      naturalWidth,
-      naturalHeight
-    };
-    this.doc.nodes.push(node);
-    this.autoJoinFocusSession(autoAddToSessionId, { nodeId: node.id });
-    this.commit(beforeDoc, { action: "node:created", actor: effectiveActor });
-    return structuredClone(node);
   }
-  async addImageNodeFromPath(params, actor) {
-    const resolved = path3.resolve(params.filePath);
-    if (!fs3.existsSync(resolved)) {
-      throw new Error(`Image file not found: ${resolved}`);
+  async addImageNodeFromPath(params, actor, options) {
+    const isCancelled = params.isCancelled ?? options?.isCancelled;
+    if (isCancelled?.()) {
+      throw createHttpError("Upload cancelled", 499);
     }
-    const buffer = fs3.readFileSync(resolved);
-    const filename = path3.basename(resolved);
+    const { realPath, stat } = this.resolveValidatedImportFile(params.filePath, "Image");
+    if (stat.size > 50 * 1024 * 1024) {
+      throw createHttpError(`Image file exceeds maximum allowed size of 50 MiB`, 400);
+    }
+    const filename = path3.basename(realPath);
     const ext = path3.extname(filename).toLowerCase();
-    const mimeType = EXT_TO_MIME[ext] || "image/png";
+    const mimeType = EXT_TO_MIME[ext];
+    if (!mimeType) {
+      throw createHttpError(
+        `Unsupported image file extension "${ext || "(none)"}". Allowed: ${Object.keys(EXT_TO_MIME).join(", ")}`,
+        400
+      );
+    }
+    const fd = fs3.openSync(realPath, "r");
+    let buffer;
+    try {
+      const fdStat = fs3.fstatSync(fd);
+      if (!fdStat.isFile() || fdStat.dev !== stat.dev || fdStat.ino !== stat.ino) {
+        throw createHttpError(`Image file changed concurrently during import: ${filename}`, 409);
+      }
+      if (fdStat.size > 50 * 1024 * 1024) {
+        throw createHttpError(`Image file exceeds maximum allowed size of 50 MiB`, 400);
+      }
+      const raw = Buffer.allocUnsafe(fdStat.size);
+      let offset = 0;
+      while (offset < fdStat.size) {
+        const bytesRead = fs3.readSync(fd, raw, offset, fdStat.size - offset, offset);
+        if (bytesRead <= 0) break;
+        offset += bytesRead;
+      }
+      buffer = offset === fdStat.size ? raw : raw.subarray(0, offset);
+    } finally {
+      fs3.closeSync(fd);
+    }
+    if (!isValidImageBuffer(buffer)) {
+      throw createHttpError(`File "${filename}" does not contain a valid image header`, 400);
+    }
     return this.addImageNodeFromBuffer(
       {
         buffer,
@@ -53254,12 +54590,21 @@ var CanvasStore = class {
         height: params.height,
         groupId: params.groupId,
         createdBy: params.createdBy ?? "agent",
-        createdByName: params.createdByName
+        createdByName: params.createdByName,
+        isCancelled
       },
-      actor
+      actor,
+      options
     );
   }
-  async addVideoNodeFromFile(params, actor) {
+  async addVideoNodeFromFile(params, actor, options) {
+    const isCancelled = params.isCancelled ?? options?.isCancelled;
+    if (isCancelled?.()) {
+      throw createHttpError("Upload cancelled", 499);
+    }
+    if (this.disposed) {
+      throw createHttpError(`Canvas store "${this.boardId}" has been disposed.`, 409);
+    }
     const effectiveActor = actor ?? {
       role: params.createdBy ?? "human",
       agentName: params.createdByName,
@@ -53269,7 +54614,24 @@ var CanvasStore = class {
       kind: "node",
       groupId: params.groupId
     });
-    const { mimeType, ext } = resolveVideoMimeAndExt(params.mimeType, params.filename);
+    const stat = fs3.statSync(params.sourceFilePath);
+    const headerBuf = Buffer.alloc(Math.min(stat.size, 64));
+    const fd = fs3.openSync(params.sourceFilePath, "r");
+    try {
+      fs3.readSync(fd, headerBuf, 0, headerBuf.length, 0);
+    } finally {
+      fs3.closeSync(fd);
+    }
+    if (!hasValidVideoSignature(headerBuf)) {
+      throw createHttpError(
+        `Uploaded video "${params.filename}" does not contain a valid supported video container header`,
+        400
+      );
+    }
+    const { mimeType, ext } = resolveVideoMimeAndExt(params.mimeType, params.filename, headerBuf);
+    if (!ALLOWED_VIDEO_EXTENSIONS.has(ext)) {
+      throw createHttpError(`Unsupported video extension "${ext}"`, 400);
+    }
     const assetId = nanoid(12);
     const storedFileName = `${assetId}${ext}`;
     const fullPath = path3.join(this.assetsDir, storedFileName);
@@ -53294,13 +54656,21 @@ var CanvasStore = class {
         muted: params.muted,
         groupId: params.groupId,
         createdBy: params.createdBy,
-        createdByName: params.createdByName
+        createdByName: params.createdByName,
+        isCancelled
       },
       effectiveActor,
       autoAddToSessionId
     );
   }
-  async addVideoNodeFromBuffer(params, actor) {
+  async addVideoNodeFromBuffer(params, actor, options) {
+    const isCancelled = params.isCancelled ?? options?.isCancelled;
+    if (isCancelled?.()) {
+      throw createHttpError("Upload cancelled", 499);
+    }
+    if (this.disposed) {
+      throw createHttpError(`Canvas store "${this.boardId}" has been disposed.`, 409);
+    }
     const effectiveActor = actor ?? {
       role: params.createdBy ?? "human",
       agentName: params.createdByName,
@@ -53310,7 +54680,16 @@ var CanvasStore = class {
       kind: "node",
       groupId: params.groupId
     });
-    const { mimeType, ext } = resolveVideoMimeAndExt(params.mimeType, params.filename);
+    if (!hasValidVideoSignature(params.buffer)) {
+      throw createHttpError(
+        `Uploaded video "${params.filename}" does not contain a valid supported video container header`,
+        400
+      );
+    }
+    const { mimeType, ext } = resolveVideoMimeAndExt(params.mimeType, params.filename, params.buffer);
+    if (!ALLOWED_VIDEO_EXTENSIONS.has(ext)) {
+      throw createHttpError(`Unsupported video extension "${ext}"`, 400);
+    }
     const assetId = nanoid(12);
     const storedFileName = `${assetId}${ext}`;
     const fullPath = path3.join(this.assetsDir, storedFileName);
@@ -53335,72 +54714,132 @@ var CanvasStore = class {
         muted: params.muted,
         groupId: params.groupId,
         createdBy: params.createdBy,
-        createdByName: params.createdByName
+        createdByName: params.createdByName,
+        isCancelled
       },
       effectiveActor,
       autoAddToSessionId
     );
   }
-  async finalizeVideoNode(params, actor, autoAddToSessionId) {
-    const probed = await probeVideoMetadata(params.fullPath);
-    const naturalWidth = probed.width ?? params.naturalWidth ?? 1280;
-    const naturalHeight = probed.height ?? params.naturalHeight ?? 720;
-    const duration3 = probed.duration ?? params.duration ?? 0;
+  async finalizeVideoNode(params, actor, _initialAutoAddToSessionId) {
     const posterFileName = `${params.assetId}-poster.png`;
     const posterPath = path3.join(this.assetsDir, posterFileName);
-    const hasPoster = await extractVideoPoster(
-      params.fullPath,
-      posterPath,
-      duration3 > 1 ? Math.min(1, duration3 * 0.15) : 0
-    );
-    const fitted = fitInitialCanvasSize(naturalWidth, naturalHeight);
-    const width = params.width ?? fitted.width;
-    const height = params.height ?? fitted.height;
-    const suggested = this.suggestPlacement(width);
-    const now = (/* @__PURE__ */ new Date()).toISOString();
-    const baseName = path3.basename(params.filename, path3.extname(params.filename)) || "Video";
-    const createdBy = params.createdBy ?? actor.role;
-    const beforeDoc = structuredClone(this.doc);
-    const node = {
-      id: nanoid(10),
-      type: "video",
-      title: params.title?.trim() || baseName,
-      description: params.description ?? "",
-      x: params.x ?? suggested.x,
-      y: params.y ?? suggested.y,
-      width,
-      height,
-      zIndex: this.nextZIndex(),
-      ...params.groupId ? { groupId: params.groupId } : {},
-      createdBy,
-      createdByName: params.createdByName || actor.agentName || defaultAuthorName(createdBy),
-      createdAt: now,
-      updatedAt: now,
-      assetId: params.assetId,
-      assetUrl: `/assets/${params.storedFileName}`,
-      filename: params.filename,
-      mimeType: params.mimeType,
-      naturalWidth,
-      naturalHeight,
-      duration: duration3,
-      posterUrl: hasPoster ? `/assets/${posterFileName}` : null,
-      loop: params.loop ?? true,
-      muted: params.muted ?? true
+    const cleanupWrittenMedia = () => {
+      for (const filePath of [params.fullPath, posterPath]) {
+        if (filePath && fs3.existsSync(filePath)) {
+          try {
+            fs3.unlinkSync(filePath);
+          } catch {
+          }
+        }
+      }
     };
-    this.doc.nodes.push(node);
-    this.autoJoinFocusSession(autoAddToSessionId, { nodeId: node.id });
-    this.commit(beforeDoc, { action: "node:created", actor });
-    return structuredClone(node);
-  }
-  async addVideoNodeFromPath(params, actor) {
-    const resolved = path3.resolve(params.filePath);
-    if (!fs3.existsSync(resolved)) {
-      throw new Error(`Video file not found: ${resolved}`);
+    const checkCancelled = () => {
+      if (params.isCancelled?.()) {
+        throw createHttpError("Upload cancelled", 499);
+      }
+    };
+    try {
+      checkCancelled();
+      const probed = await probeVideoMetadata(params.fullPath);
+      checkCancelled();
+      if (probed.probeStatus === "invalid_media") {
+        throw createHttpError("Invalid or corrupt video file: no decodable video stream found.", 400);
+      }
+      const naturalWidth = probed.width ?? params.naturalWidth ?? 1280;
+      const naturalHeight = probed.height ?? params.naturalHeight ?? 720;
+      const duration3 = probed.duration ?? params.duration ?? 0;
+      const hasPoster = await extractVideoPoster(
+        params.fullPath,
+        posterPath,
+        duration3 > 1 ? Math.min(1, duration3 * 0.15) : 0
+      );
+      checkCancelled();
+      if (this.disposed) {
+        throw createHttpError(
+          `Canvas store "${this.boardId}" was disposed before video import could commit.`,
+          409
+        );
+      }
+      const liveGroupId = params.groupId && this.doc.groups.some((g) => g.id === params.groupId) ? params.groupId : null;
+      const { autoAddToSessionId: liveAutoAddToSessionId } = assertCanCreate(this.doc, actor, {
+        kind: "node",
+        groupId: liveGroupId
+      });
+      const fitted = fitInitialCanvasSize(naturalWidth, naturalHeight);
+      const width = params.width ?? fitted.width;
+      const height = params.height ?? fitted.height;
+      const suggested = this.suggestPlacement(width);
+      const now = (/* @__PURE__ */ new Date()).toISOString();
+      const baseName = path3.basename(params.filename, path3.extname(params.filename)) || "Video";
+      const createdBy = params.createdBy ?? actor.role;
+      checkCancelled();
+      const beforeDoc = structuredClone(this.doc);
+      const node = {
+        id: nanoid(10),
+        type: "video",
+        title: params.title?.trim() || baseName,
+        description: params.description ?? "",
+        x: params.x ?? suggested.x,
+        y: params.y ?? suggested.y,
+        width,
+        height,
+        zIndex: this.nextZIndex(),
+        ...liveGroupId ? { groupId: liveGroupId } : {},
+        createdBy,
+        createdByName: params.createdByName || actor.agentName || defaultAuthorName(createdBy),
+        createdAt: now,
+        updatedAt: now,
+        assetId: params.assetId,
+        assetUrl: `/assets/${params.storedFileName}`,
+        filename: params.filename,
+        mimeType: params.mimeType,
+        naturalWidth,
+        naturalHeight,
+        duration: duration3,
+        posterUrl: hasPoster ? `/assets/${posterFileName}` : null,
+        loop: params.loop ?? true,
+        muted: params.muted ?? true
+      };
+      this.doc.nodes.push(node);
+      this.autoJoinFocusSession(liveAutoAddToSessionId, { nodeId: node.id });
+      this.commit(beforeDoc, { action: "node:created", actor });
+      return structuredClone(node);
+    } catch (err) {
+      cleanupWrittenMedia();
+      throw err;
     }
-    const filename = path3.basename(resolved);
+  }
+  async addVideoNodeFromPath(params, actor, options) {
+    const isCancelled = params.isCancelled ?? options?.isCancelled;
+    if (isCancelled?.()) {
+      throw createHttpError("Upload cancelled", 499);
+    }
+    const { realPath, stat } = this.resolveValidatedImportFile(params.filePath, "Video");
+    if (stat.size > 250 * 1024 * 1024) {
+      throw createHttpError(`Video file exceeds maximum allowed size of 250 MiB`, 400);
+    }
+    const filename = path3.basename(realPath);
+    const ext = path3.extname(filename).toLowerCase();
+    if (!ALLOWED_VIDEO_EXTENSIONS.has(ext) || !(ext in VIDEO_EXT_TO_MIME)) {
+      throw createHttpError(
+        `Unsupported video file extension "${ext || "(none)"}". Allowed: ${Array.from(ALLOWED_VIDEO_EXTENSIONS).join(", ")}`,
+        400
+      );
+    }
+    const headerBuf = Buffer.alloc(Math.min(stat.size, 64));
+    const fd = fs3.openSync(realPath, "r");
+    try {
+      fs3.readSync(fd, headerBuf, 0, headerBuf.length, 0);
+    } finally {
+      fs3.closeSync(fd);
+    }
+    if (!hasValidVideoSignature(headerBuf)) {
+      throw createHttpError(`File "${filename}" does not contain a valid video container header`, 400);
+    }
     return this.addVideoNodeFromFile(
       {
-        sourceFilePath: resolved,
+        sourceFilePath: realPath,
         filename,
         title: params.title,
         description: params.description,
@@ -53412,7 +54851,8 @@ var CanvasStore = class {
         muted: params.muted,
         groupId: params.groupId,
         createdBy: params.createdBy ?? "agent",
-        createdByName: params.createdByName
+        createdByName: params.createdByName,
+        isCancelled
       },
       actor
     );
@@ -53574,30 +55014,67 @@ ${out}`;
   /**
    * Renders an inline HTML prototype with local `/assets/<filename>` URLs inlined as data URIs
    * so it can render offline inside zero-network isolated plugin frames via `<iframe srcDoc>`.
+   * Deduplicates asset reads/encoding and enforces an aggregate byte budget across the document.
    */
-  renderInlineSrcDocHtml(node) {
-    const html = this.renderPreviewHtmlDocument(node);
-    const MAX_INLINE_BYTES = 10 * 1024 * 1024;
-    return html.replace(/(["'(])\/assets\/([a-zA-Z0-9._-]+)(["')])/g, (full, open, fileName, close) => {
-      try {
-        const safeName = path3.basename(fileName);
-        const diskPath = path3.join(this.assetsDir, safeName);
-        if (!fs3.existsSync(diskPath)) return full;
-        const stat = fs3.statSync(diskPath);
-        if (!stat.isFile() || stat.size > MAX_INLINE_BYTES) return full;
-        const ext = path3.extname(safeName).toLowerCase();
-        const mime = EXT_TO_MIME[ext] || "application/octet-stream";
-        const b64 = fs3.readFileSync(diskPath).toString("base64");
-        return `${open}data:${mime};base64,${b64}${close}`;
-      } catch {
+  renderPreviewHtmlWithStats(node, options) {
+    const baseHtml = this.renderPreviewHtmlDocument(node);
+    const MAX_TOTAL_INLINED_BYTES = options?.maxTotalInlinedBytes ?? 512 * 1024;
+    const encodedCache = /* @__PURE__ */ new Map();
+    let totalInlinedBytes = 0;
+    let omittedAssets = 0;
+    const html = baseHtml.replace(/(["'(])\/assets\/([a-zA-Z0-9._-]+)(["')])/g, (full, open, fileName, close) => {
+      const safeName = path3.basename(fileName);
+      let cached2 = encodedCache.get(safeName);
+      if (cached2 === void 0) {
+        try {
+          const opened = this.openContainedAssetFd(safeName);
+          try {
+            const estimatedB64Bytes = Math.ceil(opened.stat.size / 3) * 4;
+            if (estimatedB64Bytes > MAX_TOTAL_INLINED_BYTES) {
+              cached2 = { dataUri: "", encodedBytes: estimatedB64Bytes };
+            } else {
+              const buf = Buffer.allocUnsafe(opened.stat.size);
+              let offset = 0;
+              while (offset < opened.stat.size) {
+                const n = fs3.readSync(opened.fd, buf, offset, opened.stat.size - offset, offset);
+                if (n <= 0) break;
+                offset += n;
+              }
+              const ext = path3.extname(safeName).toLowerCase();
+              const mime = EXT_TO_MIME[ext] || "application/octet-stream";
+              const dataUri = `data:${mime};base64,${buf.subarray(0, offset).toString("base64")}`;
+              cached2 = { dataUri, encodedBytes: Buffer.byteLength(dataUri, "utf-8") };
+            }
+          } finally {
+            fs3.closeSync(opened.fd);
+          }
+        } catch {
+          cached2 = null;
+        }
+        encodedCache.set(safeName, cached2);
+      }
+      if (!cached2) return full;
+      if (!cached2.dataUri || totalInlinedBytes + cached2.encodedBytes > MAX_TOTAL_INLINED_BYTES) {
+        omittedAssets += 1;
         return full;
       }
+      totalInlinedBytes += cached2.encodedBytes;
+      return `${open}${cached2.dataUri}${close}`;
     });
+    return {
+      html,
+      totalBytes: Buffer.byteLength(html, "utf-8"),
+      omittedAssets
+    };
+  }
+  renderInlineSrcDocHtml(node) {
+    return this.renderPreviewHtmlWithStats(node).html;
   }
   updateNode(nodeId, patch, actor) {
     const node = this.doc.nodes.find((n) => n.id === nodeId);
     if (!node) return null;
     assertCanMutateNode(this.doc, actor, nodeId, { targetGroupId: patch.groupId });
+    this.assertExpectedVersion(patch.expectedVersion);
     const beforeDoc = structuredClone(this.doc);
     if (patch.title !== void 0) node.title = patch.title;
     if (patch.description !== void 0) node.description = patch.description;
@@ -53660,6 +55137,17 @@ ${out}`;
       if (patch.source !== void 0) {
         node.source = patch.source;
         shouldBump = true;
+      } else if (patch.sourcePatch !== void 0 && node.source.kind === "html") {
+        const nextHtml = patch.sourcePatch.html !== void 0 ? patch.sourcePatch.html : node.source.html;
+        const nextCss = patch.sourcePatch.css !== void 0 ? patch.sourcePatch.css : node.source.css;
+        if (nextHtml !== node.source.html || nextCss !== node.source.css) {
+          node.source = {
+            kind: "html",
+            html: nextHtml,
+            ...nextCss !== void 0 ? { css: nextCss } : {}
+          };
+          shouldBump = true;
+        }
       }
       if (patch.viewportPreset !== void 0) {
         node.viewportPreset = patch.viewportPreset;
@@ -53681,7 +55169,7 @@ ${out}`;
       }
     }
     node.updatedAt = (/* @__PURE__ */ new Date()).toISOString();
-    const isMoveOnly = (patch.x !== void 0 || patch.y !== void 0) && patch.title === void 0 && patch.description === void 0 && patch.content === void 0 && patch.source === void 0 && patch.crop === void 0 && patch.width === void 0 && patch.height === void 0;
+    const isMoveOnly = (patch.x !== void 0 || patch.y !== void 0) && patch.title === void 0 && patch.description === void 0 && patch.content === void 0 && patch.source === void 0 && patch.sourcePatch === void 0 && patch.crop === void 0 && patch.width === void 0 && patch.height === void 0;
     this.commit(beforeDoc, {
       action: isMoveOnly ? "node:moved" : "node:updated",
       actor
@@ -53785,6 +55273,7 @@ ${out}`;
       addNodeIds: patch.addNodeIds,
       removeNodeIds: patch.removeNodeIds
     });
+    this.assertExpectedVersion(patch.expectedVersion);
     const beforeDoc = structuredClone(this.doc);
     const now = (/* @__PURE__ */ new Date()).toISOString();
     if (patch.title !== void 0) group.title = patch.title;
@@ -53925,6 +55414,7 @@ ${out}`;
     const session = findFocusSession(this.doc, ref);
     if (!session) return null;
     assertCanManageFocusSession(this.doc, actor, "update", session, patch);
+    this.assertExpectedVersion(patch.expectedVersion);
     if (patch.name !== void 0) {
       const trimmed = patch.name.trim();
       if (!trimmed) throw new Error("Focus session name cannot be empty");
@@ -54092,10 +55582,39 @@ ${out}`;
       agentName: params.authorName,
       isHardBound: false
     };
-    const { autoAddToSessionId } = assertCanCreate(this.doc, effectiveActor, {
+    const { session, autoAddToSessionId } = assertCanCreate(this.doc, effectiveActor, {
       kind: "thread",
       anchor: params.anchor
     });
+    let resolvedFocusSessionId = null;
+    if (params.anchor.kind === "canvas-point") {
+      if (params.focusSessionId && effectiveActor.role === "agent") {
+        const requestedSession = findFocusSession(this.doc, params.focusSessionId);
+        const requestedId = requestedSession?.id ?? params.focusSessionId.trim();
+        if (effectiveActor.boundFocusSession || session) {
+          if (!session || requestedId !== session.id) {
+            throw new SandboxError(
+              `Create denied: cannot assign canvas-point comment to focus session "${params.focusSessionId}" outside authorized focus session "${session?.name ?? effectiveActor.boundFocusSession}".`,
+              403,
+              "SANDBOX_WRITE_DENIED",
+              session
+            );
+          }
+          resolvedFocusSessionId = session.id;
+        } else if (requestedSession?.exclusiveWriteLock) {
+          throw new SandboxError(
+            `Create denied: focus session "${requestedSession.name}" holds an exclusive write-lock.`,
+            409,
+            "EXCLUSIVE_LOCK_CONFLICT",
+            requestedSession
+          );
+        } else {
+          resolvedFocusSessionId = requestedId;
+        }
+      } else {
+        resolvedFocusSessionId = params.focusSessionId ?? autoAddToSessionId ?? null;
+      }
+    }
     const beforeDoc = structuredClone(this.doc);
     const now = (/* @__PURE__ */ new Date()).toISOString();
     const author = params.author ?? effectiveActor.role;
@@ -54112,7 +55631,7 @@ ${out}`;
       anchor: params.anchor,
       status: "open",
       messages: [message],
-      ...params.anchor.kind === "canvas-point" && (params.focusSessionId || autoAddToSessionId) ? { focusSessionId: params.focusSessionId ?? autoAddToSessionId } : {},
+      ...params.anchor.kind === "canvas-point" && resolvedFocusSessionId ? { focusSessionId: resolvedFocusSessionId } : {},
       createdAt: now,
       updatedAt: now
     };
@@ -54293,24 +55812,206 @@ ${out}`;
     });
     return version2;
   }
+  filterRevertResultForActor(raw, actor) {
+    const document2 = this.getScopedCanvas(actor);
+    if (!actor || actor.role === "human") {
+      return {
+        document: document2,
+        version: structuredClone(raw.version),
+        affectedWebPreviewIds: [...raw.affectedWebPreviewIds],
+        skippedConflicts: structuredClone(raw.skippedConflicts),
+        conflicts: structuredClone(raw.conflicts)
+      };
+    }
+    const session = resolveEffectiveFocusSession(this.doc, actor);
+    if (!session || session.restrictionMode !== "isolated") {
+      return {
+        document: document2,
+        version: structuredClone(raw.version),
+        affectedWebPreviewIds: [...raw.affectedWebPreviewIds],
+        skippedConflicts: structuredClone(raw.skippedConflicts),
+        conflicts: structuredClone(raw.conflicts)
+      };
+    }
+    const scope = getSessionScope(this.doc, session);
+    const isEntityVisible = (kind, id) => {
+      if (kind === "node") return scope.nodeIds.has(id);
+      if (kind === "group") return scope.groupIds.has(id);
+      if (kind === "thread") return scope.threadIds.has(id);
+      if (kind === "focus") return id === session.id;
+      return false;
+    };
+    const filteredConflicts = structuredClone(raw.skippedConflicts).filter(
+      (c) => isEntityVisible(c.entityKind, c.entityId)
+    );
+    const filteredAffectedPreviewIds = raw.affectedWebPreviewIds.filter((id) => scope.nodeIds.has(id));
+    const filteredVersion = structuredClone(raw.version);
+    filteredVersion.affectedEntities = filteredVersion.affectedEntities.filter(
+      (ref) => isEntityVisible(ref.kind, ref.id)
+    );
+    return {
+      document: document2,
+      version: filteredVersion,
+      affectedWebPreviewIds: filteredAffectedPreviewIds,
+      skippedConflicts: filteredConflicts,
+      conflicts: structuredClone(filteredConflicts)
+    };
+  }
   revertVersion(targetVersion, input, actor) {
+    const mode = input.mode ?? "full";
+    const restoreMode = input.restoreMode ?? "undo-change";
+    const includeFocus = Boolean(input.includeFocus);
+    const principalKey = actor?.principalId || `${actor?.role ?? "human"}:${actor?.agentName ?? ""}:${actor?.boundFocusSession ?? ""}:${actor?.boundBoardId ?? ""}`;
+    const requestFingerprint = JSON.stringify({
+      targetVersion,
+      mode,
+      entityKind: input.entityKind ?? null,
+      entityId: input.entityId ?? null,
+      restoreMode,
+      includeFocus
+    });
+    const idempotencyKey = input.idempotencyKey?.trim();
+    const scopedIdemKey = idempotencyKey ? `${principalKey}|${requestFingerprint}|${idempotencyKey}` : null;
+    if (scopedIdemKey) {
+      const cached2 = this.revertIdempotencyCache.get(scopedIdemKey);
+      if (cached2) {
+        const currentSession = actor && actor.role === "agent" ? resolveEffectiveFocusSession(this.doc, actor) : null;
+        const replayTargets = cached2.mode === "full" ? cached2.targets : cached2.targets.filter((t) => {
+          if (t.operation === "created" && currentSession && t.sourceVersionFocusSessionId === currentSession.id) {
+            if (t.entityKind === "node" && !this.doc.nodes.some((n) => n.id === t.entityId)) return false;
+            if (t.entityKind === "group" && !this.doc.groups.some((g) => g.id === t.entityId)) return false;
+            if (t.entityKind === "thread" && !this.doc.threads.some((th) => th.id === t.entityId)) return false;
+          }
+          return true;
+        });
+        assertCanRevert(this.doc, actor, cached2.mode, replayTargets);
+        return this.filterRevertResultForActor(
+          {
+            version: cached2.version,
+            affectedWebPreviewIds: cached2.affectedWebPreviewIds,
+            skippedConflicts: cached2.skippedConflicts,
+            conflicts: cached2.conflicts
+          },
+          actor
+        );
+      }
+    }
+    this.assertExpectedVersion(input.expectedHeadVersion);
     const targetDetail = this.history.getVersion(targetVersion, { includeSnapshot: true });
     if (!targetDetail) {
       throw new Error(`Version v${targetVersion} not found`);
     }
-    const mode = input.mode ?? "full";
     const resolvedActorSession = actor && actor.role === "agent" ? resolveEffectiveFocusSession(this.doc, actor) : null;
+    const isTargetFocusMutation = targetDetail.action.startsWith("focus:");
+    const requestedTargets = [];
+    if (mode === "full") {
+      assertCanRevert(this.doc, actor, "full", []);
+    } else if (restoreMode === "restore-snapshot" && input.entityKind && input.entityId) {
+      const snap = targetDetail.snapshot;
+      let operation = "updated";
+      let restoredGroupId = null;
+      let threadNodeId = null;
+      if (input.entityKind === "node") {
+        const snapNode = snap?.nodes.find((n) => n.id === input.entityId) ?? null;
+        const curNode = this.doc.nodes.find((n) => n.id === input.entityId) ?? null;
+        if (snapNode && !curNode) operation = "deleted";
+        else if (!snapNode && curNode) operation = "created";
+        restoredGroupId = (snapNode ?? curNode)?.groupId ?? null;
+      } else if (input.entityKind === "group") {
+        const snapGroup = snap?.groups.find((g) => g.id === input.entityId) ?? null;
+        const curGroup = this.doc.groups.find((g) => g.id === input.entityId) ?? null;
+        if (snapGroup && !curGroup) operation = "deleted";
+        else if (!snapGroup && curGroup) operation = "created";
+      } else if (input.entityKind === "thread") {
+        const snapThread = snap?.threads.find((t) => t.id === input.entityId) ?? null;
+        const curThread = this.doc.threads.find((t) => t.id === input.entityId) ?? null;
+        if (snapThread && !curThread) operation = "deleted";
+        else if (!snapThread && curThread) operation = "created";
+        const refThread = snapThread ?? curThread;
+        if (refThread?.anchor.kind === "node-point") {
+          threadNodeId = refThread.anchor.nodeId;
+        }
+      }
+      requestedTargets.push({
+        entityKind: input.entityKind,
+        entityId: input.entityId,
+        operation,
+        sourceVersionFocusSessionId: targetDetail.actor.focusSessionId ?? null,
+        restoredGroupId,
+        threadNodeId
+      });
+      assertCanRevert(this.doc, actor, mode, requestedTargets);
+    } else {
+      let selectedChanges = targetDetail.changes.filter((c) => {
+        if (input.entityKind && c.entityKind !== input.entityKind) return false;
+        if (input.entityId && c.entityId !== input.entityId) return false;
+        return true;
+      });
+      if (input.entityKind === "node" && input.entityId) {
+        const isNodeDelete = selectedChanges.some(
+          (c) => c.entityKind === "node" && c.entityId === input.entityId && c.operation === "deleted"
+        );
+        if (isNodeDelete) {
+          const cascaded = targetDetail.changes.filter((c) => {
+            if (c.entityKind !== "thread" || c.operation !== "deleted" || !c.before) return false;
+            const bt = c.before;
+            return bt.anchor.kind === "node-point" && bt.anchor.nodeId === input.entityId;
+          });
+          selectedChanges = [...selectedChanges, ...cascaded];
+        }
+      }
+      if (!input.entityKind && !input.entityId) {
+        const hasNonFocus = selectedChanges.some((c) => c.entityKind !== "focus");
+        if (hasNonFocus && targetDetail.action !== "focus:updated" && targetDetail.action !== "focus:created" && targetDetail.action !== "focus:deleted") {
+          selectedChanges = selectedChanges.filter((c) => c.entityKind !== "focus");
+        }
+      }
+      for (const c of selectedChanges) {
+        if (!isTargetFocusMutation && c.entityKind === "focus" && resolvedActorSession && c.entityId === resolvedActorSession.id) {
+          continue;
+        }
+        let restoredGroupId = null;
+        let threadNodeId = null;
+        if (c.entityKind === "node") {
+          const refNode = c.before ?? c.after;
+          restoredGroupId = refNode?.groupId ?? null;
+        } else if (c.entityKind === "thread") {
+          const refThread = c.before ?? c.after;
+          if (refThread?.anchor.kind === "node-point") {
+            threadNodeId = refThread.anchor.nodeId;
+          }
+        }
+        requestedTargets.push({
+          entityKind: c.entityKind,
+          entityId: c.entityId,
+          operation: c.operation,
+          sourceVersionFocusSessionId: targetDetail.actor.focusSessionId ?? null,
+          restoredGroupId,
+          threadNodeId
+        });
+      }
+      if (requestedTargets.length === 0 && input.entityKind && input.entityId) {
+        requestedTargets.push({
+          entityKind: input.entityKind,
+          entityId: input.entityId,
+          operation: "updated",
+          sourceVersionFocusSessionId: targetDetail.actor.focusSessionId ?? null
+        });
+      }
+      assertCanRevert(this.doc, actor, mode, requestedTargets);
+    }
+    const canSeeSession = resolvedActorSession?.restrictionMode === "isolated" ? (sessionId) => sessionId === resolvedActorSession.id : void 0;
     const built = mode === "full" ? buildFullRevertDocument(this.doc, targetDetail.snapshot, targetVersion, {
       includeFocus: input.includeFocus
     }) : buildSurgicalRevertDocument(this.doc, targetDetail, {
       entityKind: input.entityKind,
       entityId: input.entityId,
       restoreMode: input.restoreMode,
-      autoAddRestoredToSessionId: resolvedActorSession && (resolvedActorSession.restrictionMode === "write-scoped" || resolvedActorSession.restrictionMode === "isolated") ? resolvedActorSession.id : null
+      autoAddRestoredToSessionId: resolvedActorSession && (resolvedActorSession.restrictionMode === "write-scoped" || resolvedActorSession.restrictionMode === "isolated") ? resolvedActorSession.id : null,
+      canSeeSession
     });
     const resultingChanges = computeDocumentChanges(this.doc, built.nextDoc);
-    const isTargetFocusMutation = targetDetail.action.startsWith("focus:");
-    const targets = resultingChanges.filter(
+    const resultingTargets = resultingChanges.filter(
       (c) => !(!isTargetFocusMutation && mode === "surgical" && c.entityKind === "focus" && resolvedActorSession && c.entityId === resolvedActorSession.id)
     ).map((c) => {
       let restoredGroupId = null;
@@ -54334,7 +56035,15 @@ ${out}`;
         threadNodeId
       };
     });
-    assertCanRevert(this.doc, actor, mode, targets);
+    const seenTargetKeys = /* @__PURE__ */ new Set();
+    const allTargets = [];
+    for (const t of [...requestedTargets, ...resultingTargets]) {
+      const key = `${t.entityKind}:${t.entityId}:${t.operation}`;
+      if (seenTargetKeys.has(key)) continue;
+      seenTargetKeys.add(key);
+      allTargets.push(t);
+    }
+    assertCanRevert(this.doc, actor, mode, allTargets);
     for (const file of built.assetsToRestore) {
       this.history.restoreAssetFile(this.assetsDir, file);
     }
@@ -54351,11 +56060,27 @@ ${out}`;
       revertScope: mode,
       forceRecord: true
     });
-    return {
-      document: this.getCanvas(actor),
+    const rawResult = {
       version: version2,
-      affectedWebPreviewIds: built.affectedWebPreviewIds
+      affectedWebPreviewIds: [...built.affectedWebPreviewIds],
+      skippedConflicts: structuredClone(built.skippedConflicts),
+      conflicts: structuredClone(built.skippedConflicts)
     };
+    if (scopedIdemKey) {
+      if (this.revertIdempotencyCache.size >= 32) {
+        const oldestKey = this.revertIdempotencyCache.keys().next().value;
+        if (oldestKey !== void 0) this.revertIdempotencyCache.delete(oldestKey);
+      }
+      this.revertIdempotencyCache.set(scopedIdemKey, {
+        mode,
+        targets: structuredClone(allTargets),
+        version: structuredClone(rawResult.version),
+        affectedWebPreviewIds: [...rawResult.affectedWebPreviewIds],
+        skippedConflicts: structuredClone(rawResult.skippedConflicts),
+        conflicts: structuredClone(rawResult.conflicts)
+      });
+    }
+    return this.filterRevertResultForActor(rawResult, actor);
   }
   // ==================== Markdown Context Export ====================
   appendNodeMarkdown(lines, doc, node, headingPrefix) {
@@ -54395,7 +56120,8 @@ ${out}`;
         lines.push(`  > ${contentLine}`);
       }
     } else if (node.type === "web-preview") {
-      const sourceDesc = node.source.kind === "url" ? `Live URL \`${node.source.url}\`` : `Inline HTML Prototype (\`/previews/${node.id}\`, rev ${node.revision})`;
+      const previewUrl = `/previews/${encodeURIComponent(node.id)}?board=${encodeURIComponent(this.boardId)}&rev=${node.revision}`;
+      const sourceDesc = node.source.kind === "url" ? `Live URL \`${node.source.url}\`` : `Inline HTML Prototype (\`${previewUrl}\`, rev ${node.revision})`;
       lines.push(
         `- **Web Preview:** ${sourceDesc} | Viewport: ${node.viewportWidth}x${node.viewportHeight} (${node.viewportPreset})`
       );
@@ -54536,11 +56262,38 @@ import path5 from "node:path";
 
 // server/screenshot.ts
 import fs4 from "node:fs";
-import os from "node:os";
+import os2 from "node:os";
 import path4 from "node:path";
 import { execFile as execFile2 } from "node:child_process";
-import { promisify as promisify2 } from "node:util";
-var execFileAsync2 = promisify2(execFile2);
+var activeChromeProcs = /* @__PURE__ */ new Set();
+var cancelledChromeProcs = /* @__PURE__ */ new WeakSet();
+var ScreenshotCancelledError = class extends Error {
+  constructor(message = "Screenshot capture cancelled") {
+    super(message);
+    this.name = "ScreenshotCancelledError";
+  }
+};
+function terminateChromeProcess(proc) {
+  cancelledChromeProcs.add(proc);
+  try {
+    proc.kill("SIGTERM");
+  } catch {
+  }
+  const escalate = setTimeout(() => {
+    if (activeChromeProcs.has(proc)) {
+      try {
+        proc.kill("SIGKILL");
+      } catch {
+      }
+    }
+  }, 300);
+  escalate.unref?.();
+}
+function cancelAllScreenshots() {
+  for (const proc of activeChromeProcs) {
+    terminateChromeProcess(proc);
+  }
+}
 var CANDIDATE_CHROME_PATHS = [
   process.env.CHROME_PATH,
   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
@@ -54561,7 +56314,10 @@ function findChromeExecutable() {
   return null;
 }
 async function runChromeScreenshot(params) {
-  const tmpDir = fs4.mkdtempSync(path4.join(os.tmpdir(), "canvas-shot-"));
+  if (params.signal?.aborted) {
+    throw new ScreenshotCancelledError();
+  }
+  const tmpDir = fs4.mkdtempSync(path4.join(os2.tmpdir(), "canvas-shot-"));
   const outPng = path4.join(tmpDir, `${nanoid(8)}.png`);
   const userDataDir = path4.join(tmpDir, "profile");
   const gpuFlags = params.useSwiftShader ? [
@@ -54571,9 +56327,13 @@ async function runChromeScreenshot(params) {
     "--ignore-gpu-blocklist"
   ] : ["--disable-gpu"];
   try {
-    await execFileAsync2(
-      params.chromeBin,
-      [
+    await new Promise((resolve, reject) => {
+      if (params.signal?.aborted) {
+        reject(new ScreenshotCancelledError());
+        return;
+      }
+      let settled = false;
+      const args = [
         "--headless=new",
         ...gpuFlags,
         "--no-first-run",
@@ -54585,12 +56345,52 @@ async function runChromeScreenshot(params) {
         `--virtual-time-budget=${params.waitBudgetMs}`,
         `--screenshot=${outPng}`,
         params.targetUrl
-      ],
-      {
-        timeout: params.timeoutMs,
-        maxBuffer: 10 * 1024 * 1024
+      ];
+      const child = execFile2(
+        params.chromeBin,
+        args,
+        {
+          timeout: params.timeoutMs,
+          maxBuffer: 10 * 1024 * 1024
+        },
+        (err) => {
+          cleanupTracking();
+          if (settled) return;
+          settled = true;
+          if (params.signal?.aborted || cancelledChromeProcs.has(child)) {
+            reject(new ScreenshotCancelledError());
+            return;
+          }
+          if (err) {
+            reject(err);
+            return;
+          }
+          resolve();
+        }
+      );
+      activeChromeProcs.add(child);
+      const onAbort = () => {
+        terminateChromeProcess(child);
+      };
+      const cleanupTracking = () => {
+        activeChromeProcs.delete(child);
+        if (params.signal) {
+          params.signal.removeEventListener("abort", onAbort);
+        }
+      };
+      child.once("exit", () => {
+        activeChromeProcs.delete(child);
+      });
+      child.once("close", () => {
+        activeChromeProcs.delete(child);
+      });
+      if (params.signal) {
+        params.signal.addEventListener("abort", onAbort, { once: true });
       }
-    );
+    });
+    if (params.signal?.aborted) {
+      throw new ScreenshotCancelledError();
+    }
     if (!fs4.existsSync(outPng)) {
       throw new Error("Chrome exited without producing a screenshot");
     }
@@ -54600,6 +56400,9 @@ async function runChromeScreenshot(params) {
   }
 }
 async function captureWebPreviewScreenshot(params) {
+  if (params.signal?.aborted) {
+    throw new ScreenshotCancelledError();
+  }
   const parsed = new URL(params.targetUrl);
   if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
     throw new Error(`Unsupported protocol for screenshot: ${parsed.protocol}`);
@@ -54622,10 +56425,14 @@ async function captureWebPreviewScreenshot(params) {
       height: safeH,
       waitBudgetMs,
       timeoutMs,
-      useSwiftShader: true
+      useSwiftShader: true,
+      signal: params.signal
     });
     return { buffer, width: safeW, height: safeH };
-  } catch {
+  } catch (err) {
+    if (err instanceof ScreenshotCancelledError || params.signal?.aborted) {
+      throw err;
+    }
     const buffer = await runChromeScreenshot({
       chromeBin,
       targetUrl: params.targetUrl,
@@ -54633,7 +56440,8 @@ async function captureWebPreviewScreenshot(params) {
       height: safeH,
       waitBudgetMs,
       timeoutMs,
-      useSwiftShader: false
+      useSwiftShader: false,
+      signal: params.signal
     });
     return { buffer, width: safeW, height: safeH };
   }
@@ -54644,11 +56452,50 @@ var MAX_CONCURRENT_BAKES = 2;
 var SnapshotCache = class {
   snapshotsDir;
   inflight = /* @__PURE__ */ new Map();
+  activeBakes = /* @__PURE__ */ new Set();
   activeCount = 0;
   waitQueue = [];
+  disposed = false;
+  abortController = new AbortController();
+  previewUrlSigner;
   constructor(dataDir) {
     this.snapshotsDir = path5.join(path5.resolve(dataDir), "snapshots");
     fs5.mkdirSync(this.snapshotsDir, { recursive: true });
+  }
+  setPreviewUrlSigner(signer) {
+    this.previewUrlSigner = signer;
+  }
+  isDisposed() {
+    return this.disposed;
+  }
+  dispose() {
+    this.disposed = true;
+    if (!this.abortController.signal.aborted) {
+      this.abortController.abort();
+    }
+    const err = new Error("SnapshotCache disposed");
+    while (this.waitQueue.length > 0) {
+      const waiter = this.waitQueue.shift();
+      waiter?.reject(err);
+    }
+    this.inflight.clear();
+  }
+  async drain(timeoutMs = 2e3) {
+    if (!this.disposed) {
+      this.dispose();
+    }
+    cancelAllScreenshots();
+    if (this.activeBakes.size === 0) return;
+    const settled = Promise.allSettled(Array.from(this.activeBakes)).then(() => {
+    });
+    if (timeoutMs <= 0) return;
+    await Promise.race([
+      settled,
+      new Promise((resolve) => {
+        const timer = setTimeout(resolve, timeoutMs);
+        timer.unref?.();
+      })
+    ]);
   }
   sanitizeId(id) {
     return id.replace(/[^a-zA-Z0-9_-]/g, "_");
@@ -54663,23 +56510,35 @@ var SnapshotCache = class {
     return path5.join(this.snapshotsDir, `${cacheKey2}.png`);
   }
   async acquireSlot() {
+    if (this.disposed) {
+      throw new Error("SnapshotCache disposed");
+    }
     if (this.activeCount < MAX_CONCURRENT_BAKES) {
       this.activeCount++;
       return;
     }
-    await new Promise((resolve) => {
-      this.waitQueue.push(() => {
-        this.activeCount++;
-        resolve();
+    await new Promise((resolve, reject) => {
+      this.waitQueue.push({
+        resolve: () => {
+          if (this.disposed) {
+            reject(new Error("SnapshotCache disposed"));
+            return;
+          }
+          this.activeCount++;
+          resolve();
+        },
+        reject
       });
     });
   }
   releaseSlot() {
     this.activeCount = Math.max(0, this.activeCount - 1);
+    if (this.disposed) return;
     const next = this.waitQueue.shift();
-    if (next) next();
+    if (next) next.resolve();
   }
   cleanupOlderForNode(nodeId, keepFilename) {
+    if (this.disposed) return;
     const prefix = `${this.sanitizeId(nodeId)}-rev`;
     try {
       const entries = fs5.readdirSync(this.snapshotsDir);
@@ -54695,9 +56554,13 @@ var SnapshotCache = class {
     }
   }
   invalidateNode(nodeId) {
+    if (this.disposed) return;
     this.cleanupOlderForNode(nodeId);
   }
   async getOrBakeSnapshot(params) {
+    if (this.disposed) {
+      throw new Error("SnapshotCache disposed");
+    }
     const cacheKey2 = this.getCacheKey(params.node);
     const filePath = this.getSnapshotPath(cacheKey2);
     const safeW = Math.max(240, Math.min(2560, Math.round(params.node.viewportWidth)));
@@ -54725,6 +56588,9 @@ var SnapshotCache = class {
     const bakePromise = (async () => {
       await this.acquireSlot();
       try {
+        if (this.disposed) {
+          throw new Error("SnapshotCache disposed");
+        }
         if (!params.forceRefresh && fs5.existsSync(filePath)) {
           const cached2 = fs5.readFileSync(filePath);
           if (cached2.length > 0) {
@@ -54737,12 +56603,17 @@ var SnapshotCache = class {
             };
           }
         }
+        const signedTargetUrl = this.previewUrlSigner ? this.previewUrlSigner(params.targetUrl, params.node) : params.targetUrl;
         const shot = await captureWebPreviewScreenshot({
-          targetUrl: params.targetUrl,
+          targetUrl: signedTargetUrl,
           width: safeW,
           height: safeH,
-          waitBudgetMs: params.waitBudgetMs ?? 2e3
+          waitBudgetMs: params.waitBudgetMs ?? 2e3,
+          signal: this.abortController.signal
         });
+        if (this.disposed) {
+          throw new Error("SnapshotCache disposed");
+        }
         fs5.mkdirSync(this.snapshotsDir, { recursive: true });
         const tmpPath = `${filePath}.${process.pid}.${Date.now()}.tmp`;
         fs5.writeFileSync(tmpPath, shot.buffer);
@@ -54760,6 +56631,11 @@ var SnapshotCache = class {
         this.inflight.delete(inflightKey);
       }
     })();
+    this.activeBakes.add(bakePromise);
+    bakePromise.finally(() => {
+      this.activeBakes.delete(bakePromise);
+    }).catch(() => {
+    });
     this.inflight.set(inflightKey, bakePromise);
     return bakePromise;
   }
@@ -54783,31 +56659,134 @@ function sanitizeBoardId(raw) {
   const cleaned = raw.trim().replace(/[^a-zA-Z0-9_-]/g, "_").slice(0, 64);
   return cleaned || "default";
 }
+function slugifyBoardFilename(raw) {
+  const slug = raw.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 48);
+  return slug || "board";
+}
+function canonicalizeFilePath(filePath) {
+  const resolved = path6.resolve(filePath);
+  try {
+    return fs6.realpathSync(resolved);
+  } catch {
+    const parts = [];
+    let cur = resolved;
+    while (true) {
+      const parent = path6.dirname(cur);
+      if (parent === cur) break;
+      parts.unshift(path6.basename(cur));
+      cur = parent;
+      try {
+        const realAncestor = fs6.realpathSync(cur);
+        return path6.join(realAncestor, ...parts);
+      } catch {
+      }
+    }
+    return resolved;
+  }
+}
+function deriveWorktreeBoardId(canonicalPath) {
+  const digest = crypto4.createHash("sha256").update(canonicalPath).digest("hex").slice(0, 10);
+  return `board_${digest}`;
+}
+function computeFileSha256(content) {
+  return crypto4.createHash("sha256").update(content).digest("hex");
+}
+function resolveContainedWorkspacePath(workspacePath, relativePath) {
+  const trimmed = relativePath.trim();
+  if (!trimmed || path6.isAbsolute(trimmed)) {
+    throw new Error(`Invalid workspace board path "${relativePath}": must be a relative path inside the workspace.`);
+  }
+  const canonicalRoot = canonicalizeFilePath(workspacePath);
+  const candidate = path6.resolve(canonicalRoot, trimmed);
+  const rel = path6.relative(canonicalRoot, candidate);
+  if (!rel || rel.startsWith("..") || path6.isAbsolute(rel)) {
+    throw new Error(`Invalid workspace board path "${relativePath}": escapes workspace directory.`);
+  }
+  const canonicalCandidate = canonicalizeFilePath(candidate);
+  const canonicalRel = path6.relative(canonicalRoot, canonicalCandidate);
+  if (!canonicalRel || canonicalRel.startsWith("..") || path6.isAbsolute(canonicalRel)) {
+    throw new Error(`Invalid workspace board path "${relativePath}": symlink escapes workspace directory.`);
+  }
+  return { absPath: canonicalCandidate, relPath: canonicalRel };
+}
+function validateParsedCanvasFile(parsed) {
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+    return false;
+  }
+  const obj = parsed;
+  if (obj.nodes !== void 0 && !Array.isArray(obj.nodes)) return false;
+  if (obj.groups !== void 0 && !Array.isArray(obj.groups)) return false;
+  if (obj.threads !== void 0 && !Array.isArray(obj.threads)) return false;
+  if (obj.focusSessions !== void 0 && !Array.isArray(obj.focusSessions)) return false;
+  return true;
+}
+function extractSemanticDocumentFingerprint(doc) {
+  return JSON.stringify({
+    name: doc.name,
+    nodes: doc.nodes,
+    groups: doc.groups,
+    threads: doc.threads,
+    focusSessions: doc.focusSessions.map((s) => ({
+      id: s.id,
+      name: s.name,
+      color: s.color,
+      nodeIds: s.nodeIds,
+      groupIds: s.groupIds,
+      note: s.note,
+      restrictionMode: s.restrictionMode,
+      allowCreate: s.allowCreate,
+      exclusiveWriteLock: s.exclusiveWriteLock,
+      assignedAgent: s.assignedAgent ?? null
+    }))
+  });
+}
 function defaultBoardsRoot() {
   if (process.env.CANVAS_DATA_DIR) {
     return path6.resolve(process.env.CANVAS_DATA_DIR);
   }
-  return path6.join(os2.homedir(), ".orca-design-canvas");
+  return path6.join(os3.homedir(), ".orca-design-canvas");
+}
+function resolveGitExcludePath(workspacePath) {
+  try {
+    const out = execFileSync("git", ["rev-parse", "--git-path", "info/exclude"], {
+      cwd: workspacePath,
+      encoding: "utf-8",
+      stdio: ["ignore", "pipe", "ignore"],
+      timeout: 3e3
+    }).trim();
+    if (out) {
+      return path6.resolve(workspacePath, out);
+    }
+  } catch {
+  }
+  const gitDot = path6.join(workspacePath, ".git");
+  if (!fs6.existsSync(gitDot)) return null;
+  let gitDir = gitDot;
+  const stat = fs6.statSync(gitDot);
+  if (stat.isFile()) {
+    const content = fs6.readFileSync(gitDot, "utf-8").trim();
+    const match = content.match(/^gitdir:\s*(.+)$/i);
+    if (!match) return null;
+    gitDir = path6.resolve(workspacePath, match[1].trim());
+    const commondirFile = path6.join(gitDir, "commondir");
+    if (fs6.existsSync(commondirFile)) {
+      const commonRel = fs6.readFileSync(commondirFile, "utf-8").trim();
+      if (commonRel) {
+        gitDir = path6.resolve(gitDir, commonRel);
+      }
+    }
+  }
+  return path6.join(gitDir, "info", "exclude");
 }
 function ensureGitInfoExclude(workspacePath, relativePath) {
   try {
-    const gitDot = path6.join(workspacePath, ".git");
-    if (!fs6.existsSync(gitDot)) return;
-    let gitDir = gitDot;
-    const stat = fs6.statSync(gitDot);
-    if (stat.isFile()) {
-      const content = fs6.readFileSync(gitDot, "utf-8").trim();
-      const match = content.match(/^gitdir:\s*(.+)$/i);
-      if (!match) return;
-      gitDir = path6.resolve(workspacePath, match[1].trim());
-    }
-    const infoDir = path6.join(gitDir, "info");
-    const excludePath = path6.join(infoDir, "exclude");
-    fs6.mkdirSync(infoDir, { recursive: true });
+    const excludePath = resolveGitExcludePath(workspacePath);
+    if (!excludePath) return;
+    fs6.mkdirSync(path6.dirname(excludePath), { recursive: true });
     const normalizedEntry = relativePath.replace(/\\/g, "/").replace(/^\.\//, "");
     const existing = fs6.existsSync(excludePath) ? fs6.readFileSync(excludePath, "utf-8") : "";
     const lines = existing.split(/\r?\n/).map((l) => l.trim());
-    if (lines.includes(normalizedEntry)) return;
+    if (lines.includes(normalizedEntry) || lines.includes(`/${normalizedEntry}`)) return;
     const prefix = existing.length > 0 && !existing.endsWith("\n") ? "\n" : "";
     fs6.appendFileSync(excludePath, `${prefix}# Design Canvas workspace board
 ${normalizedEntry}
@@ -54821,6 +56800,9 @@ var BoardManager = class {
   registryPath;
   singleStoreMode;
   loaded = /* @__PURE__ */ new Map();
+  storeUnsubs = /* @__PURE__ */ new Map();
+  lastFileWriteErrors = /* @__PURE__ */ new Map();
+  boardAttachedClients = /* @__PURE__ */ new Map();
   events = new EventEmitter2();
   registry;
   activeWorkspaceId = null;
@@ -54842,14 +56824,17 @@ var BoardManager = class {
       this.registry = {
         boards: { [record2.id]: record2 },
         workspaceActiveBoard: {},
-        lastActiveBoardId: record2.id
+        lastActiveBoardId: record2.id,
+        dismissedFilePaths: [],
+        dismissedBoards: {}
       };
       const snapshotCache = options.singleSnapshotCache ?? new SnapshotCache(options.singleStore.dataDir);
       this.registerLoadedBoard({
         id: record2.id,
         store: options.singleStore,
         snapshotCache,
-        record: record2
+        record: record2,
+        lastKnownFileHash: null
       });
       return;
     }
@@ -54874,7 +56859,9 @@ var BoardManager = class {
           }
         },
         workspaceActiveBoard: {},
-        lastActiveBoardId: "default"
+        lastActiveBoardId: "default",
+        dismissedFilePaths: [],
+        dismissedBoards: {}
       };
       this.saveRegistry(initial);
       return initial;
@@ -54882,10 +56869,33 @@ var BoardManager = class {
     try {
       const raw = fs6.readFileSync(this.registryPath, "utf-8");
       const parsed = JSON.parse(raw);
+      const now = (/* @__PURE__ */ new Date()).toISOString();
+      const dismissedBoards = {};
+      if (parsed.dismissedBoards && typeof parsed.dismissedBoards === "object" && !Array.isArray(parsed.dismissedBoards)) {
+        for (const [key, entry] of Object.entries(parsed.dismissedBoards)) {
+          if (!entry || typeof entry !== "object") continue;
+          const filePath = typeof entry.filePath === "string" ? entry.filePath.trim() : "";
+          if (!filePath) continue;
+          const safeId = sanitizeBoardId(typeof entry.id === "string" && entry.id.trim() ? entry.id : key);
+          dismissedBoards[safeId] = {
+            id: safeId,
+            filePath: canonicalizeFilePath(filePath),
+            dismissedAt: typeof entry.dismissedAt === "string" && entry.dismissedAt.trim() ? entry.dismissedAt : now
+          };
+        }
+      }
+      const dismissedPathSet = new Set(
+        Array.isArray(parsed.dismissedFilePaths) ? parsed.dismissedFilePaths.filter((p) => typeof p === "string" && p.trim().length > 0).map((p) => canonicalizeFilePath(p)) : []
+      );
+      for (const entry of Object.values(dismissedBoards)) {
+        dismissedPathSet.add(entry.filePath);
+      }
       return {
         boards: parsed.boards && typeof parsed.boards === "object" ? parsed.boards : {},
         workspaceActiveBoard: parsed.workspaceActiveBoard && typeof parsed.workspaceActiveBoard === "object" ? parsed.workspaceActiveBoard : {},
-        lastActiveBoardId: typeof parsed.lastActiveBoardId === "string" && parsed.lastActiveBoardId.trim() ? parsed.lastActiveBoardId : "default"
+        lastActiveBoardId: typeof parsed.lastActiveBoardId === "string" && parsed.lastActiveBoardId.trim() ? parsed.lastActiveBoardId : "default",
+        dismissedFilePaths: Array.from(dismissedPathSet),
+        dismissedBoards
       };
     } catch {
       const now = (/* @__PURE__ */ new Date()).toISOString();
@@ -54899,7 +56909,9 @@ var BoardManager = class {
           }
         },
         workspaceActiveBoard: {},
-        lastActiveBoardId: "default"
+        lastActiveBoardId: "default",
+        dismissedFilePaths: [],
+        dismissedBoards: {}
       };
     }
   }
@@ -54910,6 +56922,117 @@ var BoardManager = class {
     fs6.writeFileSync(tmp, JSON.stringify(reg, null, 2), "utf-8");
     fs6.renameSync(tmp, this.registryPath);
   }
+  isFilePathDismissed(filePath) {
+    const canonical = canonicalizeFilePath(filePath);
+    const list = this.registry.dismissedFilePaths;
+    if (list && list.some((entry) => canonicalizeFilePath(entry) === canonical)) {
+      return true;
+    }
+    const dismissedBoards = this.registry.dismissedBoards;
+    if (!dismissedBoards) return false;
+    return Object.values(dismissedBoards).some((entry) => canonicalizeFilePath(entry.filePath) === canonical);
+  }
+  dismissFilePath(filePath) {
+    const canonical = canonicalizeFilePath(filePath);
+    const list = this.registry.dismissedFilePaths ?? [];
+    if (!list.some((entry) => canonicalizeFilePath(entry) === canonical)) {
+      list.push(canonical);
+      this.registry.dismissedFilePaths = list;
+    }
+  }
+  dismissBoardRecord(boardId, filePath) {
+    const safeId = sanitizeBoardId(boardId);
+    const canonical = canonicalizeFilePath(filePath);
+    const dismissedBoards = this.registry.dismissedBoards ?? {};
+    dismissedBoards[safeId] = {
+      id: safeId,
+      filePath: canonical,
+      dismissedAt: (/* @__PURE__ */ new Date()).toISOString()
+    };
+    this.registry.dismissedBoards = dismissedBoards;
+    this.dismissFilePath(canonical);
+  }
+  findDismissedBoardByFilePath(canonicalPath) {
+    const dismissedBoards = this.registry.dismissedBoards;
+    if (!dismissedBoards) return void 0;
+    return Object.values(dismissedBoards).find(
+      (entry) => canonicalizeFilePath(entry.filePath) === canonicalPath
+    );
+  }
+  isBoardIdReservedForOtherFile(boardId, canonicalFilePath) {
+    const safeId = sanitizeBoardId(boardId);
+    const dismissed = this.registry.dismissedBoards?.[safeId];
+    if (!dismissed) return false;
+    if (!canonicalFilePath) return true;
+    return canonicalizeFilePath(dismissed.filePath) !== canonicalFilePath;
+  }
+  deriveUniqueBoardId(canonicalPath) {
+    let candidate = deriveWorktreeBoardId(canonicalPath);
+    let salt = 1;
+    while (true) {
+      const existing = this.registry.boards[candidate];
+      const existingMatches = existing?.filePath && canonicalizeFilePath(existing.filePath) === canonicalPath;
+      const reservedByOther = this.isBoardIdReservedForOtherFile(candidate, canonicalPath);
+      if ((!existing || existingMatches) && !reservedByOther) {
+        return candidate;
+      }
+      const digest = crypto4.createHash("sha256").update(`${canonicalPath}#${salt++}`).digest("hex").slice(0, 10);
+      candidate = `board_${digest}`;
+    }
+  }
+  undismissFilePath(filePath) {
+    const canonical = canonicalizeFilePath(filePath);
+    let changed = false;
+    const list = this.registry.dismissedFilePaths;
+    if (list && list.length > 0) {
+      const next = list.filter((entry) => canonicalizeFilePath(entry) !== canonical);
+      if (next.length !== list.length) {
+        this.registry.dismissedFilePaths = next;
+        changed = true;
+      }
+    }
+    const dismissedBoards = this.registry.dismissedBoards;
+    if (dismissedBoards) {
+      for (const [id, entry] of Object.entries(dismissedBoards)) {
+        if (canonicalizeFilePath(entry.filePath) === canonical) {
+          delete dismissedBoards[id];
+          changed = true;
+        }
+      }
+    }
+    return changed;
+  }
+  removeDismissedBoard(boardId) {
+    const safeId = sanitizeBoardId(boardId);
+    const dismissedBoards = this.registry.dismissedBoards;
+    const removed = dismissedBoards?.[safeId] ?? null;
+    if (!removed || !dismissedBoards) return null;
+    delete dismissedBoards[safeId];
+    const canonical = canonicalizeFilePath(removed.filePath);
+    const stillReferenced = Object.values(dismissedBoards).some(
+      (entry) => canonicalizeFilePath(entry.filePath) === canonical
+    );
+    if (!stillReferenced && this.registry.dismissedFilePaths) {
+      this.registry.dismissedFilePaths = this.registry.dismissedFilePaths.filter(
+        (entry) => canonicalizeFilePath(entry) !== canonical
+      );
+    }
+    return removed;
+  }
+  setBoardLastKnownFileHash(managed, hash, persist = true) {
+    const changed = managed.record.lastKnownFileHash !== hash;
+    managed.lastKnownFileHash = hash;
+    managed.record.lastKnownFileHash = hash;
+    if (persist && changed && !this.singleStoreMode && !managed.ephemeral) {
+      this.registry.boards[managed.id] = managed.record;
+      this.saveRegistry();
+    }
+  }
+  findRecordByCanonicalFilePath(canonicalPath) {
+    return Object.values(this.registry.boards).find(
+      (b) => Boolean(b.filePath) && canonicalizeFilePath(b.filePath) === canonicalPath
+    );
+  }
   syncRecordStats(record2, doc) {
     record2.name = doc.name;
     record2.updatedAt = doc.updatedAt;
@@ -54919,39 +57042,184 @@ var BoardManager = class {
     record2.currentVersion = doc.currentVersion;
   }
   registerLoadedBoard(managed) {
+    const priorUnsubs = this.storeUnsubs.get(managed.id);
+    if (priorUnsubs) {
+      for (const unsub of priorUnsubs) unsub();
+    }
     this.loaded.set(managed.id, managed);
     this.syncRecordStats(managed.record, managed.store.getCanvas());
-    managed.store.onChange((document2) => {
-      this.syncRecordStats(managed.record, document2);
-      if (!this.singleStoreMode) {
-        this.registry.boards[managed.id] = managed.record;
-        this.saveRegistry();
-      }
-      if (managed.record.filePath) {
-        this.writeDocumentToFileSafe(managed.record.filePath, document2);
-      }
-      this.events.emit("change", { boardId: managed.id, document: document2 });
-    });
-    managed.store.onActivity((activity) => {
-      this.events.emit("activity", { boardId: managed.id, activity });
-    });
-    managed.store.onHistory((payload) => {
-      this.events.emit("history", { boardId: managed.id, ...payload });
-    });
+    const unsubs = [];
+    unsubs.push(
+      managed.store.onChange((document2) => {
+        if (!this.loaded.has(managed.id)) return;
+        this.syncRecordStats(managed.record, document2);
+        if (managed.record.filePath) {
+          this.writeDocumentToFileSafe(managed.id, managed.record.filePath, document2, false);
+        }
+        if (!this.singleStoreMode && !managed.ephemeral) {
+          this.registry.boards[managed.id] = managed.record;
+          this.saveRegistry();
+        }
+        this.events.emit("change", { boardId: managed.id, document: document2 });
+      })
+    );
+    unsubs.push(
+      managed.store.onActivity((activity) => {
+        if (!this.loaded.has(managed.id)) return;
+        this.events.emit("activity", { boardId: managed.id, activity });
+      })
+    );
+    unsubs.push(
+      managed.store.onHistory((payload) => {
+        if (!this.loaded.has(managed.id)) return;
+        this.events.emit("history", { boardId: managed.id, ...payload });
+      })
+    );
+    this.storeUnsubs.set(managed.id, unsubs);
   }
-  writeDocumentToFileSafe(filePath, doc) {
+  recordFileWriteError(boardId, error2) {
+    const prev = this.lastFileWriteErrors.get(boardId) ?? null;
+    if (error2 === null) {
+      this.lastFileWriteErrors.delete(boardId);
+    } else {
+      this.lastFileWriteErrors.set(boardId, error2);
+    }
+    if (prev !== error2) {
+      this.events.emit("file-write-error", { boardId, error: error2 });
+    }
+  }
+  getFileWriteError(boardId) {
+    const safeId = sanitizeBoardId(boardId);
+    return this.lastFileWriteErrors.get(safeId) ?? null;
+  }
+  /**
+   * P1-03: Pre-flight backing-file integrity check executed BEFORE mutating a file-backed board.
+   * Verifies the backing file still exists (when previously tracked), is a writable regular file,
+   * parses as valid canvas JSON, and matches `lastKnownFileHash`.
+   * Sets `fileWriteError` and throws BEFORE the in-memory store commits if any check fails.
+   */
+  assertBackingFileClean(boardId) {
+    const safeId = sanitizeBoardId(boardId);
+    const managed = this.loaded.get(safeId) ?? this.findBoard(boardId);
+    if (!managed || !managed.record.filePath) return;
+    const filePath = managed.record.filePath;
+    if (!fs6.existsSync(filePath)) {
+      if (managed.lastKnownFileHash !== null) {
+        const msg = "Backing file was moved or deleted on disk; refusing to recreate automatically.";
+        this.recordFileWriteError(managed.id, msg);
+        throw new Error(msg);
+      }
+      return;
+    }
+    let stat;
+    try {
+      stat = fs6.statSync(filePath);
+    } catch (err) {
+      const msg = `Failed to inspect backing canvas file "${filePath}": ${err instanceof Error ? err.message : String(err)}`;
+      this.recordFileWriteError(managed.id, msg);
+      throw new Error(msg);
+    }
+    if (!stat.isFile()) {
+      const msg = `Failed to write backing canvas file "${filePath}": target is not a regular file.`;
+      this.recordFileWriteError(managed.id, msg);
+      throw new Error(msg);
+    }
+    try {
+      fs6.accessSync(filePath, fs6.constants.R_OK | fs6.constants.W_OK);
+      fs6.accessSync(path6.dirname(filePath), fs6.constants.W_OK);
+    } catch (err) {
+      const msg = `Backing canvas file "${filePath}" is not writable: ${err instanceof Error ? err.message : String(err)}`;
+      this.recordFileWriteError(managed.id, msg);
+      throw new Error(msg);
+    }
+    let currentBuf;
+    let parsedDisk;
+    try {
+      currentBuf = fs6.readFileSync(filePath);
+      parsedDisk = JSON.parse(currentBuf.toString("utf-8"));
+    } catch {
+      const msg = "Backing file was externally modified with invalid JSON; refusing to overwrite.";
+      this.recordFileWriteError(managed.id, msg);
+      throw new Error(msg);
+    }
+    if (!validateParsedCanvasFile(parsedDisk)) {
+      const msg = "Backing file was externally modified with invalid JSON; refusing to overwrite.";
+      this.recordFileWriteError(managed.id, msg);
+      throw new Error(msg);
+    }
+    const currentHash = computeFileSha256(currentBuf);
+    if (managed.lastKnownFileHash !== null && currentHash !== managed.lastKnownFileHash) {
+      const msg = "Backing file changed externally on disk; reload or reconcile before saving.";
+      this.recordFileWriteError(managed.id, msg);
+      throw new Error(msg);
+    }
+  }
+  writeDocumentToFileSafe(boardId, filePath, doc, persistHashToRegistry = true) {
+    let tmp = null;
+    const managed = this.loaded.get(boardId);
     try {
       const dir = path6.dirname(filePath);
-      fs6.mkdirSync(dir, { recursive: true });
       const serialized = JSON.stringify(doc, null, 2) + "\n";
-      if (fs6.existsSync(filePath)) {
-        const current = fs6.readFileSync(filePath, "utf-8");
-        if (current === serialized) return;
+      const nextHash = computeFileSha256(serialized);
+      if (!fs6.existsSync(filePath)) {
+        if (managed && managed.lastKnownFileHash !== null) {
+          this.recordFileWriteError(
+            boardId,
+            "Backing file was moved or deleted on disk; refusing to recreate automatically."
+          );
+          return false;
+        }
+        fs6.mkdirSync(dir, { recursive: true });
+      } else {
+        fs6.mkdirSync(dir, { recursive: true });
+        const currentBuf = fs6.readFileSync(filePath);
+        const currentText = currentBuf.toString("utf-8");
+        const currentHash = computeFileSha256(currentBuf);
+        if (currentText === serialized) {
+          if (managed) this.setBoardLastKnownFileHash(managed, currentHash, persistHashToRegistry);
+          this.recordFileWriteError(boardId, null);
+          return true;
+        }
+        let diskIsValidJson = false;
+        try {
+          const parsedDisk = JSON.parse(currentText);
+          diskIsValidJson = validateParsedCanvasFile(parsedDisk);
+        } catch {
+          diskIsValidJson = false;
+        }
+        const lastHash = managed?.lastKnownFileHash ?? null;
+        if (!diskIsValidJson) {
+          this.recordFileWriteError(
+            boardId,
+            "Backing file was externally modified with invalid JSON; refusing to overwrite."
+          );
+          return false;
+        }
+        if (lastHash !== null && currentHash !== lastHash) {
+          this.recordFileWriteError(
+            boardId,
+            "Backing file changed externally on disk; reload or reconcile before saving."
+          );
+          return false;
+        }
       }
-      const tmp = `${filePath}.${process.pid}.${Date.now()}.tmp`;
+      tmp = `${filePath}.${process.pid}.${Date.now()}.tmp`;
       fs6.writeFileSync(tmp, serialized, "utf-8");
       fs6.renameSync(tmp, filePath);
-    } catch {
+      tmp = null;
+      if (managed) this.setBoardLastKnownFileHash(managed, nextHash, persistHashToRegistry);
+      this.recordFileWriteError(boardId, null);
+      return true;
+    } catch (err) {
+      if (tmp) {
+        try {
+          fs6.rmSync(tmp, { force: true });
+        } catch {
+        }
+      }
+      const message = err instanceof Error ? err.message : String(err);
+      this.recordFileWriteError(boardId, `Failed to write backing canvas file "${filePath}": ${message}`);
+      return false;
     }
   }
   onChange(listener) {
@@ -54970,25 +57238,51 @@ var BoardManager = class {
     this.events.on("registry", listener);
     return () => this.events.off("registry", listener);
   }
+  onFileWriteError(listener) {
+    this.events.on("file-write-error", listener);
+    return () => this.events.off("file-write-error", listener);
+  }
   getActiveWorkspace() {
     return { workspaceId: this.activeWorkspaceId, workspacePath: this.activeWorkspacePath };
   }
-  getActiveBoardId(workspaceId) {
+  getActiveBoardId(workspaceId, options) {
     if (this.singleStoreMode) {
       return this.registry.lastActiveBoardId;
     }
-    const wsId = workspaceId ?? this.activeWorkspaceId;
-    if (wsId && this.registry.workspaceActiveBoard[wsId]) {
+    const wsId = workspaceId !== void 0 ? workspaceId : this.activeWorkspaceId;
+    if (wsId) {
       const mapped = this.registry.workspaceActiveBoard[wsId];
-      if (this.registry.boards[mapped]) return mapped;
+      if (mapped && this.registry.boards[mapped]) {
+        return mapped;
+      }
+      const wsBoards = Object.values(this.registry.boards).filter((b) => b.workspaceId === wsId).sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+      if (wsBoards.length > 0) {
+        this.registry.workspaceActiveBoard[wsId] = wsBoards[0].id;
+        return wsBoards[0].id;
+      }
+      if (options?.createIfMissing !== false) {
+        const wsPath = wsId === this.activeWorkspaceId ? this.activeWorkspacePath : null;
+        const folderLabel = wsPath ? path6.basename(wsPath) : wsId;
+        const boardName = `${folderLabel || "Workspace"} Canvas`;
+        const created = this.createBoard({
+          name: boardName,
+          workspaceId: wsId,
+          workspacePath: wsPath,
+          setActive: false
+        });
+        this.registry.workspaceActiveBoard[wsId] = created.id;
+        this.registry.lastActiveBoardId = created.id;
+        this.saveRegistry();
+        return created.id;
+      }
     }
     return this.registry.lastActiveBoardId || "default";
   }
   setActiveWorkspace(workspaceId, workspacePath) {
     this.activeWorkspaceId = workspaceId;
-    this.activeWorkspacePath = workspacePath ?? null;
-    if (!this.singleStoreMode && workspaceId && workspacePath) {
-      this.discoverWorkspaceBoards(workspaceId, workspacePath);
+    this.activeWorkspacePath = workspacePath ? canonicalizeFilePath(workspacePath) : null;
+    if (!this.singleStoreMode && workspaceId && this.activeWorkspacePath) {
+      this.discoverWorkspaceBoards(workspaceId, this.activeWorkspacePath);
     }
     const activeId = this.getActiveBoardId(workspaceId);
     if (!this.singleStoreMode) {
@@ -54999,16 +57293,20 @@ var BoardManager = class {
     return activeId;
   }
   setActiveBoard(boardId, workspaceId) {
-    const board = this.getOrLoadBoard(boardId);
-    if (!this.singleStoreMode) {
-      const wsId = workspaceId ?? this.activeWorkspaceId;
-      if (wsId) {
-        this.registry.workspaceActiveBoard[wsId] = board.id;
-      }
-      this.registry.lastActiveBoardId = board.id;
-      this.saveRegistry();
-      this.events.emit("registry");
+    if (this.singleStoreMode) {
+      throw new Error("Cannot switch active board in standalone single-board mode.");
     }
+    const board = this.findBoard(boardId);
+    if (!board) {
+      throw new Error(`Board "${boardId}" not found`);
+    }
+    const wsId = workspaceId ?? this.activeWorkspaceId;
+    if (wsId) {
+      this.registry.workspaceActiveBoard[wsId] = board.id;
+    }
+    this.registry.lastActiveBoardId = board.id;
+    this.saveRegistry();
+    this.events.emit("registry");
     return board;
   }
   getOrLoadBoard(boardId, seed) {
@@ -55019,98 +57317,575 @@ var BoardManager = class {
     const safeId = sanitizeBoardId(boardId);
     const existing = this.loaded.get(safeId);
     if (existing) {
-      if (seed?.workspaceId && !existing.record.workspaceId) existing.record.workspaceId = seed.workspaceId;
-      if (seed?.workspacePath && !existing.record.workspacePath) existing.record.workspacePath = seed.workspacePath;
-      if (seed?.filePath && !existing.record.filePath) existing.record.filePath = seed.filePath;
+      let modified = false;
+      if (seed?.workspaceId && !existing.record.workspaceId) {
+        existing.record.workspaceId = seed.workspaceId;
+        modified = true;
+      }
+      if (seed?.workspacePath && !existing.record.workspacePath) {
+        existing.record.workspacePath = canonicalizeFilePath(seed.workspacePath);
+        existing.store.setAllowedImportRoots([existing.record.workspacePath]);
+        modified = true;
+      } else if (existing.record.workspacePath) {
+        existing.store.setAllowedImportRoots([canonicalizeFilePath(existing.record.workspacePath)]);
+      }
+      if (seed?.filePath && !existing.record.filePath) {
+        existing.record.filePath = canonicalizeFilePath(seed.filePath);
+        modified = true;
+      }
+      if (modified && !existing.ephemeral) {
+        this.registry.boards[safeId] = existing.record;
+        this.saveRegistry();
+      }
       return existing;
     }
+    const hadRecord = Boolean(this.registry.boards[safeId]);
     const now = (/* @__PURE__ */ new Date()).toISOString();
     const record2 = this.registry.boards[safeId] ?? {
       id: safeId,
       name: seed?.name?.trim() || "Untitled Design Board",
       workspaceId: seed?.workspaceId ?? null,
-      workspacePath: seed?.workspacePath ?? null,
-      filePath: seed?.filePath ?? null,
+      workspacePath: seed?.workspacePath ? canonicalizeFilePath(seed.workspacePath) : null,
+      filePath: seed?.filePath ? canonicalizeFilePath(seed.filePath) : null,
       createdAt: now,
       updatedAt: now
     };
-    if (seed?.workspaceId) record2.workspaceId = seed.workspaceId;
-    if (seed?.workspacePath) record2.workspacePath = seed.workspacePath;
-    if (seed?.filePath) record2.filePath = seed.filePath;
+    let seedChanged = false;
+    if (seed?.workspaceId && !record2.workspaceId) {
+      record2.workspaceId = seed.workspaceId;
+      seedChanged = true;
+    }
+    if (seed?.workspacePath && !record2.workspacePath) {
+      record2.workspacePath = canonicalizeFilePath(seed.workspacePath);
+      seedChanged = true;
+    }
+    if (seed?.filePath && !record2.filePath) {
+      record2.filePath = canonicalizeFilePath(seed.filePath);
+      seedChanged = true;
+    }
     const dataDir = path6.join(this.boardsDir, safeId);
-    const store = new CanvasStore(dataDir, { boardId: safeId, defaultName: record2.name });
+    const store = new CanvasStore(dataDir, {
+      boardId: safeId,
+      defaultName: record2.name,
+      // P1-06: Scope storage-only board imports strictly to this board's own dataDir (never sibling boards in rootDir).
+      allowedImportRoots: record2.workspacePath ? [record2.workspacePath] : [dataDir]
+    });
     const snapshotCache = new SnapshotCache(dataDir);
-    this.syncRecordStats(record2, store.getCanvas());
+    const loadedDoc = store.getCanvas();
+    this.syncRecordStats(record2, loadedDoc);
+    const persistedHash = typeof record2.lastKnownFileHash === "string" && record2.lastKnownFileHash.trim().length > 0 ? record2.lastKnownFileHash.trim() : null;
+    let lastKnownFileHash = persistedHash;
+    if (record2.filePath) {
+      if (!fs6.existsSync(record2.filePath)) {
+        if (lastKnownFileHash !== null) {
+          this.recordFileWriteError(
+            safeId,
+            "Backing file was moved or deleted on disk; refusing to recreate automatically."
+          );
+        }
+      } else {
+        try {
+          const stat = fs6.statSync(record2.filePath);
+          if (stat.isFile()) {
+            const rawBuf = fs6.readFileSync(record2.filePath);
+            const parsedDisk = JSON.parse(rawBuf.toString("utf-8"));
+            if (validateParsedCanvasFile(parsedDisk)) {
+              const currentDiskHash = computeFileSha256(rawBuf);
+              const normalizedDisk = normalizeCanvasDocument(parsedDisk, safeId, record2.name);
+              if (extractSemanticDocumentFingerprint(normalizedDisk) === extractSemanticDocumentFingerprint(loadedDoc)) {
+                lastKnownFileHash = currentDiskHash;
+              } else if (lastKnownFileHash !== null && currentDiskHash !== lastKnownFileHash) {
+                this.recordFileWriteError(
+                  safeId,
+                  "Backing file changed externally on disk; reload or reconcile before saving."
+                );
+              } else {
+                const storeHasLiveState = loadedDoc.currentVersion > 1 || loadedDoc.nodes.length > 0 || loadedDoc.groups.length > 0 || loadedDoc.threads.length > 0;
+                if (storeHasLiveState) {
+                  if (lastKnownFileHash === null) {
+                    lastKnownFileHash = computeFileSha256(JSON.stringify(loadedDoc, null, 2) + "\n");
+                  }
+                  this.recordFileWriteError(
+                    safeId,
+                    "Backing file changed externally on disk; reload or reconcile before saving."
+                  );
+                }
+              }
+            } else {
+              this.recordFileWriteError(
+                safeId,
+                `Existing canvas file "${record2.filePath}" contains invalid JSON and was not overwritten. Repair or move the file to recreate it.`
+              );
+            }
+          }
+        } catch {
+          this.recordFileWriteError(
+            safeId,
+            `Existing canvas file "${record2.filePath}" contains invalid JSON and was not overwritten. Repair or move the file to recreate it.`
+          );
+        }
+      }
+    }
+    if (record2.lastKnownFileHash !== lastKnownFileHash) {
+      record2.lastKnownFileHash = lastKnownFileHash;
+      seedChanged = true;
+    }
     this.registry.boards[safeId] = record2;
-    this.saveRegistry();
-    const managed = { id: safeId, store, snapshotCache, record: record2 };
+    if (!hadRecord || seedChanged) {
+      this.saveRegistry();
+    }
+    const managed = { id: safeId, store, snapshotCache, record: record2, lastKnownFileHash };
     this.registerLoadedBoard(managed);
     return managed;
   }
-  resolveBoard(ref, workspaceId) {
+  isSingleStoreMode() {
+    return this.singleStoreMode;
+  }
+  findBoard(ref) {
+    const trimmed = ref?.trim();
     if (this.singleStoreMode) {
-      return this.loaded.values().next().value;
+      const sole = this.loaded.values().next().value ?? null;
+      if (!sole) return null;
+      if (!trimmed) return sole;
+      const safeId2 = sanitizeBoardId(trimmed);
+      if (trimmed === sole.id || safeId2 === sole.id || trimmed.toLowerCase() === sole.record.name.trim().toLowerCase()) {
+        return sole;
+      }
+      return null;
     }
+    if (!trimmed) return null;
+    const safeId = sanitizeBoardId(trimmed);
+    if (this.loaded.has(trimmed)) {
+      return this.loaded.get(trimmed);
+    }
+    if (this.registry.boards[trimmed]) {
+      return this.getOrLoadBoard(trimmed);
+    }
+    if (this.loaded.has(safeId)) {
+      return this.loaded.get(safeId);
+    }
+    if (this.registry.boards[safeId]) {
+      return this.getOrLoadBoard(safeId);
+    }
+    const lower = trimmed.toLowerCase();
+    const byName = Object.values(this.registry.boards).find(
+      (b) => b.name.trim().toLowerCase() === lower
+    );
+    if (byName) return this.getOrLoadBoard(byName.id);
+    return null;
+  }
+  resolveBoard(ref, workspaceId) {
     const trimmed = ref?.trim();
     if (trimmed) {
-      if (this.registry.boards[trimmed] || this.loaded.has(trimmed)) {
-        return this.getOrLoadBoard(trimmed);
+      const found = this.findBoard(trimmed);
+      if (!found) {
+        throw new Error(`Board "${trimmed}" not found`);
       }
-      const lower = trimmed.toLowerCase();
-      const byName = Object.values(this.registry.boards).find(
-        (b) => b.name.trim().toLowerCase() === lower
-      );
-      if (byName) return this.getOrLoadBoard(byName.id);
-      return this.getOrLoadBoard(trimmed);
+      return found;
+    }
+    if (this.singleStoreMode) {
+      return this.loaded.values().next().value;
     }
     return this.getOrLoadBoard(this.getActiveBoardId(workspaceId));
   }
   createBoard(options) {
-    const id = sanitizeBoardId(options.boardId || `board_${nanoid(10)}`);
+    if (this.singleStoreMode) {
+      throw new Error("Cannot create additional boards in standalone single-board mode.");
+    }
+    let id = sanitizeBoardId(options.boardId || `board_${nanoid(10)}`);
     const name = options.name?.trim() || "Untitled Design Board";
+    const canonicalFilePath = options.filePath ? canonicalizeFilePath(options.filePath) : null;
+    if (this.isBoardIdReservedForOtherFile(id, canonicalFilePath)) {
+      id = canonicalFilePath ? this.deriveUniqueBoardId(canonicalFilePath) : `board_${nanoid(10)}`;
+    }
+    const canonicalWorkspacePath = options.workspacePath ? canonicalizeFilePath(options.workspacePath) : this.activeWorkspacePath;
+    if (canonicalFilePath) {
+      this.undismissFilePath(canonicalFilePath);
+    }
     const managed = this.getOrLoadBoard(id, {
       name,
       workspaceId: options.workspaceId ?? this.activeWorkspaceId,
-      workspacePath: options.workspacePath ?? this.activeWorkspacePath,
-      filePath: options.filePath ?? null
+      workspacePath: canonicalWorkspacePath,
+      filePath: canonicalFilePath
     });
     if (managed.store.getCanvas().name !== name) {
       managed.store.renameCanvas(name);
     }
-    if (options.filePath) {
-      this.writeDocumentToFileSafe(options.filePath, managed.store.getCanvas());
+    if (canonicalFilePath) {
+      this.writeDocumentToFileSafe(managed.id, canonicalFilePath, managed.store.getCanvas());
     }
     if (options.setActive !== false) {
       this.setActiveBoard(managed.id, options.workspaceId ?? this.activeWorkspaceId);
     } else {
+      this.saveRegistry();
       this.events.emit("registry");
     }
     return managed;
   }
   /**
+   * Materializes an existing storage-only board to a workspace `.canvas.json` file
+   * without overwriting any existing unrelated file on disk.
+   * If the board is already file-backed (even in another workspace), returns its
+   * existing owning file identity directly without cloning or rebinding workspaces (H3).
+   */
+  materializeBoardToFile(boardId, params) {
+    const managed = this.resolveBoard(boardId);
+    const canonicalWsPath = canonicalizeFilePath(params.workspacePath);
+    if (managed.record.filePath) {
+      const canonicalExisting = canonicalizeFilePath(managed.record.filePath);
+      const relInRequested = path6.relative(canonicalWsPath, canonicalExisting);
+      if (relInRequested && !relInRequested.startsWith("..") && !path6.isAbsolute(relInRequested)) {
+        return {
+          board: managed,
+          relativePath: relInRequested,
+          absolutePath: canonicalExisting,
+          workspaceId: managed.record.workspaceId ?? params.workspaceId,
+          workspacePath: managed.record.workspacePath ?? canonicalWsPath
+        };
+      }
+      const ownerWsPath = managed.record.workspacePath ? canonicalizeFilePath(managed.record.workspacePath) : null;
+      const relInOwner = ownerWsPath ? path6.relative(ownerWsPath, canonicalExisting) : "";
+      const relativePath = relInOwner && !relInOwner.startsWith("..") && !path6.isAbsolute(relInOwner) ? relInOwner : canonicalExisting;
+      return {
+        board: managed,
+        relativePath,
+        absolutePath: canonicalExisting,
+        workspaceId: managed.record.workspaceId ?? null,
+        workspacePath: ownerWsPath
+      };
+    }
+    const slug = slugifyBoardFilename(managed.store.getCanvas().name || managed.record.name || managed.id);
+    const candidates = [];
+    if (params.preferredRelativePath?.trim()) {
+      candidates.push(params.preferredRelativePath.trim());
+    }
+    candidates.push(
+      `.orca/${slug}.canvas.json`,
+      `.orca/${slug}-${managed.id.slice(-6)}.canvas.json`,
+      `.orca/${managed.id}.canvas.json`
+    );
+    let chosen = null;
+    for (const candidateRel of candidates) {
+      const contained = resolveContainedWorkspacePath(canonicalWsPath, candidateRel);
+      if (!fs6.existsSync(contained.absPath) && !this.isFilePathDismissed(contained.absPath)) {
+        chosen = contained;
+        break;
+      }
+    }
+    if (!chosen) {
+      chosen = resolveContainedWorkspacePath(canonicalWsPath, `.orca/${managed.id}-${nanoid(4)}.canvas.json`);
+    }
+    const doc = managed.store.getCanvas();
+    const serialized = JSON.stringify(doc, null, 2) + "\n";
+    fs6.mkdirSync(path6.dirname(chosen.absPath), { recursive: true });
+    fs6.writeFileSync(chosen.absPath, serialized, { encoding: "utf-8", flag: "wx" });
+    if (params.autoExclude !== false) {
+      ensureGitInfoExclude(canonicalWsPath, chosen.relPath);
+    }
+    this.undismissFilePath(chosen.absPath);
+    managed.record.filePath = chosen.absPath;
+    managed.record.workspaceId = params.workspaceId;
+    managed.record.workspacePath = canonicalWsPath;
+    managed.store.setAllowedImportRoots([canonicalWsPath]);
+    this.setBoardLastKnownFileHash(managed, computeFileSha256(serialized), false);
+    this.registry.boards[managed.id] = managed.record;
+    this.recordFileWriteError(managed.id, null);
+    this.saveRegistry();
+    this.events.emit("registry");
+    return {
+      board: managed,
+      relativePath: chosen.relPath,
+      absolutePath: chosen.absPath,
+      workspaceId: params.workspaceId,
+      workspacePath: canonicalWsPath
+    };
+  }
+  /**
    * Attaches a CanvasDocument opened in an Orca Custom Editor tab to this BoardManager.
-   * Ensures live MCP / Sidebar / Embedded Browser sync for that boardId.
+   * Ensures live MCP / Sidebar / Embedded Browser sync for that boardId while isolating
+   * duplicate document IDs across different Git worktrees / file paths (H3 / P1-02), enforcing
+   * read-only (H5), revision-checked hydration (H6 / P1-03), and returning explicit attachStatus.
    */
   attachEditorDocument(params) {
-    const rawId = params.boardId || params.document.id;
-    const resolvedId = rawId && rawId.trim() && rawId !== "__new__" ? sanitizeBoardId(rawId) : `board_${nanoid(10)}`;
+    const isReadOnly = Boolean(params.readOnly);
+    const trimmedFilePath = params.filePath?.trim() || "";
+    const canonicalFilePath = trimmedFilePath ? canonicalizeFilePath(trimmedFilePath) : null;
+    const trimmedClientId = params.clientId?.trim() || void 0;
+    let effectiveWorkspaceId = params.workspaceId;
+    let canonicalWsPath = params.workspacePath ? canonicalizeFilePath(params.workspacePath) : null;
+    if (effectiveWorkspaceId === void 0) {
+      if (canonicalFilePath && this.activeWorkspacePath) {
+        const rel = path6.relative(this.activeWorkspacePath, canonicalFilePath);
+        if (rel && !rel.startsWith("..") && !path6.isAbsolute(rel)) {
+          effectiveWorkspaceId = this.activeWorkspaceId;
+          canonicalWsPath = canonicalWsPath ?? this.activeWorkspacePath;
+        } else {
+          effectiveWorkspaceId = null;
+        }
+      } else if (!canonicalFilePath) {
+        effectiveWorkspaceId = this.activeWorkspaceId;
+        canonicalWsPath = canonicalWsPath ?? this.activeWorkspacePath;
+      } else {
+        effectiveWorkspaceId = null;
+      }
+    }
+    const recordClientAttachment = (boardId) => {
+      if (!trimmedClientId) return;
+      let set = this.boardAttachedClients.get(boardId);
+      if (!set) {
+        set = /* @__PURE__ */ new Set();
+        this.boardAttachedClients.set(boardId, set);
+      }
+      set.add(trimmedClientId);
+    };
+    const createOrReuseDetachedBoard = () => {
+      const detachedId = `detached_${sanitizeBoardId(trimmedClientId || nanoid(8))}`;
+      const existingDetached = this.loaded.get(detachedId);
+      if (existingDetached) {
+        maybeHydrate(existingDetached, detachedId);
+        return {
+          board: existingDetached,
+          status: "detached_conflict",
+          attachStatus: "detached_conflict",
+          fileBacked: false
+        };
+      }
+      const now = (/* @__PURE__ */ new Date()).toISOString();
+      const dataDir = path6.join(this.boardsDir, detachedId);
+      const normalized = normalizeCanvasDocument(
+        { ...params.document, id: detachedId },
+        detachedId,
+        params.document.name?.trim() || "Untitled Design Board"
+      );
+      const store = new CanvasStore(dataDir, {
+        boardId: detachedId,
+        defaultName: normalized.name,
+        allowedImportRoots: canonicalWsPath ? [canonicalWsPath] : [dataDir]
+      });
+      const snapshotCache = new SnapshotCache(dataDir);
+      const record2 = {
+        id: detachedId,
+        name: normalized.name,
+        workspaceId: effectiveWorkspaceId ?? null,
+        workspacePath: canonicalWsPath,
+        filePath: null,
+        createdAt: now,
+        updatedAt: now
+      };
+      store.hydrateDocument({ ...params.document, id: detachedId });
+      const detachedBoard = {
+        id: detachedId,
+        store,
+        snapshotCache,
+        record: record2,
+        lastKnownFileHash: null,
+        ephemeral: true
+      };
+      this.registerLoadedBoard(detachedBoard);
+      recordClientAttachment(detachedId);
+      return {
+        board: detachedBoard,
+        status: "detached_conflict",
+        attachStatus: "detached_conflict",
+        fileBacked: false
+      };
+    };
+    const maybeHydrate = (managed2, resolvedId2) => {
+      if (isReadOnly) return "attached";
+      const liveDoc = managed2.store.getCanvas();
+      const normalizedIncoming = normalizeCanvasDocument(
+        { ...params.document, id: resolvedId2 },
+        resolvedId2,
+        managed2.record.name
+      );
+      if (extractSemanticDocumentFingerprint(normalizedIncoming) === extractSemanticDocumentFingerprint(liveDoc)) {
+        if (managed2.record.filePath && fs6.existsSync(managed2.record.filePath)) {
+          try {
+            const rawBuf = fs6.readFileSync(managed2.record.filePath);
+            const parsedDisk = JSON.parse(rawBuf.toString("utf-8"));
+            if (validateParsedCanvasFile(parsedDisk)) {
+              const normalizedDisk = normalizeCanvasDocument(parsedDisk, resolvedId2, managed2.record.name);
+              if (extractSemanticDocumentFingerprint(normalizedDisk) === extractSemanticDocumentFingerprint(liveDoc)) {
+                this.setBoardLastKnownFileHash(managed2, computeFileSha256(rawBuf));
+                this.recordFileWriteError(managed2.id, null);
+              }
+            }
+          } catch {
+          }
+        }
+        return "attached";
+      }
+      const hasLiveState = liveDoc.currentVersion > 1 || liveDoc.nodes.length > 0 || liveDoc.groups.length > 0 || liveDoc.threads.length > 0;
+      if (hasLiveState) {
+        const incomingVersion = typeof params.document.currentVersion === "number" && Number.isFinite(params.document.currentVersion) ? params.document.currentVersion : void 0;
+        if (incomingVersion !== void 0 && incomingVersion < liveDoc.currentVersion) {
+          return "stale_rejected";
+        }
+        if (params.baseVersion === void 0 || params.baseVersion !== liveDoc.currentVersion) {
+          return "stale_rejected";
+        }
+      }
+      let verifiedExternalDiskHash = null;
+      if (managed2.record.filePath) {
+        const filePath = managed2.record.filePath;
+        if (!fs6.existsSync(filePath)) {
+          if (managed2.lastKnownFileHash !== null) {
+            this.recordFileWriteError(
+              managed2.id,
+              "Backing file was moved or deleted on disk; refusing to recreate automatically."
+            );
+            return "stale_rejected";
+          }
+        } else {
+          let currentBuf;
+          let parsedDisk;
+          try {
+            currentBuf = fs6.readFileSync(filePath);
+            parsedDisk = JSON.parse(currentBuf.toString("utf-8"));
+          } catch {
+            this.recordFileWriteError(
+              managed2.id,
+              "Backing file was externally modified with invalid JSON; refusing to overwrite."
+            );
+            return "stale_rejected";
+          }
+          if (!validateParsedCanvasFile(parsedDisk)) {
+            this.recordFileWriteError(
+              managed2.id,
+              "Backing file was externally modified with invalid JSON; refusing to overwrite."
+            );
+            return "stale_rejected";
+          }
+          const currentDiskHash = computeFileSha256(currentBuf);
+          if (managed2.lastKnownFileHash !== null && currentDiskHash !== managed2.lastKnownFileHash) {
+            const matchesCurrentHead = !hasLiveState || params.baseVersion === liveDoc.currentVersion;
+            const isExplicitExternalMerge = params.externalMerge === true && matchesCurrentHead;
+            const normalizedDisk = normalizeCanvasDocument(parsedDisk, resolvedId2, managed2.record.name);
+            const isVerifiedDiskReload = matchesCurrentHead && extractSemanticDocumentFingerprint(normalizedIncoming) === extractSemanticDocumentFingerprint(normalizedDisk);
+            if (isExplicitExternalMerge || isVerifiedDiskReload) {
+              verifiedExternalDiskHash = currentDiskHash;
+            } else {
+              this.recordFileWriteError(
+                managed2.id,
+                "Backing file changed externally on disk; reload or reconcile before saving."
+              );
+              return "stale_rejected";
+            }
+          }
+        }
+      }
+      if (verifiedExternalDiskHash !== null) {
+        managed2.lastKnownFileHash = verifiedExternalDiskHash;
+        managed2.record.lastKnownFileHash = verifiedExternalDiskHash;
+      }
+      managed2.store.hydrateDocument({ ...params.document, id: resolvedId2 });
+      return "hydrated";
+    };
+    let reclaimedDismissedId = null;
+    if (canonicalFilePath) {
+      const dismissedByPath = this.findDismissedBoardByFilePath(canonicalFilePath);
+      if (dismissedByPath) {
+        reclaimedDismissedId = dismissedByPath.id;
+      }
+      if (!isReadOnly && this.undismissFilePath(canonicalFilePath)) {
+        this.saveRegistry();
+      }
+      const existingByPath = this.findRecordByCanonicalFilePath(canonicalFilePath);
+      if (existingByPath) {
+        const managed2 = this.getOrLoadBoard(existingByPath.id, {
+          name: params.document.name,
+          workspaceId: existingByPath.workspaceId ?? effectiveWorkspaceId ?? null,
+          workspacePath: existingByPath.workspacePath ?? canonicalWsPath,
+          filePath: canonicalFilePath
+        });
+        const status2 = maybeHydrate(managed2, existingByPath.id);
+        recordClientAttachment(managed2.id);
+        if (!isReadOnly && !this.singleStoreMode) {
+          this.setActiveBoard(managed2.id, existingByPath.workspaceId ?? effectiveWorkspaceId ?? null);
+        }
+        return {
+          board: managed2,
+          status: status2,
+          attachStatus: status2,
+          fileBacked: Boolean(managed2.record.filePath)
+        };
+      }
+    }
+    const rawId = reclaimedDismissedId || params.boardId || params.document.id;
+    let resolvedId = rawId && rawId.trim() && rawId !== "__new__" ? sanitizeBoardId(rawId) : `board_${nanoid(10)}`;
+    const existingRecord = this.registry.boards[resolvedId];
+    const existingLoaded = this.loaded.get(resolvedId);
+    const existingFilePath = existingLoaded?.record.filePath ?? existingRecord?.filePath ?? null;
+    if (!canonicalFilePath && existingFilePath) {
+      const existing = existingLoaded ?? this.getOrLoadBoard(resolvedId);
+      const existingWs = existing.record.workspacePath ? canonicalizeFilePath(existing.record.workspacePath) : null;
+      const liveDoc = existing.store.getCanvas();
+      const normalizedIncoming = normalizeCanvasDocument(
+        { ...params.document, id: resolvedId },
+        resolvedId,
+        existing.record.name
+      );
+      const workspaceDiffers = Boolean(canonicalWsPath && existingWs && existingWs !== canonicalWsPath);
+      const incomingContentMatchesLive = extractSemanticDocumentFingerprint(normalizedIncoming) === extractSemanticDocumentFingerprint(liveDoc);
+      const clientPreviouslyAttached = Boolean(
+        trimmedClientId && this.boardAttachedClients.get(existing.id)?.has(trimmedClientId)
+      );
+      if (workspaceDiffers || !incomingContentMatchesLive && !clientPreviouslyAttached) {
+        return createOrReuseDetachedBoard();
+      }
+      const status2 = maybeHydrate(existing, existing.id);
+      recordClientAttachment(existing.id);
+      if (!isReadOnly && !this.singleStoreMode) {
+        this.setActiveBoard(existing.id, existing.record.workspaceId ?? effectiveWorkspaceId ?? null);
+      }
+      return {
+        board: existing,
+        status: status2,
+        attachStatus: status2,
+        fileBacked: Boolean(existing.record.filePath)
+      };
+    }
+    if (existingRecord) {
+      const existingFile = existingRecord.filePath ? canonicalizeFilePath(existingRecord.filePath) : null;
+      if (canonicalFilePath && existingFile && existingFile !== canonicalFilePath) {
+        resolvedId = this.deriveUniqueBoardId(canonicalFilePath);
+      }
+    }
+    if (this.isBoardIdReservedForOtherFile(resolvedId, canonicalFilePath)) {
+      if (canonicalFilePath) {
+        resolvedId = this.deriveUniqueBoardId(canonicalFilePath);
+      } else {
+        return createOrReuseDetachedBoard();
+      }
+    }
     const managed = this.getOrLoadBoard(resolvedId, {
       name: params.document.name,
-      workspaceId: params.workspaceId ?? this.activeWorkspaceId,
-      workspacePath: params.workspacePath ?? this.activeWorkspacePath
+      workspaceId: effectiveWorkspaceId ?? null,
+      workspacePath: canonicalWsPath,
+      filePath: canonicalFilePath
     });
-    managed.store.hydrateDocument({ ...params.document, id: resolvedId });
-    this.setActiveBoard(managed.id, params.workspaceId ?? this.activeWorkspaceId);
-    return managed;
+    const status = maybeHydrate(managed, resolvedId);
+    recordClientAttachment(managed.id);
+    if (!isReadOnly && !this.singleStoreMode && !managed.ephemeral) {
+      this.setActiveBoard(managed.id, effectiveWorkspaceId ?? null);
+    }
+    return {
+      board: managed,
+      status,
+      attachStatus: status,
+      fileBacked: Boolean(managed.record.filePath)
+    };
   }
   /**
    * Discovers `*.canvas.json` files inside a workspace directory (depth-limited for speed)
-   * and registers them in the board registry.
+   * and registers them in the board registry without clobbering duplicate IDs from other worktrees
+   * or resurrecting tombstoned boards.
    */
   discoverWorkspaceBoards(workspaceId, workspacePath) {
     if (this.singleStoreMode || !workspacePath || !fs6.existsSync(workspacePath)) {
       return this.listBoards(workspaceId);
     }
+    const canonicalWsPath = canonicalizeFilePath(workspacePath);
     const foundFiles = [];
     const scan = (dir, depth) => {
       if (depth > 3 || foundFiles.length >= 24) return;
@@ -55132,36 +57907,96 @@ var BoardManager = class {
         }
       }
     };
-    scan(workspacePath, 0);
+    scan(canonicalWsPath, 0);
     let changed = false;
-    for (const filePath of foundFiles) {
+    for (const rawFilePath of foundFiles) {
+      const canonicalPath = canonicalizeFilePath(rawFilePath);
+      if (this.isFilePathDismissed(canonicalPath)) continue;
       try {
-        const raw = fs6.readFileSync(filePath, "utf-8");
+        const rawBuf = fs6.readFileSync(canonicalPath);
+        const raw = rawBuf.toString("utf-8");
         const parsed = JSON.parse(raw);
+        if (!validateParsedCanvasFile(parsed)) {
+          const existingByPath2 = this.findRecordByCanonicalFilePath(canonicalPath);
+          if (existingByPath2) {
+            this.recordFileWriteError(
+              existingByPath2.id,
+              `Existing canvas file "${canonicalPath}" contains invalid JSON and was not overwritten. Repair or move the file to recreate it.`
+            );
+          }
+          continue;
+        }
         if (parsed.id === "__new__") continue;
-        const fallbackName = path6.basename(filePath, ".canvas.json") || "Design Board";
-        const boardId = typeof parsed.id === "string" && parsed.id.trim() && parsed.id !== "__new__" && parsed.id !== "default" ? sanitizeBoardId(parsed.id) : sanitizeBoardId(`ws_${path6.basename(workspacePath)}_${fallbackName}`);
+        const fallbackName = path6.basename(canonicalPath, ".canvas.json") || "Design Board";
+        const existingByPath = this.findRecordByCanonicalFilePath(canonicalPath);
+        let boardId;
+        if (existingByPath) {
+          boardId = existingByPath.id;
+        } else {
+          const preferredId = typeof parsed.id === "string" && parsed.id.trim() && parsed.id !== "__new__" && parsed.id !== "default" ? sanitizeBoardId(parsed.id) : sanitizeBoardId(`ws_${path6.basename(canonicalWsPath)}_${fallbackName}`);
+          const collision = this.registry.boards[preferredId];
+          const collidesWithActive = Boolean(
+            collision?.filePath && canonicalizeFilePath(collision.filePath) !== canonicalPath
+          );
+          const collidesWithDismissed = this.isBoardIdReservedForOtherFile(preferredId, canonicalPath);
+          if (collidesWithActive || collidesWithDismissed) {
+            boardId = this.deriveUniqueBoardId(canonicalPath);
+          } else {
+            boardId = preferredId;
+          }
+        }
+        const diskHash = computeFileSha256(rawBuf);
+        const wasLoaded = this.loaded.has(boardId);
         const normalized = normalizeCanvasDocument(parsed, boardId, fallbackName);
         const managed = this.getOrLoadBoard(boardId, {
           name: normalized.name,
           workspaceId,
-          workspacePath,
-          filePath
+          workspacePath: canonicalWsPath,
+          filePath: canonicalPath
         });
         managed.record.workspaceId = workspaceId;
-        managed.record.workspacePath = workspacePath;
-        managed.record.filePath = filePath;
-        managed.store.hydrateDocument(normalized);
+        managed.record.workspacePath = canonicalWsPath;
+        managed.record.filePath = canonicalPath;
+        managed.store.setAllowedImportRoots([canonicalWsPath]);
+        if (!wasLoaded) {
+          const liveDoc = managed.store.getCanvas();
+          const liveIsEmpty = liveDoc.currentVersion <= 1 && liveDoc.nodes.length === 0 && liveDoc.groups.length === 0 && liveDoc.threads.length === 0;
+          const contentMatches = extractSemanticDocumentFingerprint(normalized) === extractSemanticDocumentFingerprint(liveDoc);
+          if (contentMatches) {
+            this.setBoardLastKnownFileHash(managed, diskHash, false);
+            this.recordFileWriteError(boardId, null);
+          } else if (liveIsEmpty || normalized.currentVersion > liveDoc.currentVersion) {
+            this.setBoardLastKnownFileHash(managed, diskHash, false);
+            managed.store.hydrateDocument(normalized);
+          } else {
+            this.recordFileWriteError(
+              boardId,
+              "Backing file changed externally on disk; reload or reconcile before saving."
+            );
+          }
+        } else if (managed.lastKnownFileHash !== null && diskHash !== managed.lastKnownFileHash) {
+          this.recordFileWriteError(
+            boardId,
+            "Backing file changed externally on disk; reload or reconcile before saving."
+          );
+        }
         this.registry.boards[boardId] = managed.record;
         changed = true;
       } catch {
+        const existingByPath = this.findRecordByCanonicalFilePath(canonicalPath);
+        if (existingByPath) {
+          this.recordFileWriteError(
+            existingByPath.id,
+            `Existing canvas file "${canonicalPath}" contains invalid JSON and was not overwritten. Repair or move the file to recreate it.`
+          );
+        }
       }
     }
     if (changed) {
       if (!this.registry.workspaceActiveBoard[workspaceId]) {
-        const wsBoard = Object.values(this.registry.boards).find((b) => b.workspaceId === workspaceId);
-        if (wsBoard) {
-          this.registry.workspaceActiveBoard[workspaceId] = wsBoard.id;
+        const wsBoards = Object.values(this.registry.boards).filter((b) => b.workspaceId === workspaceId).sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+        if (wsBoards.length > 0) {
+          this.registry.workspaceActiveBoard[workspaceId] = wsBoards[0].id;
         }
       }
       this.saveRegistry();
@@ -55171,51 +58006,240 @@ var BoardManager = class {
   /**
    * Ensures the workspace has a `.canvas.json` file (creating one at `relativePath` if needed),
    * optionally excluding it via `.git/info/exclude` so `git status` stays clean.
+   * Never overwrites existing valid or corrupted `.canvas.json` files.
    */
   ensureWorkspaceBoard(params) {
-    const relPath = (params.relativePath || ".orca/design.canvas.json").replace(/^\.\//, "");
-    const absPath = path6.resolve(params.workspacePath, relPath);
+    const rawRelPath = (params.relativePath || ".orca/design.canvas.json").replace(/^\.\//, "");
+    const { absPath, relPath } = resolveContainedWorkspacePath(params.workspacePath, rawRelPath);
+    const canonicalWsPath = canonicalizeFilePath(params.workspacePath);
     const existingActiveId = this.registry.workspaceActiveBoard[params.workspaceId];
     if (existingActiveId) {
       const existingRec = this.registry.boards[existingActiveId];
       if (existingRec?.filePath && fs6.existsSync(existingRec.filePath)) {
-        const board2 = this.getOrLoadBoard(existingActiveId);
-        const rel = path6.relative(params.workspacePath, existingRec.filePath);
-        if (!rel.startsWith("..")) {
-          return { board: board2, relativePath: rel, absolutePath: existingRec.filePath };
+        const canonicalExisting = canonicalizeFilePath(existingRec.filePath);
+        const rel = path6.relative(canonicalWsPath, canonicalExisting);
+        if (rel && !rel.startsWith("..") && !path6.isAbsolute(rel)) {
+          let rawBuf;
+          let parsed;
+          try {
+            rawBuf = fs6.readFileSync(canonicalExisting);
+            parsed = JSON.parse(rawBuf.toString("utf-8"));
+          } catch {
+            const msg = `Existing canvas file "${canonicalExisting}" contains invalid JSON and was not overwritten. Repair or move the file to recreate it.`;
+            this.recordFileWriteError(existingActiveId, msg);
+            throw new Error(msg);
+          }
+          if (!validateParsedCanvasFile(parsed)) {
+            const msg = `Existing canvas file "${canonicalExisting}" contains invalid JSON and was not overwritten. Repair or move the file to recreate it.`;
+            this.recordFileWriteError(existingActiveId, msg);
+            throw new Error(msg);
+          }
+          const board2 = this.getOrLoadBoard(existingActiveId);
+          const currentDiskHash = computeFileSha256(rawBuf);
+          if (board2.lastKnownFileHash !== null && currentDiskHash !== board2.lastKnownFileHash) {
+            this.recordFileWriteError(
+              existingActiveId,
+              "Backing file changed externally on disk; reload or reconcile before saving."
+            );
+          } else if (board2.lastKnownFileHash === null) {
+            const normalizedDisk = normalizeCanvasDocument(parsed, existingActiveId, board2.record.name);
+            if (extractSemanticDocumentFingerprint(normalizedDisk) === extractSemanticDocumentFingerprint(board2.store.getCanvas())) {
+              this.setBoardLastKnownFileHash(board2, currentDiskHash, true);
+              this.recordFileWriteError(existingActiveId, null);
+            } else {
+              this.recordFileWriteError(
+                existingActiveId,
+                "Backing file changed externally on disk; reload or reconcile before saving."
+              );
+            }
+          } else {
+            this.recordFileWriteError(existingActiveId, null);
+          }
+          return { board: board2, relativePath: rel, absolutePath: canonicalExisting };
         }
       }
     }
-    if (fs6.existsSync(absPath)) {
-      this.discoverWorkspaceBoards(params.workspaceId, params.workspacePath);
-      const match = Object.values(this.registry.boards).find(
-        (b) => b.filePath && path6.resolve(b.filePath) === absPath
-      );
+    const pickNonConflictingPath = () => {
+      const dirName = path6.dirname(relPath);
+      const baseName = path6.basename(relPath, ".canvas.json") || "design";
+      for (let i = 2; i <= 20; i++) {
+        const candidateRel = dirName === "." ? `${baseName}-${i}.canvas.json` : path6.join(dirName, `${baseName}-${i}.canvas.json`);
+        const contained = resolveContainedWorkspacePath(canonicalWsPath, candidateRel);
+        if (!fs6.existsSync(contained.absPath) && !this.isFilePathDismissed(contained.absPath)) {
+          return contained;
+        }
+      }
+      const fallbackRel = dirName === "." ? `${baseName}-${nanoid(4)}.canvas.json` : path6.join(dirName, `${baseName}-${nanoid(4)}.canvas.json`);
+      return resolveContainedWorkspacePath(canonicalWsPath, fallbackRel);
+    };
+    let targetAbsPath = absPath;
+    let targetRelPath = relPath;
+    if (this.isFilePathDismissed(absPath)) {
+      const freshTarget = pickNonConflictingPath();
+      targetAbsPath = freshTarget.absPath;
+      targetRelPath = freshTarget.relPath;
+    } else if (fs6.existsSync(absPath)) {
+      let rawBuf;
+      let parsed;
+      try {
+        rawBuf = fs6.readFileSync(absPath);
+        parsed = JSON.parse(rawBuf.toString("utf-8"));
+      } catch {
+        const msg = `Existing canvas file "${absPath}" contains invalid JSON and was not overwritten. Repair or move the file to recreate it.`;
+        const existingRec = this.findRecordByCanonicalFilePath(absPath);
+        if (existingRec) this.recordFileWriteError(existingRec.id, msg);
+        throw new Error(msg);
+      }
+      if (!validateParsedCanvasFile(parsed)) {
+        const msg = `Existing canvas file "${absPath}" contains invalid JSON and was not overwritten. Repair or move the file to recreate it.`;
+        const existingRec = this.findRecordByCanonicalFilePath(absPath);
+        if (existingRec) this.recordFileWriteError(existingRec.id, msg);
+        throw new Error(msg);
+      }
+      this.discoverWorkspaceBoards(params.workspaceId, canonicalWsPath);
+      const match = this.findRecordByCanonicalFilePath(absPath);
       if (match) {
         const board2 = this.setActiveBoard(match.id, params.workspaceId);
+        const currentDiskHash = computeFileSha256(rawBuf);
+        if (board2.lastKnownFileHash !== null && currentDiskHash !== board2.lastKnownFileHash) {
+          this.recordFileWriteError(
+            board2.id,
+            "Backing file changed externally on disk; reload or reconcile before saving."
+          );
+        }
         return { board: board2, relativePath: relPath, absolutePath: absPath };
+      }
+      const attached = this.attachEditorDocument({
+        document: parsed,
+        workspaceId: params.workspaceId,
+        workspacePath: canonicalWsPath,
+        filePath: absPath
+      });
+      return { board: attached.board, relativePath: relPath, absolutePath: absPath };
+    }
+    if (existingActiveId) {
+      const existingRec = this.registry.boards[existingActiveId];
+      if (existingRec && existingRec.workspaceId === params.workspaceId && !existingRec.filePath) {
+        return this.materializeBoardToFile(existingActiveId, {
+          workspaceId: params.workspaceId,
+          workspacePath: canonicalWsPath,
+          preferredRelativePath: targetRelPath,
+          autoExclude: params.autoExclude
+        });
       }
     }
     const boardId = `board_${nanoid(10)}`;
-    const boardName = params.workspaceName ? `${params.workspaceName} Canvas` : "Workspace Design Canvas";
+    const folderName = path6.basename(canonicalWsPath);
+    const shortLabel = params.workspaceName && params.workspaceName.trim().length <= 22 ? params.workspaceName.trim() : folderName || "Workspace";
+    const boardName = `${shortLabel} Canvas`;
     const doc = createEmptyCanvasDocument(boardId, boardName);
-    fs6.mkdirSync(path6.dirname(absPath), { recursive: true });
-    fs6.writeFileSync(absPath, JSON.stringify(doc, null, 2) + "\n", "utf-8");
+    const serialized = JSON.stringify(doc, null, 2) + "\n";
+    fs6.mkdirSync(path6.dirname(targetAbsPath), { recursive: true });
+    fs6.writeFileSync(targetAbsPath, serialized, { encoding: "utf-8", flag: "wx" });
     if (params.autoExclude !== false) {
-      ensureGitInfoExclude(params.workspacePath, relPath);
+      ensureGitInfoExclude(canonicalWsPath, targetRelPath);
     }
     const board = this.createBoard({
       boardId,
       name: boardName,
       workspaceId: params.workspaceId,
-      workspacePath: params.workspacePath,
-      filePath: absPath,
+      workspacePath: canonicalWsPath,
+      filePath: targetAbsPath,
       setActive: true
     });
-    return { board, relativePath: relPath, absolutePath: absPath };
+    return { board, relativePath: targetRelPath, absolutePath: targetAbsPath };
+  }
+  deleteBoard(boardId, options) {
+    if (this.singleStoreMode) {
+      throw new Error("Cannot delete the sole board in standalone mode.");
+    }
+    const safeId = sanitizeBoardId(boardId);
+    const allIds = Object.keys(this.registry.boards);
+    const targetRecord = this.registry.boards[safeId];
+    if (!targetRecord) {
+      const dismissed = this.registry.dismissedBoards?.[safeId];
+      if (options?.purgeData === true && dismissed) {
+        this.removeDismissedBoard(safeId);
+        const dataDir = path6.join(this.boardsDir, safeId);
+        if (fs6.existsSync(dataDir)) {
+          try {
+            fs6.rmSync(dataDir, { recursive: true, force: true });
+          } catch {
+          }
+        }
+        this.saveRegistry();
+        this.events.emit("registry");
+        return {
+          deleted: true,
+          nextActiveBoardId: this.getActiveBoardId(void 0, { createIfMissing: false })
+        };
+      }
+      return { deleted: false, nextActiveBoardId: this.getActiveBoardId(void 0, { createIfMissing: false }) };
+    }
+    if (allIds.length <= 1) {
+      throw new Error("Cannot delete the last remaining board.");
+    }
+    const shouldPurgeData = !targetRecord.filePath || options?.purgeData === true;
+    if (targetRecord.filePath) {
+      if (shouldPurgeData) {
+        if (this.registry.dismissedBoards?.[safeId]) {
+          delete this.registry.dismissedBoards[safeId];
+        }
+        this.dismissFilePath(targetRecord.filePath);
+      } else {
+        this.dismissBoardRecord(safeId, targetRecord.filePath);
+      }
+    }
+    const loaded = this.loaded.get(safeId);
+    if (loaded) {
+      try {
+        loaded.store.dispose();
+      } catch {
+      }
+      try {
+        loaded.snapshotCache.dispose();
+      } catch {
+      }
+    }
+    const unsubs = this.storeUnsubs.get(safeId);
+    if (unsubs) {
+      for (const unsub of unsubs) unsub();
+      this.storeUnsubs.delete(safeId);
+    }
+    this.loaded.delete(safeId);
+    this.lastFileWriteErrors.delete(safeId);
+    this.boardAttachedClients.delete(safeId);
+    delete this.registry.boards[safeId];
+    const remainingIds = Object.keys(this.registry.boards);
+    const fallbackId = remainingIds[0] || "default";
+    for (const [wsId, mappedId] of Object.entries(this.registry.workspaceActiveBoard)) {
+      if (mappedId === safeId) {
+        const sameWs = Object.values(this.registry.boards).filter((b) => b.workspaceId === wsId).sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))[0];
+        if (sameWs) {
+          this.registry.workspaceActiveBoard[wsId] = sameWs.id;
+        } else {
+          delete this.registry.workspaceActiveBoard[wsId];
+        }
+      }
+    }
+    if (this.registry.lastActiveBoardId === safeId) {
+      this.registry.lastActiveBoardId = fallbackId;
+    }
+    if (shouldPurgeData) {
+      const dataDir = path6.join(this.boardsDir, safeId);
+      if (fs6.existsSync(dataDir)) {
+        try {
+          fs6.rmSync(dataDir, { recursive: true, force: true });
+        } catch {
+        }
+      }
+    }
+    this.saveRegistry();
+    this.events.emit("registry");
+    return { deleted: true, nextActiveBoardId: this.getActiveBoardId(void 0, { createIfMissing: false }) };
   }
   listBoards(workspaceId) {
-    const activeId = this.getActiveBoardId(workspaceId);
+    const activeId = this.getActiveBoardId(workspaceId, { createIfMissing: false });
     const records = Object.values(this.registry.boards);
     const summaries = records.map((rec) => {
       const loaded = this.loaded.get(rec.id);
@@ -55246,15 +58270,72 @@ var BoardManager = class {
     });
     return summaries;
   }
+  /**
+   * Disposes all currently loaded board stores and snapshot caches (used during clean worker shutdown).
+   */
+  disposeAll() {
+    for (const managed of this.loaded.values()) {
+      try {
+        managed.store.dispose();
+      } catch {
+      }
+      try {
+        managed.snapshotCache.dispose();
+      } catch {
+      }
+    }
+  }
+  /**
+   * P2-10: Disposes all loaded stores & snapshot caches and awaits all in-flight bake drains
+   * under a bounded shutdown timeout so worker-only boards cannot outlive shutdown.
+   */
+  async drainAllCaches(timeoutMs = 2e3) {
+    const loadedBoards = Array.from(this.loaded.values());
+    cancelAllScreenshots();
+    const drainTasks = [];
+    for (const managed of loadedBoards) {
+      try {
+        managed.store.dispose();
+      } catch {
+      }
+      try {
+        const maybePromise = managed.snapshotCache.dispose();
+        if (maybePromise && typeof maybePromise.then === "function") {
+          drainTasks.push(maybePromise);
+        }
+      } catch {
+      }
+      try {
+        if (typeof managed.snapshotCache.drain === "function") {
+          drainTasks.push(managed.snapshotCache.drain());
+        }
+      } catch {
+      }
+    }
+    if (drainTasks.length === 0) return;
+    const boundedMs = Math.max(0, timeoutMs);
+    let timer = null;
+    try {
+      await Promise.race([
+        Promise.allSettled(drainTasks),
+        new Promise((resolve) => {
+          timer = setTimeout(resolve, boundedMs);
+          timer.unref?.();
+        })
+      ]);
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
+  }
 };
 
 // server/app.ts
 var import_express2 = __toESM(require_express2(), 1);
 var import_cors = __toESM(require_lib3(), 1);
-import crypto3 from "node:crypto";
+import crypto5 from "node:crypto";
 import http from "node:http";
-import path8 from "node:path";
-import fs10 from "node:fs";
+import path10 from "node:path";
+import fs9 from "node:fs";
 
 // node_modules/.pnpm/@hono+node-server@2.1.11_hono@4.13.23/node_modules/@hono/node-server/dist/constants-BLSFu_RU.mjs
 var X_ALREADY_SENT = "x-hono-already-sent";
@@ -56757,10 +59838,10 @@ function assignProp(target, prop, value) {
     configurable: true
   });
 }
-function getElementAtPath(obj, path10) {
-  if (!path10)
+function getElementAtPath(obj, path12) {
+  if (!path12)
     return obj;
-  return path10.reduce((acc, key) => acc?.[key], obj);
+  return path12.reduce((acc, key) => acc?.[key], obj);
 }
 function promiseAllObject(promisesObj) {
   const keys = Object.keys(promisesObj);
@@ -57080,11 +60161,11 @@ function aborted(x, startIndex = 0) {
   }
   return false;
 }
-function prefixIssues(path10, issues) {
+function prefixIssues(path12, issues) {
   return issues.map((iss) => {
     var _a;
     (_a = iss).path ?? (_a.path = []);
-    iss.path.unshift(path10);
+    iss.path.unshift(path12);
     return iss;
   });
 }
@@ -63442,7 +66523,8 @@ var StreamableHTTPServerTransport = class {
 var import_express = __toESM(require_express2(), 1);
 var import_multer = __toESM(require_multer(), 1);
 import fs8 from "node:fs";
-import os3 from "node:os";
+import os4 from "node:os";
+import path8 from "node:path";
 
 // node_modules/.pnpm/zod@3.25.76/node_modules/zod/v3/external.js
 var external_exports = {};
@@ -63922,8 +67004,8 @@ function getErrorMap() {
 
 // node_modules/.pnpm/zod@3.25.76/node_modules/zod/v3/helpers/parseUtil.js
 var makeIssue = (params) => {
-  const { data, path: path10, errorMaps, issueData } = params;
-  const fullPath = [...path10, ...issueData.path || []];
+  const { data, path: path12, errorMaps, issueData } = params;
+  const fullPath = [...path12, ...issueData.path || []];
   const fullIssue = {
     ...issueData,
     path: fullPath
@@ -64039,11 +67121,11 @@ var errorUtil;
 
 // node_modules/.pnpm/zod@3.25.76/node_modules/zod/v3/types.js
 var ParseInputLazyPath = class {
-  constructor(parent, value, path10, key) {
+  constructor(parent, value, path12, key) {
     this._cachedPath = [];
     this.parent = parent;
     this.data = value;
-    this._path = path10;
+    this._path = path12;
     this._key = key;
   }
   get path() {
@@ -67619,6 +70701,10 @@ var updateNodeSchema = external_exports.object({
   content: external_exports.string().max(1e4).optional(),
   color: noteColorSchema.optional(),
   source: webPreviewSourceSchema.optional(),
+  sourcePatch: external_exports.object({
+    html: external_exports.string().max(5e5).optional(),
+    css: external_exports.string().max(2e5).optional()
+  }).optional(),
   viewportPreset: viewportPresetSchema.optional(),
   viewportWidth: external_exports.number().int().min(240).max(3840).optional(),
   viewportHeight: external_exports.number().int().min(200).max(3840).optional(),
@@ -67630,7 +70716,8 @@ var updateNodeSchema = external_exports.object({
   naturalWidth: external_exports.number().int().positive().max(16384).optional(),
   naturalHeight: external_exports.number().int().positive().max(16384).optional(),
   duration: external_exports.number().min(0).max(86400).optional(),
-  crop: imageCropSchema.nullable().optional()
+  crop: imageCropSchema.nullable().optional(),
+  expectedVersion: external_exports.number().int().min(1).optional()
 });
 var batchMoveNodesSchema = external_exports.object({
   moves: external_exports.array(
@@ -67671,7 +70758,8 @@ var updateGroupSchema = external_exports.object({
   }).optional(),
   addNodeIds: external_exports.array(external_exports.string().min(1)).optional(),
   removeNodeIds: external_exports.array(external_exports.string().min(1)).optional(),
-  fitToMembers: external_exports.boolean().optional()
+  fitToMembers: external_exports.boolean().optional(),
+  expectedVersion: external_exports.number().int().min(1).optional()
 });
 var setFocusSchema = external_exports.object({
   nodeIds: external_exports.array(external_exports.string().min(1)).optional(),
@@ -67707,7 +70795,8 @@ var updateFocusSessionSchema = external_exports.object({
   allowCreate: external_exports.boolean().optional(),
   exclusiveWriteLock: external_exports.boolean().optional(),
   assignedAgent: external_exports.string().trim().max(80).nullable().optional(),
-  setActive: external_exports.boolean().optional()
+  setActive: external_exports.boolean().optional(),
+  expectedVersion: external_exports.number().int().min(1).optional()
 });
 var toggleFocusSessionSchema = external_exports.object({
   nodeIds: external_exports.array(external_exports.string().min(1)).optional(),
@@ -67723,7 +70812,9 @@ var revertVersionSchema = external_exports.object({
   entityKind: historyEntityKindSchema.optional(),
   entityId: external_exports.string().min(1).optional(),
   restoreMode: external_exports.enum(["undo-change", "restore-snapshot"]).optional().default("undo-change"),
-  includeFocus: external_exports.boolean().optional().default(false)
+  includeFocus: external_exports.boolean().optional().default(false),
+  expectedHeadVersion: external_exports.number().int().min(1).optional(),
+  idempotencyKey: external_exports.string().min(1).max(128).optional()
 });
 var createThreadSchema = external_exports.object({
   anchor: commentAnchorSchema,
@@ -67900,12 +70991,33 @@ async function renderWithResvgWasm(params) {
   const srcY = extractRect ? extractRect.top : 0;
   const srcW = extractRect ? extractRect.width : origW;
   const srcH = extractRect ? extractRect.height : origH;
+  let rasterSourceBuffer = params.rawBuffer;
+  let effectiveOrigW = origW;
+  let effectiveOrigH = origH;
+  if (params.mimeType === "image/svg+xml") {
+    const svgRenderer = new resvgMod.Resvg(params.rawBuffer, {
+      fitTo: { mode: "width", value: Math.max(1, origW) },
+      font: { loadSystemFonts: false }
+    });
+    try {
+      const renderedSvg = svgRenderer.render();
+      try {
+        rasterSourceBuffer = Buffer.from(renderedSvg.asPng());
+        effectiveOrigW = renderedSvg.width || origW;
+        effectiveOrigH = renderedSvg.height || origH;
+      } finally {
+        renderedSvg.free();
+      }
+    } finally {
+      svgRenderer.free();
+    }
+  }
   const scaleX = targetW / srcW;
   const scaleY = targetH / srcH;
   const imgX = -srcX * scaleX;
   const imgY = -srcY * scaleY;
-  const imgW = origW * scaleX;
-  const imgH = origH * scaleY;
+  const imgW = effectiveOrigW * scaleX;
+  const imgH = effectiveOrigH * scaleY;
   const pinsMarkup = includePins && nodeThreads.length > 0 ? buildPinsSvgElements(targetW, targetH, nodeThreads, true) : "";
   const href = "canvas-source-image";
   const compositeSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="${targetW}" height="${targetH}" viewBox="0 0 ${targetW} ${targetH}">
@@ -67920,7 +71032,7 @@ async function renderWithResvgWasm(params) {
     font: { loadSystemFonts: false }
   });
   try {
-    resvg.resolveImage(href, new Uint8Array(params.rawBuffer));
+    resvg.resolveImage(href, new Uint8Array(rasterSourceBuffer));
     const rendered = resvg.render();
     try {
       const pngBytes = rendered.asPng();
@@ -68015,7 +71127,10 @@ async function renderAnnotatedBuffer(params) {
   };
 }
 async function renderAnnotatedImage(params) {
-  const rawBuffer = fs7.readFileSync(params.diskPath);
+  const rawBuffer = params.rawBuffer ?? (params.diskPath ? fs7.readFileSync(params.diskPath) : null);
+  if (!rawBuffer) {
+    throw new Error("renderAnnotatedImage requires rawBuffer or diskPath");
+  }
   return renderAnnotatedBuffer({
     rawBuffer,
     nodeId: params.node.id,
@@ -68030,7 +71145,7 @@ async function renderAnnotatedImage(params) {
 
 // server/routes.ts
 var upload = (0, import_multer.default)({
-  dest: os3.tmpdir(),
+  dest: os4.tmpdir(),
   limits: { fileSize: 250 * 1024 * 1024 }
 });
 function parseOptionalNumber(value) {
@@ -68038,18 +71153,72 @@ function parseOptionalNumber(value) {
   const num = Number(value);
   return Number.isFinite(num) ? num : void 0;
 }
-function extractActor(req, bodyHint) {
+function createRouteError(message, statusCode) {
+  const err = new Error(message);
+  err.statusCode = statusCode;
+  return err;
+}
+function extractRawCapabilityToken(req) {
+  const capHeader = req.header("x-canvas-capability")?.trim();
+  if (capHeader) return capHeader;
+  const authHeader = req.header("authorization")?.trim();
+  if (authHeader && /^bearer\s+/i.test(authHeader)) {
+    const bearer = authHeader.replace(/^bearer\s+/i, "").trim();
+    if (bearer) return bearer;
+  }
+  const capQuery = typeof req.query.cap === "string" ? req.query.cap.trim() : "";
+  return capQuery || void 0;
+}
+function hasValidHumanSession(req, bridgeToken, capabilitySecret, expectedPort) {
+  if (!bridgeToken) return false;
+  const headerTok = req.header("x-orca-bridge-token")?.trim();
+  if (headerTok && constantTimeEquals(headerTok, bridgeToken)) return true;
+  const queryTok = typeof req.query.token === "string" ? req.query.token.trim() : "";
+  if (queryTok && constantTimeEquals(queryTok, bridgeToken)) return true;
+  const cookieTok = parseCookieHeader(req.header("cookie"), ORCA_SESSION_COOKIE_NAME);
+  if (cookieTok && capabilitySecret && expectedPort !== void 0 && verifyOrcaSessionCookie(capabilitySecret, cookieTok, expectedPort)) {
+    return true;
+  }
+  return false;
+}
+function hasExplicitAgentMetadata(req) {
+  const actorHeader = req.header("x-canvas-actor")?.trim().toLowerCase();
+  const focusHeader = req.header("x-canvas-focus")?.trim();
+  const focusQuery = typeof req.query.focus === "string" ? req.query.focus.trim() : "";
+  const agentHeader = req.header("x-canvas-agent")?.trim();
+  const agentQuery = typeof req.query.agent === "string" ? req.query.agent.trim() : "";
+  return Boolean(focusHeader || focusQuery || agentHeader || agentQuery || actorHeader === "agent");
+}
+function extractActor(req, bodyHint, bridgeToken, capabilitySecret, options) {
+  const rawCap = extractRawCapabilityToken(req);
+  if (rawCap) {
+    const claims = verifyCapabilityToken(capabilitySecret, rawCap);
+    if (!claims || claims.nodeId || claims.sessionCookie) {
+      throw createRouteError("Invalid or expired capability token", 401);
+    }
+    return actorFromCapabilityClaims(claims);
+  }
   const actorHeader = req.header("x-canvas-actor")?.trim().toLowerCase();
   const focusHeader = req.header("x-canvas-focus")?.trim() || void 0;
+  const focusQuery = typeof req.query.focus === "string" ? req.query.focus.trim() || void 0 : void 0;
+  const boundFocusSession = focusHeader || focusQuery;
   const softFocusHeader = req.header("x-canvas-focus-requested")?.trim() || void 0;
   const agentHeader = req.header("x-canvas-agent")?.trim() || void 0;
-  const isAgent = actorHeader === "agent" || Boolean(focusHeader) || Boolean(agentHeader) || bodyHint?.role === "agent";
+  const agentQuery = typeof req.query.agent === "string" ? req.query.agent.trim() || void 0 : void 0;
+  const agentNameHint = agentHeader || agentQuery;
+  const hasValidBridgeSession = hasValidHumanSession(req, bridgeToken, capabilitySecret, options?.expectedPort);
+  if (bridgeToken && !hasValidBridgeSession && !options?.allowUnauthenticatedInOrca) {
+    throw createRouteError("Authentication required", 401);
+  }
+  const forcedAgent = Boolean(boundFocusSession) || Boolean(agentNameHint) || actorHeader === "agent" || bodyHint?.role === "agent";
+  const isAgent = forcedAgent || Boolean(bridgeToken) && !hasValidBridgeSession;
   return {
     role: isAgent ? "agent" : "human",
-    agentName: agentHeader || bodyHint?.agentName || (isAgent ? "Design Agent" : "You"),
-    boundFocusSession: focusHeader,
+    agentName: agentNameHint || bodyHint?.agentName || (isAgent ? "Design Agent" : "You"),
+    ...!isAgent && hasValidBridgeSession ? { principalId: "human:orca" } : {},
+    boundFocusSession,
     requestedFocusSession: softFocusHeader,
-    isHardBound: Boolean(focusHeader)
+    isHardBound: Boolean(boundFocusSession)
   };
 }
 function handleRouteError(res, err, fallbackStatus = 400) {
@@ -68058,6 +71227,12 @@ function handleRouteError(res, err, fallbackStatus = 400) {
       error: err.message,
       code: err.code,
       ...err.conflictSession ? { conflictSession: err.conflictSession } : {}
+    });
+    return;
+  }
+  if (err && typeof err === "object" && "statusCode" in err && typeof err.statusCode === "number") {
+    res.status(err.statusCode).json({
+      error: err instanceof Error ? err.message : "Request failed"
     });
     return;
   }
@@ -68076,12 +71251,113 @@ function extractBoardRef(req) {
 function createApiRouter(source, options) {
   const router = import_express.default.Router();
   const getBaseUrl = options?.getBaseUrl ?? (() => `http://127.0.0.1:${process.env.CANVAS_PORT || 4310}`);
+  const getActualPort = options?.getActualPort ?? (() => {
+    try {
+      const parsed = new URL(getBaseUrl());
+      const port = Number(parsed.port || (parsed.protocol === "https:" ? 443 : 80));
+      return Number.isInteger(port) && port > 0 ? port : Number(process.env.CANVAS_PORT || 4310);
+    } catch {
+      return Number(process.env.CANVAS_PORT || 4310);
+    }
+  });
+  const bridgeToken = options?.bridgeToken ?? null;
+  const capabilitySecret = options?.capabilitySecret ?? null;
+  const resolveActor = (req, bodyHint, opts) => extractActor(req, bodyHint, bridgeToken, capabilitySecret, {
+    ...opts,
+    expectedPort: getActualPort()
+  });
+  const assertBackingFileCleanForBoard = (boardId) => {
+    if (!isBoardManager(source)) return;
+    try {
+      source.assertBackingFileClean(boardId);
+    } catch (err) {
+      throw createRouteError(err instanceof Error ? err.message : "Backing file conflict", 409);
+    }
+  };
+  const buildInternalPreviewUrl = (nodeId, revision, boardId) => {
+    const base = `${getBaseUrl()}/previews/${encodeURIComponent(nodeId)}?rev=${revision}&board=${encodeURIComponent(boardId)}`;
+    if (!capabilitySecret) return base;
+    const previewCap = issueCapabilityToken(capabilitySecret, {
+      role: "agent",
+      boardId,
+      nodeId,
+      agentName: "snapshot-baker",
+      exp: Math.floor(Date.now() / 1e3) + 60
+    });
+    return `${base}&cap=${encodeURIComponent(previewCap)}`;
+  };
   const fallbackStore = isBoardManager(source) ? null : source;
   const fallbackSnapshotCache = fallbackStore ? options?.snapshotCache ?? new SnapshotCache(fallbackStore.dataDir) : null;
-  const resolveBoard = (req) => {
+  const assertBoardAdminAuthorized = (req) => {
+    const actor = resolveActor(req);
+    const explicitAgent = actor.authenticatedByCapability && actor.role === "agent" || hasExplicitAgentMetadata(req);
+    if (explicitAgent) {
+      throw createRouteError("Agents are not permitted to create, activate, or delete boards.", 403);
+    }
+    if (bridgeToken) {
+      const hasHumanCapability = Boolean(actor.authenticatedByCapability && actor.role === "human");
+      if (!hasHumanCapability && !hasValidHumanSession(req, bridgeToken, capabilitySecret, getActualPort())) {
+        throw createRouteError(
+          "Valid X-Orca-Bridge-Token, session cookie, or signed human capability is required for board management.",
+          401
+        );
+      }
+    }
+    if (actor.role === "agent") {
+      throw createRouteError("Agents are not permitted to create, activate, or delete boards.", 403);
+    }
+  };
+  const resolveBoard = (req, actor) => {
+    const resolvedActor = actor ?? resolveActor(req);
     if (isBoardManager(source)) {
-      const managed = source.resolveBoard(extractBoardRef(req));
+      const explicitRef2 = extractBoardRef(req);
+      if (resolvedActor.boundBoardId) {
+        const capBoard = source.findBoard(resolvedActor.boundBoardId);
+        if (!capBoard) {
+          throw createRouteError(`Board not found: ${resolvedActor.boundBoardId}`, 404);
+        }
+        if (explicitRef2) {
+          const expBoard = source.findBoard(explicitRef2);
+          if (!expBoard || expBoard.id !== capBoard.id) {
+            throw createRouteError(
+              `Access denied: capability is bound to board "${capBoard.id}" and cannot access "${explicitRef2}".`,
+              403
+            );
+          }
+        }
+        options?.onBoardAccessed?.(capBoard);
+        return { store: capBoard.store, snapshotCache: capBoard.snapshotCache, boardId: capBoard.id };
+      }
+      if (explicitRef2) {
+        const found = source.findBoard(explicitRef2);
+        if (!found) {
+          throw createRouteError(`Board not found: ${explicitRef2}`, 404);
+        }
+        options?.onBoardAccessed?.(found);
+        return { store: found.store, snapshotCache: found.snapshotCache, boardId: found.id };
+      }
+      const envBoard2 = process.env.DESIGN_CANVAS_BOARD?.trim() || "";
+      if (envBoard2) {
+        const envMatch = source.findBoard(envBoard2);
+        if (envMatch) {
+          options?.onBoardAccessed?.(envMatch);
+          return { store: envMatch.store, snapshotCache: envMatch.snapshotCache, boardId: envMatch.id };
+        }
+        throw createRouteError(`Board not found: ${envBoard2}`, 404);
+      }
+      const managed = source.resolveBoard();
+      options?.onBoardAccessed?.(managed);
       return { store: managed.store, snapshotCache: managed.snapshotCache, boardId: managed.id };
+    }
+    const explicitRef = extractBoardRef(req);
+    const envBoard = process.env.DESIGN_CANVAS_BOARD?.trim() || "";
+    const configuredRef = explicitRef || envBoard;
+    if (configuredRef) {
+      const singleDoc = fallbackStore.getCanvas();
+      const matchesSingle = configuredRef === fallbackStore.boardId || configuredRef === singleDoc.id || configuredRef.toLowerCase() === singleDoc.name.trim().toLowerCase();
+      if (!matchesSingle) {
+        throw createRouteError(`Board not found: ${configuredRef}`, 404);
+      }
     }
     return {
       store: fallbackStore,
@@ -68090,42 +71366,77 @@ function createApiRouter(source, options) {
     };
   };
   router.get("/health", (req, res) => {
-    const { store, boardId } = resolveBoard(req);
-    res.json({ ok: true, boardId, dataDir: store.dataDir });
-  });
-  router.get("/boards", (_req, res) => {
-    if (isBoardManager(source)) {
-      res.json({
-        activeBoardId: source.getActiveBoardId(),
-        boards: source.listBoards()
-      });
-      return;
+    try {
+      const actor = resolveActor(req, void 0, { allowUnauthenticatedInOrca: true });
+      resolveBoard(req, actor);
+      res.json({ ok: true, status: "healthy" });
+    } catch (err) {
+      handleRouteError(res, err);
     }
-    const doc = fallbackStore.getCanvas();
-    res.json({
-      activeBoardId: doc.id,
-      boards: [
-        {
-          id: doc.id,
-          name: doc.name,
-          nodeCount: doc.nodes.length,
-          openThreadCount: doc.threads.filter((t) => t.status === "open").length,
-          focusSessionCount: doc.focusSessions.length,
-          currentVersion: doc.currentVersion,
-          updatedAt: doc.updatedAt,
-          isActive: true
+  });
+  router.get("/boards", (req, res) => {
+    try {
+      const actor = resolveActor(req);
+      if (actor.role === "agent" && (actor.boundBoardId || actor.isHardBound)) {
+        const { store, boardId } = resolveBoard(req, actor);
+        const scopedDoc = store.getScopedCanvas(actor);
+        const isIsolated = scopedDoc.focusSessions.length === 1 && scopedDoc.focusSessions[0]?.restrictionMode === "isolated";
+        if (actor.boundBoardId || isIsolated) {
+          res.json({
+            activeBoardId: boardId,
+            boards: [
+              {
+                id: boardId,
+                name: scopedDoc.name,
+                nodeCount: scopedDoc.nodes.length,
+                openThreadCount: scopedDoc.threads.filter((t) => t.status === "open").length,
+                focusSessionCount: scopedDoc.focusSessions.length,
+                currentVersion: scopedDoc.currentVersion,
+                updatedAt: scopedDoc.updatedAt,
+                isActive: true
+              }
+            ]
+          });
+          return;
         }
-      ]
-    });
+      }
+      if (isBoardManager(source)) {
+        res.json({
+          activeBoardId: source.getActiveBoardId(),
+          boards: source.listBoards()
+        });
+        return;
+      }
+      const doc = fallbackStore.getCanvas();
+      res.json({
+        activeBoardId: doc.id,
+        boards: [
+          {
+            id: doc.id,
+            name: doc.name,
+            nodeCount: doc.nodes.length,
+            openThreadCount: doc.threads.filter((t) => t.status === "open").length,
+            focusSessionCount: doc.focusSessions.length,
+            currentVersion: doc.currentVersion,
+            updatedAt: doc.updatedAt,
+            isActive: true
+          }
+        ]
+      });
+    } catch (err) {
+      handleRouteError(res, err);
+    }
   });
   router.post("/boards", (req, res) => {
-    if (!isBoardManager(source)) {
-      res.status(400).json({ error: "Multi-board creation is only enabled in multi-board/Orca mode." });
-      return;
-    }
     try {
+      assertBoardAdminAuthorized(req);
+      if (!isBoardManager(source) || source.isSingleStoreMode()) {
+        res.status(400).json({ error: "Multi-board operations are unavailable in standalone single-board mode." });
+        return;
+      }
       const name = typeof req.body?.name === "string" && req.body.name.trim() ? req.body.name.trim() : void 0;
       const managed = source.createBoard({ name, setActive: req.body?.setActive !== false });
+      options?.onBoardAccessed?.(managed);
       const doc = managed.store.getCanvas();
       res.status(201).json({
         id: managed.id,
@@ -68137,13 +71448,39 @@ function createApiRouter(source, options) {
     }
   });
   router.post("/boards/:id/activate", (req, res) => {
-    if (!isBoardManager(source)) {
-      res.json({ activeBoardId: fallbackStore.getCanvas().id });
-      return;
-    }
     try {
-      const managed = source.setActiveBoard(req.params.id);
+      assertBoardAdminAuthorized(req);
+      if (!isBoardManager(source) || source.isSingleStoreMode()) {
+        res.status(400).json({ error: "Multi-board operations are unavailable in standalone single-board mode." });
+        return;
+      }
+      const existing = source.findBoard(req.params.id);
+      if (!existing) {
+        res.status(404).json({ error: `Board not found: ${req.params.id}` });
+        return;
+      }
+      const managed = source.setActiveBoard(existing.id);
+      options?.onBoardAccessed?.(managed);
       res.json({ activeBoardId: managed.id, document: managed.store.getCanvas() });
+    } catch (err) {
+      handleRouteError(res, err);
+    }
+  });
+  router.delete("/boards/:id", (req, res) => {
+    try {
+      assertBoardAdminAuthorized(req);
+      if (!isBoardManager(source) || source.isSingleStoreMode()) {
+        res.status(400).json({ error: "Multi-board operations are unavailable in standalone single-board mode." });
+        return;
+      }
+      const result = source.deleteBoard(req.params.id);
+      if (!result.deleted) {
+        res.status(404).json({ error: "Board not found" });
+        return;
+      }
+      const next = source.resolveBoard(result.nextActiveBoardId);
+      options?.onBoardAccessed?.(next);
+      res.json({ deleted: true, activeBoardId: next.id, document: next.store.getCanvas() });
     } catch (err) {
       handleRouteError(res, err);
     }
@@ -68151,7 +71488,7 @@ function createApiRouter(source, options) {
   router.get("/canvas", (req, res) => {
     try {
       const { store } = resolveBoard(req);
-      const actor = extractActor(req);
+      const actor = resolveActor(req);
       res.json(store.getCanvas(actor));
     } catch (err) {
       handleRouteError(res, err);
@@ -68163,10 +71500,20 @@ function createApiRouter(source, options) {
       res.status(400).json({ error: parsed.error.flatten() });
       return;
     }
+    let expectedVersion;
+    if (req.body?.expectedVersion !== void 0) {
+      const rawExpected = req.body.expectedVersion;
+      if (typeof rawExpected !== "number" || !Number.isInteger(rawExpected) || rawExpected < 1) {
+        res.status(400).json({ error: "expectedVersion must be a positive integer" });
+        return;
+      }
+      expectedVersion = rawExpected;
+    }
     try {
-      const { store } = resolveBoard(req);
-      const actor = extractActor(req);
-      const updated = store.renameCanvas(parsed.data.name, actor);
+      const { store, boardId } = resolveBoard(req);
+      const actor = resolveActor(req);
+      assertBackingFileCleanForBoard(boardId);
+      const updated = store.renameCanvas(parsed.data.name, actor, expectedVersion);
       res.json(updated);
     } catch (err) {
       handleRouteError(res, err);
@@ -68179,10 +71526,11 @@ function createApiRouter(source, options) {
         res.status(400).json({ error: "Missing uploaded file under field 'file'" });
         return;
       }
-      const { store } = resolveBoard(req);
+      const { store, boardId } = resolveBoard(req);
       const isVideo = isVideoMimeOrExt(req.file.mimetype, req.file.originalname);
       const createdBy = req.body?.createdBy === "agent" ? "agent" : "human";
-      const actor = extractActor(req, { role: createdBy });
+      const actor = resolveActor(req, { role: createdBy });
+      assertBackingFileCleanForBoard(boardId);
       const commonParams = {
         filename: req.file.originalname || (isVideo ? "uploaded-video.mp4" : "pasted-image.png"),
         mimeType: req.file.mimetype,
@@ -68231,19 +71579,21 @@ function createApiRouter(source, options) {
   });
   router.post("/nodes", async (req, res) => {
     try {
-      const { store } = resolveBoard(req);
+      const { store, boardId } = resolveBoard(req);
       if (req.body?.type === "image-from-path") {
         const parsed2 = createImageFromPathSchema.safeParse(req.body);
         if (!parsed2.success) {
           res.status(400).json({ error: parsed2.error.flatten() });
           return;
         }
-        const actor2 = extractActor(req, { role: parsed2.data.createdBy, agentName: parsed2.data.createdByName });
+        const actor2 = resolveActor(req, { role: parsed2.data.createdBy, agentName: parsed2.data.createdByName });
+        assertBackingFileCleanForBoard(boardId);
         const node2 = await store.addImageNodeFromPath(parsed2.data, actor2);
         if (actor2.role === "agent") {
           store.emitAgentActivity("node:added", `${actor2.agentName || "Agent"} added image "${node2.title}"`, {
             nodeId: node2.id,
-            agentName: actor2.agentName
+            agentName: actor2.agentName,
+            actorId: actor2.principalId
           });
         }
         res.status(201).json(node2);
@@ -68255,12 +71605,14 @@ function createApiRouter(source, options) {
           res.status(400).json({ error: parsed2.error.flatten() });
           return;
         }
-        const actor2 = extractActor(req, { role: parsed2.data.createdBy, agentName: parsed2.data.createdByName });
+        const actor2 = resolveActor(req, { role: parsed2.data.createdBy, agentName: parsed2.data.createdByName });
+        assertBackingFileCleanForBoard(boardId);
         const node2 = await store.addVideoNodeFromPath(parsed2.data, actor2);
         if (actor2.role === "agent") {
           store.emitAgentActivity("node:added", `${actor2.agentName || "Agent"} added video "${node2.title}"`, {
             nodeId: node2.id,
-            agentName: actor2.agentName
+            agentName: actor2.agentName,
+            actorId: actor2.principalId
           });
         }
         res.status(201).json(node2);
@@ -68272,13 +71624,14 @@ function createApiRouter(source, options) {
           res.status(400).json({ error: parsed2.error.flatten() });
           return;
         }
-        const actor2 = extractActor(req, { role: parsed2.data.createdBy, agentName: parsed2.data.createdByName });
+        const actor2 = resolveActor(req, { role: parsed2.data.createdBy, agentName: parsed2.data.createdByName });
+        assertBackingFileCleanForBoard(boardId);
         const node2 = store.addWebPreviewNode(parsed2.data, actor2);
         if (actor2.role === "agent") {
           store.emitAgentActivity(
             "node:added",
             `${actor2.agentName || "Agent"} added website preview "${node2.title}"`,
-            { nodeId: node2.id, agentName: actor2.agentName }
+            { nodeId: node2.id, agentName: actor2.agentName, actorId: actor2.principalId }
           );
         }
         res.status(201).json(node2);
@@ -68289,12 +71642,14 @@ function createApiRouter(source, options) {
         res.status(400).json({ error: parsed.error.flatten() });
         return;
       }
-      const actor = extractActor(req, { role: parsed.data.createdBy, agentName: parsed.data.createdByName });
+      const actor = resolveActor(req, { role: parsed.data.createdBy, agentName: parsed.data.createdByName });
+      assertBackingFileCleanForBoard(boardId);
       const node = store.addNoteNode(parsed.data, actor);
       if (actor.role === "agent") {
         store.emitAgentActivity("node:added", `${actor.agentName || "Agent"} added note "${node.title}"`, {
           nodeId: node.id,
-          agentName: actor.agentName
+          agentName: actor.agentName,
+          actorId: actor.principalId
         });
       }
       res.status(201).json(node);
@@ -68309,8 +71664,9 @@ function createApiRouter(source, options) {
       return;
     }
     try {
-      const { store } = resolveBoard(req);
-      const actor = extractActor(req);
+      const { store, boardId } = resolveBoard(req);
+      const actor = resolveActor(req);
+      assertBackingFileCleanForBoard(boardId);
       const updated = store.batchMoveNodes(parsed.data.moves, actor);
       res.json({ nodes: updated });
     } catch (err) {
@@ -68324,14 +71680,15 @@ function createApiRouter(source, options) {
       return;
     }
     try {
-      const { store, snapshotCache } = resolveBoard(req);
-      const actor = extractActor(req);
+      const { store, snapshotCache, boardId } = resolveBoard(req);
+      const actor = resolveActor(req);
+      assertBackingFileCleanForBoard(boardId);
       const updated = store.updateNode(req.params.id, parsed.data, actor);
       if (!updated) {
         res.status(404).json({ error: "Node not found" });
         return;
       }
-      if (updated.type === "web-preview" && (parsed.data.source !== void 0 || parsed.data.viewportPreset !== void 0 || parsed.data.viewportWidth !== void 0 || parsed.data.viewportHeight !== void 0 || parsed.data.bumpRevision)) {
+      if (updated.type === "web-preview" && (parsed.data.source !== void 0 || parsed.data.sourcePatch !== void 0 || parsed.data.viewportPreset !== void 0 || parsed.data.viewportWidth !== void 0 || parsed.data.viewportHeight !== void 0 || parsed.data.bumpRevision)) {
         snapshotCache.invalidateNode(updated.id);
       }
       res.json(updated);
@@ -68341,8 +71698,9 @@ function createApiRouter(source, options) {
   });
   router.delete("/nodes/:id", (req, res) => {
     try {
-      const { store, snapshotCache } = resolveBoard(req);
-      const actor = extractActor(req);
+      const { store, snapshotCache, boardId } = resolveBoard(req);
+      const actor = resolveActor(req);
+      assertBackingFileCleanForBoard(boardId);
       const ok = store.deleteNode(req.params.id, actor);
       if (!ok) {
         res.status(404).json({ error: "Node not found" });
@@ -68357,23 +71715,54 @@ function createApiRouter(source, options) {
   router.get("/nodes/:id/snapshot", async (req, res) => {
     try {
       const { store, snapshotCache, boardId } = resolveBoard(req);
-      const actor = extractActor(req);
+      const actor = resolveActor(req);
       const node = store.getNode(req.params.id, actor);
       if (!node || node.type !== "web-preview") {
         res.status(404).json({ error: "Web-preview node not found" });
         return;
       }
-      const targetUrl = node.source.kind === "url" ? node.source.url : `${getBaseUrl()}/previews/${encodeURIComponent(node.id)}?rev=${node.revision}&board=${encodeURIComponent(boardId)}`;
+      const bakedRev = node.revision;
+      res.setHeader("X-Canvas-Node-Revision", String(bakedRev));
+      const hasRequestedRev = req.query.rev !== void 0 && String(req.query.rev).trim() !== "";
+      const requestedRev = hasRequestedRev ? Number(req.query.rev) : void 0;
+      const revMatches = hasRequestedRev && requestedRev !== void 0 && Number.isFinite(requestedRev) && requestedRev === bakedRev;
+      const strictRev = req.query.strictRev === "1" || req.query.strictRev === "true";
+      if (hasRequestedRev && !revMatches && strictRev) {
+        res.setHeader("Cache-Control", "no-store");
+        res.status(409).json({
+          error: `Snapshot revision mismatch: requested rev ${String(req.query.rev)}, current node is rev ${bakedRev}`,
+          requestedRevision: requestedRev,
+          currentRevision: bakedRev
+        });
+        return;
+      }
+      const targetUrl = node.source.kind === "url" ? node.source.url : buildInternalPreviewUrl(node.id, bakedRev, boardId);
       const forceRefresh = req.query.refresh === "1" || req.query.refresh === "true";
       const result = await snapshotCache.getOrBakeSnapshot({
         node,
         targetUrl,
         forceRefresh
       });
+      const latestNode = store.getNode(req.params.id, actor);
+      const latestRev = latestNode?.type === "web-preview" ? latestNode.revision : bakedRev;
+      if (strictRev && (hasRequestedRev && requestedRev !== latestRev || latestRev !== bakedRev)) {
+        res.setHeader("X-Canvas-Node-Revision", String(latestRev));
+        res.setHeader("Cache-Control", "no-store");
+        res.status(409).json({
+          error: `Snapshot revision changed during bake: baked rev ${bakedRev}, current node is rev ${latestRev}`,
+          requestedRevision: requestedRev,
+          bakedRevision: bakedRev,
+          currentRevision: latestRev
+        });
+        return;
+      }
+      const revStillMatches = hasRequestedRev && requestedRev !== void 0 && Number.isFinite(requestedRev) && requestedRev === bakedRev && latestRev === bakedRev;
+      res.setHeader("X-Canvas-Node-Revision", String(bakedRev));
       res.setHeader("Content-Type", "image/png");
+      res.setHeader("X-Content-Type-Options", "nosniff");
       res.setHeader("X-Snapshot-Cache", result.fromCache ? "HIT" : "MISS");
-      if (!forceRefresh && req.query.rev) {
-        res.setHeader("Cache-Control", "public, max-age=31536000, immutable");
+      if (!forceRefresh && revStillMatches) {
+        res.setHeader("Cache-Control", "private, max-age=31536000, immutable");
       } else {
         res.setHeader("Cache-Control", "no-store");
       }
@@ -68385,37 +71774,49 @@ function createApiRouter(source, options) {
   router.get("/nodes/:id/annotated", async (req, res) => {
     try {
       const { store, snapshotCache, boardId } = resolveBoard(req);
-      const actor = extractActor(req);
+      const actor = resolveActor(req);
       const node = store.getNode(req.params.id, actor);
       if (!node || node.type !== "image" && node.type !== "video" && node.type !== "web-preview") {
         res.status(404).json({ error: "Image, video, or web-preview node not found" });
         return;
       }
+      const sendAnnotatedResponse = (result2) => {
+        res.setHeader("Content-Type", result2.mimeType);
+        res.setHeader("Cache-Control", "no-store");
+        res.setHeader("X-Content-Type-Options", "nosniff");
+        if (result2.mimeType !== "image/png") {
+          res.setHeader("Content-Security-Policy", "default-src 'none'; sandbox");
+        }
+        res.send(result2.buffer);
+      };
       const includePins = req.query.pins !== "false";
       if (node.type === "image") {
+        const { buffer: rawBuffer } = store.readContainedAssetBuffer(path8.basename(node.assetUrl));
         const result2 = await renderAnnotatedImage({
-          diskPath: store.getAssetDiskPath(node),
+          rawBuffer,
           node,
           threads: store.getThreadsForNode(node.id, actor),
           includePins
         });
-        res.setHeader("Content-Type", result2.mimeType);
-        res.setHeader("Cache-Control", "no-store");
-        res.send(result2.buffer);
+        sendAnnotatedResponse(result2);
         return;
       }
       if (node.type === "video") {
         const requestedTs = parseOptionalNumber(req.query.t);
         let frameBuffer = null;
         if (requestedTs !== void 0 && requestedTs >= 0) {
-          frameBuffer = await extractVideoFrameBuffer(store.getAssetDiskPath(node), requestedTs);
+          frameBuffer = await store.extractContainedVideoFrame(node, requestedTs);
         }
         if (!frameBuffer) {
-          const posterPath = store.getPosterDiskPath(node);
-          if (posterPath && fs8.existsSync(posterPath)) {
-            frameBuffer = fs8.readFileSync(posterPath);
-          } else {
-            frameBuffer = await extractVideoFrameBuffer(store.getAssetDiskPath(node), 0);
+          if (node.posterUrl) {
+            try {
+              frameBuffer = store.readContainedAssetBuffer(path8.basename(node.posterUrl)).buffer;
+            } catch {
+              frameBuffer = null;
+            }
+          }
+          if (!frameBuffer) {
+            frameBuffer = await store.extractContainedVideoFrame(node, 0);
           }
         }
         if (!frameBuffer) {
@@ -68431,12 +71832,10 @@ function createApiRouter(source, options) {
           threads: store.getThreadsForNode(node.id, actor),
           includePins
         });
-        res.setHeader("Content-Type", result2.mimeType);
-        res.setHeader("Cache-Control", "no-store");
-        res.send(result2.buffer);
+        sendAnnotatedResponse(result2);
         return;
       }
-      const targetUrl = node.source.kind === "url" ? node.source.url : `${getBaseUrl()}/previews/${encodeURIComponent(node.id)}?rev=${node.revision}&board=${encodeURIComponent(boardId)}`;
+      const targetUrl = node.source.kind === "url" ? node.source.url : buildInternalPreviewUrl(node.id, node.revision, boardId);
       const forceRefresh = req.query.fresh === "true" || req.query.fresh === "1";
       const shot = await snapshotCache.getOrBakeSnapshot({
         node,
@@ -68452,9 +71851,7 @@ function createApiRouter(source, options) {
         threads: store.getThreadsForNode(node.id, actor),
         includePins
       });
-      res.setHeader("Content-Type", result.mimeType);
-      res.setHeader("Cache-Control", "no-store");
-      res.send(result.buffer);
+      sendAnnotatedResponse(result);
     } catch (err) {
       handleRouteError(res, err, 500);
     }
@@ -68466,13 +71863,15 @@ function createApiRouter(source, options) {
       return;
     }
     try {
-      const { store } = resolveBoard(req);
-      const actor = extractActor(req, { role: parsed.data.createdBy, agentName: parsed.data.createdByName });
+      const { store, boardId } = resolveBoard(req);
+      const actor = resolveActor(req, { role: parsed.data.createdBy, agentName: parsed.data.createdByName });
+      assertBackingFileCleanForBoard(boardId);
       const group = store.addGroup(parsed.data, actor);
       if (actor.role === "agent") {
         store.emitAgentActivity("group:added", `${actor.agentName || "Agent"} added group "${group.title}"`, {
           groupId: group.id,
-          agentName: actor.agentName
+          agentName: actor.agentName,
+          actorId: actor.principalId
         });
       }
       res.status(201).json(group);
@@ -68487,8 +71886,9 @@ function createApiRouter(source, options) {
       return;
     }
     try {
-      const { store } = resolveBoard(req);
-      const actor = extractActor(req);
+      const { store, boardId } = resolveBoard(req);
+      const actor = resolveActor(req);
+      assertBackingFileCleanForBoard(boardId);
       const updated = store.updateGroup(req.params.id, parsed.data, actor);
       if (!updated) {
         res.status(404).json({ error: "Group not found" });
@@ -68501,8 +71901,9 @@ function createApiRouter(source, options) {
   });
   router.delete("/groups/:id", (req, res) => {
     try {
-      const { store, snapshotCache } = resolveBoard(req);
-      const actor = extractActor(req);
+      const { store, snapshotCache, boardId } = resolveBoard(req);
+      const actor = resolveActor(req);
+      assertBackingFileCleanForBoard(boardId);
       const deleteMembers = req.query.deleteMembers === "true" || req.query.deleteMembers === "1";
       const memberIds = deleteMembers ? store.getNodesInGroup(req.params.id, actor).map((n) => n.id) : [];
       const ok = store.deleteGroup(req.params.id, { deleteMembers }, actor);
@@ -68521,7 +71922,7 @@ function createApiRouter(source, options) {
   router.get("/focus-sessions", (req, res) => {
     try {
       const { store } = resolveBoard(req);
-      const actor = extractActor(req);
+      const actor = resolveActor(req);
       res.json(store.listFocusSessions(actor));
     } catch (err) {
       handleRouteError(res, err);
@@ -68534,8 +71935,9 @@ function createApiRouter(source, options) {
       return;
     }
     try {
-      const { store } = resolveBoard(req);
-      const actor = extractActor(req);
+      const { store, boardId } = resolveBoard(req);
+      const actor = resolveActor(req);
+      assertBackingFileCleanForBoard(boardId);
       const created = store.createFocusSession(parsed.data, actor);
       res.status(201).json(created);
     } catch (err) {
@@ -68545,7 +71947,7 @@ function createApiRouter(source, options) {
   router.get("/focus-sessions/:ref", (req, res) => {
     try {
       const { store } = resolveBoard(req);
-      const actor = extractActor(req);
+      const actor = resolveActor(req);
       const session = store.getFocusSession(req.params.ref, actor);
       if (!session) {
         res.status(404).json({ error: `Focus session not found: ${req.params.ref}` });
@@ -68563,8 +71965,9 @@ function createApiRouter(source, options) {
       return;
     }
     try {
-      const { store } = resolveBoard(req);
-      const actor = extractActor(req);
+      const { store, boardId } = resolveBoard(req);
+      const actor = resolveActor(req);
+      assertBackingFileCleanForBoard(boardId);
       const updated = store.updateFocusSession(req.params.ref, parsed.data, actor);
       if (!updated) {
         res.status(404).json({ error: `Focus session not found: ${req.params.ref}` });
@@ -68582,8 +71985,9 @@ function createApiRouter(source, options) {
       return;
     }
     try {
-      const { store } = resolveBoard(req);
-      const actor = extractActor(req);
+      const { store, boardId } = resolveBoard(req);
+      const actor = resolveActor(req);
+      assertBackingFileCleanForBoard(boardId);
       const updated = store.toggleFocusSessionItems(req.params.ref, parsed.data, actor);
       if (!updated) {
         res.status(404).json({ error: `Focus session not found: ${req.params.ref}` });
@@ -68596,8 +72000,9 @@ function createApiRouter(source, options) {
   });
   router.delete("/focus-sessions/:ref", (req, res) => {
     try {
-      const { store } = resolveBoard(req);
-      const actor = extractActor(req);
+      const { store, boardId } = resolveBoard(req);
+      const actor = resolveActor(req);
+      assertBackingFileCleanForBoard(boardId);
       const ok = store.deleteFocusSession(req.params.ref, actor);
       if (!ok) {
         res.status(404).json({ error: `Focus session not found: ${req.params.ref}` });
@@ -68611,7 +72016,7 @@ function createApiRouter(source, options) {
   router.get("/focus", (req, res) => {
     try {
       const { store } = resolveBoard(req);
-      const actor = extractActor(req);
+      const actor = resolveActor(req);
       const sessionRef = typeof req.query.session === "string" ? req.query.session : void 0;
       if (sessionRef) {
         const s = store.getFocusSession(sessionRef, actor);
@@ -68634,8 +72039,9 @@ function createApiRouter(source, options) {
       return;
     }
     try {
-      const { store } = resolveBoard(req);
-      const actor = extractActor(req);
+      const { store, boardId } = resolveBoard(req);
+      const actor = resolveActor(req);
+      assertBackingFileCleanForBoard(boardId);
       const focus = store.setFocus(parsed.data, actor);
       res.json(focus);
     } catch (err) {
@@ -68649,8 +72055,9 @@ function createApiRouter(source, options) {
       return;
     }
     try {
-      const { store } = resolveBoard(req);
-      const actor = extractActor(req);
+      const { store, boardId } = resolveBoard(req);
+      const actor = resolveActor(req);
+      assertBackingFileCleanForBoard(boardId);
       const focus = store.toggleFocus(parsed.data, actor);
       res.json(focus);
     } catch (err) {
@@ -68659,8 +72066,9 @@ function createApiRouter(source, options) {
   });
   router.delete("/focus", (req, res) => {
     try {
-      const { store } = resolveBoard(req);
-      const actor = extractActor(req);
+      const { store, boardId } = resolveBoard(req);
+      const actor = resolveActor(req);
+      assertBackingFileCleanForBoard(boardId);
       const sessionRef = typeof req.query.session === "string" ? req.query.session : void 0;
       const focus = store.clearFocus(sessionRef, actor);
       res.json(focus);
@@ -68675,8 +72083,9 @@ function createApiRouter(source, options) {
       return;
     }
     try {
-      const { store } = resolveBoard(req);
-      const actor = extractActor(req, { role: parsed.data.author, agentName: parsed.data.authorName });
+      const { store, boardId } = resolveBoard(req);
+      const actor = resolveActor(req, { role: parsed.data.author, agentName: parsed.data.authorName });
+      assertBackingFileCleanForBoard(boardId);
       const thread = store.createThread(parsed.data, actor);
       if (actor.role === "agent") {
         store.emitAgentActivity(
@@ -68685,7 +72094,8 @@ function createApiRouter(source, options) {
           {
             threadId: thread.id,
             nodeId: thread.anchor.kind === "node-point" ? thread.anchor.nodeId : void 0,
-            agentName: actor.agentName
+            agentName: actor.agentName,
+            actorId: actor.principalId
           }
         );
       }
@@ -68701,8 +72111,9 @@ function createApiRouter(source, options) {
       return;
     }
     try {
-      const { store } = resolveBoard(req);
-      const actor = extractActor(req, { role: parsed.data.author, agentName: parsed.data.authorName });
+      const { store, boardId } = resolveBoard(req);
+      const actor = resolveActor(req, { role: parsed.data.author, agentName: parsed.data.authorName });
+      assertBackingFileCleanForBoard(boardId);
       const updated = store.replyToThread(req.params.id, parsed.data, actor);
       if (!updated) {
         res.status(404).json({ error: "Thread not found" });
@@ -68715,7 +72126,8 @@ function createApiRouter(source, options) {
           {
             threadId: updated.id,
             nodeId: updated.anchor.kind === "node-point" ? updated.anchor.nodeId : void 0,
-            agentName: actor.agentName
+            agentName: actor.agentName,
+            actorId: actor.principalId
           }
         );
       }
@@ -68731,8 +72143,9 @@ function createApiRouter(source, options) {
       return;
     }
     try {
-      const { store } = resolveBoard(req);
-      const actor = extractActor(req);
+      const { store, boardId } = resolveBoard(req);
+      const actor = resolveActor(req);
+      assertBackingFileCleanForBoard(boardId);
       const updated = store.updateThread(req.params.id, parsed.data, actor);
       if (!updated) {
         res.status(404).json({ error: "Thread not found" });
@@ -68745,8 +72158,9 @@ function createApiRouter(source, options) {
   });
   router.delete("/threads/:id", (req, res) => {
     try {
-      const { store } = resolveBoard(req);
-      const actor = extractActor(req);
+      const { store, boardId } = resolveBoard(req);
+      const actor = resolveActor(req);
+      assertBackingFileCleanForBoard(boardId);
       const ok = store.deleteThread(req.params.id, actor);
       if (!ok) {
         res.status(404).json({ error: "Thread not found" });
@@ -68760,7 +72174,7 @@ function createApiRouter(source, options) {
   router.get("/history", (req, res) => {
     try {
       const { store } = resolveBoard(req);
-      const actor = extractActor(req);
+      const actor = resolveActor(req);
       const role = req.query.role === "human" || req.query.role === "agent" ? req.query.role : void 0;
       const result = store.listHistory(
         {
@@ -68788,7 +72202,7 @@ function createApiRouter(source, options) {
         res.status(400).json({ error: "Query parameters 'from' and 'to' version numbers are required" });
         return;
       }
-      const actor = extractActor(req);
+      const actor = resolveActor(req);
       const result = store.compareVersions(from, to, actor);
       res.json(result);
     } catch (err) {
@@ -68804,7 +72218,7 @@ function createApiRouter(source, options) {
         return;
       }
       const includeSnapshot = req.query.includeSnapshot === "true" || req.query.includeSnapshot === "1";
-      const actor = extractActor(req);
+      const actor = resolveActor(req);
       const detail = store.getVersion(version2, { includeSnapshot }, actor);
       if (!detail) {
         res.status(404).json({ error: `Version v${version2} not found` });
@@ -68822,14 +72236,15 @@ function createApiRouter(source, options) {
       return;
     }
     try {
-      const { store } = resolveBoard(req);
-      const actor = extractActor(req);
+      const { store, boardId } = resolveBoard(req);
+      const actor = resolveActor(req);
+      assertBackingFileCleanForBoard(boardId);
       const checkpoint = store.createCheckpoint(parsed.data, actor);
       if (actor.role === "agent") {
         store.emitAgentActivity(
           "checkpoint:created",
           `${actor.agentName || "Agent"} saved checkpoint "${parsed.data.label}" (v${checkpoint.version})`,
-          { agentName: actor.agentName, version: checkpoint.version }
+          { agentName: actor.agentName, actorId: actor.principalId, version: checkpoint.version }
         );
       }
       res.status(201).json(checkpoint);
@@ -68849,8 +72264,9 @@ function createApiRouter(source, options) {
       return;
     }
     try {
-      const { store, snapshotCache } = resolveBoard(req);
-      const actor = extractActor(req);
+      const { store, snapshotCache, boardId } = resolveBoard(req);
+      const actor = resolveActor(req);
+      assertBackingFileCleanForBoard(boardId);
       const result = store.revertVersion(version2, parsed.data, actor);
       for (const id of result.affectedWebPreviewIds) {
         snapshotCache.invalidateNode(id);
@@ -68859,13 +72275,15 @@ function createApiRouter(source, options) {
         store.emitAgentActivity(
           "version:reverted",
           `${actor.agentName || "Agent"} reverted v${version2} (${parsed.data.mode}) \u2192 v${result.version.version}`,
-          { agentName: actor.agentName, version: result.version.version }
+          { agentName: actor.agentName, actorId: actor.principalId, version: result.version.version }
         );
       }
       res.json({
         version: result.version,
         document: result.document,
-        affectedWebPreviewIds: result.affectedWebPreviewIds
+        affectedWebPreviewIds: result.affectedWebPreviewIds,
+        skippedConflicts: result.skippedConflicts,
+        conflicts: result.conflicts
       });
     } catch (err) {
       handleRouteError(res, err);
@@ -68874,7 +72292,7 @@ function createApiRouter(source, options) {
   router.get("/export/context", (req, res) => {
     try {
       const { store } = resolveBoard(req);
-      const actor = extractActor(req);
+      const actor = resolveActor(req);
       const focusRef = typeof req.query.focus === "string" && req.query.focus.trim() ? req.query.focus : void 0;
       const document2 = store.getCanvas(actor);
       const markdown = store.buildAgentMarkdownContext(actor, focusRef);
@@ -68904,25 +72322,177 @@ var import_websocket_server = __toESM(require_websocket_server(), 1);
 function isBoardManager2(source) {
   return typeof source.resolveBoard === "function";
 }
+function isLoopbackWsHost(hostHeader) {
+  if (!hostHeader) return true;
+  const trimmed = hostHeader.trim().toLowerCase();
+  const host = trimmed.startsWith("[") ? trimmed.slice(0, trimmed.indexOf("]") + 1) : trimmed.split(":")[0];
+  return host === "127.0.0.1" || host === "localhost" || host === "[::1]" || host === "::1";
+}
+function isLoopbackWsOrigin(origin) {
+  if (!origin) return true;
+  try {
+    const parsed = new URL(origin);
+    if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return false;
+    const h = parsed.hostname.toLowerCase();
+    return h === "127.0.0.1" || h === "localhost" || h === "::1" || h === "[::1]";
+  } catch {
+    return false;
+  }
+}
+function firstHeaderString(value) {
+  if (typeof value === "string") return value.trim() || void 0;
+  if (Array.isArray(value) && typeof value[0] === "string") return value[0].trim() || void 0;
+  return void 0;
+}
+function extractWsCapability(req, url) {
+  const headerCap = firstHeaderString(req.headers["x-canvas-capability"]);
+  if (headerCap) return headerCap;
+  const authHeader = firstHeaderString(req.headers.authorization);
+  if (authHeader && /^bearer\s+/i.test(authHeader)) {
+    const bearer = authHeader.replace(/^bearer\s+/i, "").trim();
+    if (bearer) return bearer;
+  }
+  const queryCap = url?.searchParams.get("cap")?.trim();
+  return queryCap || void 0;
+}
+function extractWsBridgeToken(req, url) {
+  const headerTok = firstHeaderString(req.headers["x-orca-bridge-token"]);
+  if (headerTok) return headerTok;
+  const queryTok = url?.searchParams.get("token")?.trim();
+  if (queryTok) return queryTok;
+  const cookieTok = parseCookieHeader(firstHeaderString(req.headers.cookie), ORCA_SESSION_COOKIE_NAME);
+  return cookieTok || void 0;
+}
 function attachWebSocketHub(httpServer, source, options) {
-  const wss = new import_websocket_server.default({ server: httpServer, path: "/ws" });
-  const broadcastAll = (message) => {
-    const payload = JSON.stringify(message);
-    for (const client of wss.clients) {
-      if (client.readyState === import_websocket.default.OPEN) {
-        client.send(payload);
+  const reqAuthMap = /* @__PURE__ */ new WeakMap();
+  const wss = new import_websocket_server.default({
+    server: httpServer,
+    path: "/ws",
+    verifyClient: (info, done) => {
+      if (!isLoopbackWsHost(firstHeaderString(info.req.headers.host))) {
+        done(false, 403, "Forbidden host");
+        return;
+      }
+      const originOk = options?.isAllowedOrigin ? options.isAllowedOrigin(info.origin) : isLoopbackWsOrigin(info.origin);
+      if (!originOk) {
+        done(false, 403, "Forbidden cross-origin WebSocket");
+        return;
+      }
+      let parsedUrl = null;
+      try {
+        parsedUrl = new URL(info.req.url || "/ws", "http://127.0.0.1");
+      } catch {
+        parsedUrl = null;
+      }
+      const rawCap = extractWsCapability(info.req, parsedUrl);
+      if (rawCap) {
+        const claims = verifyCapabilityToken(options?.capabilitySecret, rawCap);
+        if (!claims || claims.nodeId) {
+          done(false, 401, "Invalid or expired capability token");
+          return;
+        }
+        reqAuthMap.set(info.req, { claims });
+        done(true);
+        return;
+      }
+      if (options?.bridgeToken) {
+        const providedToken = extractWsBridgeToken(info.req, parsedUrl);
+        if (!providedToken || !constantTimeEquals(providedToken, options.bridgeToken)) {
+          done(false, 401, "Authentication required");
+          return;
+        }
+        reqAuthMap.set(info.req, { hasBridgeToken: true });
+      }
+      done(true);
+    }
+  });
+  const getStoreForBoard = (boardId) => {
+    if (isBoardManager2(source)) {
+      return source.findBoard(boardId)?.store ?? null;
+    }
+    return source;
+  };
+  const scopeMessageForClient = (client, boardId, message) => {
+    const actor = client.__canvasActor;
+    if (!actor || actor.role === "human") return message;
+    if (message.type === "canvas:sync") {
+      try {
+        const scopedDoc = filterDocumentForActor(message.document, actor);
+        return { ...message, document: scopedDoc };
+      } catch {
+        return null;
       }
     }
+    const liveStore = getStoreForBoard(boardId);
+    if (!liveStore) return null;
+    const liveDoc = liveStore.getCanvas();
+    let session;
+    try {
+      session = resolveEffectiveFocusSession(liveDoc, actor);
+    } catch {
+      return null;
+    }
+    if (!session || session.restrictionMode !== "isolated") {
+      return message;
+    }
+    const scope = getSessionScope(liveDoc, session);
+    if (message.type === "agent:activity") {
+      const act = message.activity;
+      if (act.focusSessionId && act.focusSessionId === session.id) return message;
+      if (act.nodeId && scope.nodeIds.has(act.nodeId)) return message;
+      if (act.groupId && scope.groupIds.has(act.groupId)) return message;
+      if (act.threadId && scope.threadIds.has(act.threadId)) return message;
+      return null;
+    }
+    if (message.type === "history:updated") {
+      const visible = filterHistorySummariesForActor(liveDoc, [message.latestVersion], actor);
+      return visible.length > 0 ? message : null;
+    }
+    if (message.type === "canvas:navigate") {
+      const t = message.target;
+      if (t.kind === "node" && !scope.nodeIds.has(t.nodeId)) return null;
+      if (t.kind === "group" && !scope.groupIds.has(t.groupId)) return null;
+      if (t.kind === "thread" && !scope.threadIds.has(t.threadId)) return null;
+      return message;
+    }
+    if (message.type === "canvas:selection") {
+      const sel = message.selection;
+      return {
+        ...message,
+        selection: {
+          ...sel,
+          selectedNodeIds: sel.selectedNodeIds.filter((id) => scope.nodeIds.has(id)),
+          selectedGroupId: sel.selectedGroupId && scope.groupIds.has(sel.selectedGroupId) ? sel.selectedGroupId : null,
+          activeThreadId: sel.activeThreadId && scope.threadIds.has(sel.activeThreadId) ? sel.activeThreadId : null,
+          croppingNodeId: sel.croppingNodeId && scope.nodeIds.has(sel.croppingNodeId) ? sel.croppingNodeId : null
+        }
+      };
+    }
+    return message;
   };
-  const broadcastForBoard = (boardId, message) => {
+  const broadcastAll = (message, options2) => {
     const payload = JSON.stringify(message);
-    const activeId = isBoardManager2(source) ? source.getActiveBoardId() : "default";
     for (const rawClient of wss.clients) {
       const client = rawClient;
       if (client.readyState !== import_websocket.default.OPEN) continue;
-      const clientBoard = client.__canvasBoardId || activeId;
-      if (!isBoardManager2(source) || clientBoard === boardId) {
-        client.send(payload);
+      if (options2?.humanOnly && client.__canvasActor && client.__canvasActor.role !== "human") continue;
+      client.send(payload);
+    }
+  };
+  const broadcastForBoard = (boardId, message) => {
+    let unscopedPayload = null;
+    for (const rawClient of wss.clients) {
+      const client = rawClient;
+      if (client.readyState !== import_websocket.default.OPEN) continue;
+      if (isBoardManager2(source) && client.__canvasBoardId !== boardId) continue;
+      if (!client.__canvasActor || client.__canvasActor.role === "human") {
+        if (unscopedPayload === null) unscopedPayload = JSON.stringify(message);
+        client.send(unscopedPayload);
+      } else {
+        const scoped = scopeMessageForClient(client, boardId, message);
+        if (scoped) {
+          client.send(JSON.stringify(scoped));
+        }
       }
     }
   };
@@ -68930,7 +72500,24 @@ function attachWebSocketHub(httpServer, source, options) {
   if (isBoardManager2(source)) {
     unsubs.push(
       source.onChange(({ boardId, document: document2 }) => {
-        broadcastForBoard(boardId, { type: "canvas:sync", boardId, document: document2 });
+        broadcastForBoard(boardId, {
+          type: "canvas:sync",
+          boardId,
+          document: document2,
+          fileWriteError: source.getFileWriteError(boardId)
+        });
+      })
+    );
+    unsubs.push(
+      source.onFileWriteError(({ boardId, error: error2 }) => {
+        const managed = source.findBoard(boardId);
+        if (!managed) return;
+        broadcastForBoard(managed.id, {
+          type: "canvas:sync",
+          boardId: managed.id,
+          document: managed.store.getCanvas(),
+          fileWriteError: error2
+        });
       })
     );
     unsubs.push(
@@ -68943,47 +72530,169 @@ function attachWebSocketHub(httpServer, source, options) {
         broadcastForBoard(boardId, { type: "history:updated", boardId, latestVersion, totalVersions });
       })
     );
+    unsubs.push(
+      source.onRegistryChanged(() => {
+        const nextActiveId = source.getActiveBoardId();
+        for (const rawClient of wss.clients) {
+          const client = rawClient;
+          if (client.readyState !== import_websocket.default.OPEN) continue;
+          if (!client.__canvasFollowActive) continue;
+          if (client.__canvasBoardId === nextActiveId) continue;
+          const nextBoard = source.findBoard(nextActiveId) ?? source.resolveBoard();
+          options?.onBoardAccessed?.(nextBoard);
+          client.__canvasBoardId = nextBoard.id;
+          const fileWriteError = source.getFileWriteError(nextBoard.id);
+          if (client.__canvasActor && client.__canvasActor.role !== "human") {
+            try {
+              const scopedDoc = nextBoard.store.getScopedCanvas(client.__canvasActor);
+              client.send(
+                JSON.stringify({
+                  type: "canvas:sync",
+                  boardId: nextBoard.id,
+                  document: scopedDoc,
+                  fileWriteError
+                })
+              );
+            } catch {
+            }
+          } else {
+            client.send(
+              JSON.stringify({
+                type: "canvas:sync",
+                boardId: nextBoard.id,
+                document: nextBoard.store.getCanvas(),
+                fileWriteError
+              })
+            );
+          }
+        }
+      })
+    );
   } else {
+    const singleBoardId = source.boardId;
     unsubs.push(
       source.onChange((document2) => {
-        broadcastAll({ type: "canvas:sync", boardId: document2.id, document: document2 });
+        broadcastForBoard(singleBoardId, { type: "canvas:sync", boardId: document2.id, document: document2 });
       })
     );
     unsubs.push(
       source.onActivity((activity) => {
-        broadcastAll({ type: "agent:activity", activity });
+        broadcastForBoard(singleBoardId, { type: "agent:activity", activity });
       })
     );
     unsubs.push(
       source.onHistory(({ latestVersion, totalVersions }) => {
-        broadcastAll({ type: "history:updated", latestVersion, totalVersions });
+        broadcastForBoard(singleBoardId, { type: "history:updated", latestVersion, totalVersions });
       })
     );
   }
   wss.on("connection", (rawSocket, req) => {
     const socket = rawSocket;
+    const authInfo = reqAuthMap.get(req);
+    const claims = authInfo?.claims;
     let boardParam = null;
+    let focusParam = null;
+    let agentParam = null;
     try {
       const url = new URL(req.url || "/ws", "http://127.0.0.1");
       boardParam = url.searchParams.get("board")?.trim() || null;
+      focusParam = url.searchParams.get("focus")?.trim() || null;
+      agentParam = url.searchParams.get("agent")?.trim() || null;
     } catch {
       boardParam = null;
+      focusParam = null;
+      agentParam = null;
     }
-    socket.__canvasBoardId = boardParam;
-    const managed = isBoardManager2(source) ? source.resolveBoard(boardParam) : null;
+    const headerBoard = firstHeaderString(req.headers["x-canvas-board"]) ?? null;
+    const headerFocus = firstHeaderString(req.headers["x-canvas-focus"]) ?? null;
+    const headerAgent = firstHeaderString(req.headers["x-canvas-agent"]) ?? null;
+    const explicitBoardRef = boardParam || headerBoard;
+    const boundFocusSession = claims ? claims.focusSessionId : focusParam || headerFocus || void 0;
+    const agentName = claims ? claims.agentName : agentParam || headerAgent || void 0;
+    const envBoard = process.env.DESIGN_CANVAS_BOARD?.trim() || "";
+    let managed = null;
+    let followActive = !explicitBoardRef;
+    if (isBoardManager2(source)) {
+      if (claims?.boardId) {
+        const capBoard = source.findBoard(claims.boardId);
+        if (!capBoard) {
+          socket.close(4004, `Board not found: ${claims.boardId}`);
+          return;
+        }
+        if (explicitBoardRef) {
+          const expBoard = source.findBoard(explicitBoardRef);
+          if (!expBoard || expBoard.id !== capBoard.id) {
+            socket.close(4003, "Access denied: capability bound to another board");
+            return;
+          }
+        }
+        managed = capBoard;
+        followActive = false;
+      } else if (explicitBoardRef) {
+        managed = source.findBoard(explicitBoardRef);
+        if (!managed) {
+          socket.close(4004, "Board not found");
+          return;
+        }
+        followActive = false;
+      } else if (envBoard) {
+        const envMatch = source.findBoard(envBoard);
+        if (!envMatch) {
+          socket.close(4004, `Board not found: ${envBoard}`);
+          return;
+        }
+        managed = envMatch;
+        followActive = false;
+      } else {
+        managed = source.resolveBoard();
+      }
+      options?.onBoardAccessed?.(managed);
+    } else {
+      const configuredRef = explicitBoardRef || envBoard;
+      if (configuredRef) {
+        const singleDoc = source.getCanvas();
+        const matchesSingle = configuredRef === source.boardId || configuredRef === singleDoc.id || configuredRef.toLowerCase() === singleDoc.name.trim().toLowerCase();
+        if (!matchesSingle) {
+          socket.close(4004, `Board not found: ${configuredRef}`);
+          return;
+        }
+      }
+    }
     const targetStore = managed ? managed.store : source;
-    const boardId = managed ? managed.id : targetStore.getCanvas().id;
+    const canonicalBoardId = managed ? managed.id : targetStore.boardId;
+    socket.__canvasBoardId = canonicalBoardId;
+    socket.__canvasFollowActive = followActive;
+    if (claims) {
+      if (claims.role === "agent") {
+        socket.__canvasActor = actorFromCapabilityClaims(claims);
+      }
+    } else if (boundFocusSession || agentName) {
+      socket.__canvasActor = {
+        role: "agent",
+        agentName: agentName || "Design Agent",
+        boundFocusSession,
+        isHardBound: Boolean(boundFocusSession)
+      };
+    }
+    let initialDocument;
+    try {
+      initialDocument = socket.__canvasActor ? targetStore.getScopedCanvas(socket.__canvasActor) : targetStore.getCanvas();
+    } catch (err) {
+      socket.close(4003, err instanceof Error ? err.message : "Access denied");
+      return;
+    }
     const initial = {
       type: "canvas:sync",
-      boardId,
-      document: targetStore.getCanvas()
+      boardId: canonicalBoardId,
+      document: initialDocument,
+      ...isBoardManager2(source) ? { fileWriteError: source.getFileWriteError(canonicalBoardId) } : {}
     };
     socket.send(JSON.stringify(initial));
     const theme = options?.getInitialTheme?.();
     if (theme) {
       socket.send(JSON.stringify({ type: "orca:theme", ...theme }));
     }
-    if (options?.getInitialContext) {
+    if (options?.getInitialContext && !socket.__canvasActor) {
       Promise.resolve(options.getInitialContext()).then((ctx) => {
         if (ctx && socket.readyState === import_websocket.default.OPEN) {
           socket.send(JSON.stringify({ type: "orca:context", context: ctx }));
@@ -68998,7 +72707,7 @@ function attachWebSocketHub(httpServer, source, options) {
       broadcastAll({ type: "orca:theme", colorScheme, themeMode });
     },
     broadcastContext: (context) => {
-      broadcastAll({ type: "orca:context", context });
+      broadcastAll({ type: "orca:context", context }, { humanOnly: true });
     },
     broadcastNavigate: (boardId, target) => {
       broadcastForBoard(boardId, { type: "canvas:navigate", boardId, target });
@@ -69023,7 +72732,7 @@ function attachWebSocketHub(httpServer, source, options) {
 }
 
 // server/mcp.ts
-import fs9 from "node:fs";
+import path9 from "node:path";
 
 // node_modules/.pnpm/zod@3.25.76/node_modules/zod/v4/mini/schemas.js
 var ZodMiniType = /* @__PURE__ */ $constructor("ZodMiniType", (inst, def) => {
@@ -69155,11 +72864,11 @@ function normalizeObjectSchema(schema) {
   }
   return void 0;
 }
-function getDotPath(path10) {
-  if (path10.length === 0) {
+function getDotPath(path12) {
+  if (path12.length === 0) {
     return "object root";
   }
-  return path10.reduce((acc, seg, index) => {
+  return path12.reduce((acc, seg, index) => {
     if (index === 0) {
       return String(seg);
     }
@@ -73155,6 +76864,10 @@ var EMPTY_COMPLETION_RESULT = {
 };
 
 // server/mcp.ts
+function buildPreviewUrl(node, store) {
+  if (node.source.kind === "url") return node.source.url;
+  return `/previews/${encodeURIComponent(node.id)}?board=${encodeURIComponent(store.boardId)}&rev=${node.revision}`;
+}
 function mcpError(err) {
   if (err instanceof SandboxError) {
     return {
@@ -73213,7 +76926,7 @@ function formatNodeDetails(store, node, threads) {
 ${node.content}`);
   } else if (node.type === "web-preview") {
     lines.push(
-      `Source: ${node.source.kind === "url" ? `Live URL ${node.source.url}` : `Inline HTML prototype (/previews/${node.id}, rev ${node.revision})`}`
+      `Source: ${node.source.kind === "url" ? `Live URL ${node.source.url}` : `Inline HTML prototype (${buildPreviewUrl(node, store)}, rev ${node.revision})`}`
     );
     lines.push(`Viewport: ${node.viewportWidth}x${node.viewportHeight} (${node.viewportPreset})`);
     if (node.source.kind === "html") {
@@ -73270,28 +76983,73 @@ function formatChangesMarkdown(changes) {
   }
   return lines.join("\n");
 }
-function createCanvasMcpServer(store, options) {
+function createCanvasMcpServer(defaultStore, options) {
   const getBaseUrl = options?.getBaseUrl ?? (() => `http://127.0.0.1:${process.env.CANVAS_PORT || 4310}`);
-  const snapshotCache = options?.snapshotCache ?? new SnapshotCache(store.dataDir);
+  const issuePreviewCapability = options?.issuePreviewCapability;
+  const buildInternalBakeUrl = (node, targetStore) => {
+    if (node.source.kind === "url") return node.source.url;
+    const base = `${getBaseUrl()}${buildPreviewUrl(node, targetStore)}`;
+    if (!issuePreviewCapability) return base;
+    const cap = issuePreviewCapability(targetStore.boardId, node.id);
+    return `${base}&cap=${encodeURIComponent(cap)}`;
+  };
+  const defaultSnapshotCache = options?.snapshotCache ?? new SnapshotCache(defaultStore.dataDir);
   const boardManager = options?.boardManager;
+  const isBoardHardBound = Boolean(options?.isBoardHardBound);
   const baseActor = options?.actor ?? {
     role: "agent",
     agentName: "Design Agent",
     isHardBound: false
   };
+  const boardIdField = external_exports.string().optional().describe("Optional target board ID or name (from list_boards); defaults to active workspace board");
+  const expectedVersionField = external_exports.number().int().min(1).optional().describe(
+    "Optional optimistic concurrency guard: rejects with VERSION_CONFLICT if the board version moved past this number"
+  );
+  function resolveCallBoard(boardId, options2) {
+    const trimmed = boardId?.trim();
+    let resolved;
+    if (!trimmed || !boardManager) {
+      resolved = { store: defaultStore, snapshotCache: defaultSnapshotCache };
+    } else if (isBoardHardBound) {
+      if (trimmed === defaultStore.boardId) {
+        resolved = { store: defaultStore, snapshotCache: defaultSnapshotCache };
+      } else {
+        const found = boardManager.findBoard(trimmed);
+        if (!found || found.id !== defaultStore.boardId) {
+          throw new SandboxError(
+            `This MCP connection is bound to board "${defaultStore.boardId}" and cannot access board "${trimmed}".`,
+            403,
+            "SANDBOX_ESCAPE_DENIED"
+          );
+        }
+        resolved = { store: defaultStore, snapshotCache: defaultSnapshotCache };
+      }
+    } else {
+      const found = boardManager.findBoard(trimmed);
+      if (!found) {
+        throw new Error(`Board "${trimmed}" not found`);
+      }
+      resolved = { store: found.store, snapshotCache: found.snapshotCache };
+    }
+    if (options2?.forMutation && boardManager) {
+      boardManager.assertBackingFileClean(resolved.store.boardId);
+    }
+    return resolved;
+  }
   const server = new McpServer({
     name: "design-canvas",
-    version: "0.5.0"
+    version: "0.6.0"
   });
   if (boardManager) {
     server.tool(
       "list_boards",
-      "List all Design Canvas boards available in the current Orca workspace and globally, showing which board is currently active.",
+      "List all Design Canvas boards available in the current Orca workspace and globally, showing which board is currently active. Pass any board's id as `boardId` in subsequent tools to target it reliably.",
       {},
       async () => {
         try {
-          const boards = boardManager.listBoards();
-          const activeBoardId = boardManager.getActiveBoardId();
+          const allBoards = boardManager.listBoards();
+          const boards = isBoardHardBound ? allBoards.filter((b) => b.id === defaultStore.boardId) : allBoards;
+          const activeBoardId = isBoardHardBound ? defaultStore.boardId : boardManager.getActiveBoardId();
           const ws = boardManager.getActiveWorkspace();
           return {
             content: [
@@ -73301,7 +77059,9 @@ function createCanvasMcpServer(store, options) {
                   {
                     activeBoardId,
                     activeWorkspaceId: ws.workspaceId,
-                    currentRequestBoardId: store.boardId,
+                    currentRequestBoardId: defaultStore.boardId,
+                    isBoardHardBound,
+                    ...isBoardHardBound ? { boundBoardId: defaultStore.boardId } : {},
                     boards
                   },
                   null,
@@ -73319,11 +77079,11 @@ function createCanvasMcpServer(store, options) {
   function resolveCallActor(args) {
     return normalizeAgentActor(baseActor, args);
   }
-  function emitScopedActivity(action, detail, actor, extra) {
+  function emitScopedActivity(targetStore, action, detail, actor, extra) {
     let focusSessionId;
     let focusSessionName;
     try {
-      const s = resolveEffectiveFocusSession(store.getCanvas(), actor);
+      const s = resolveEffectiveFocusSession(targetStore.getCanvas(), actor);
       if (s) {
         focusSessionId = s.id;
         focusSessionName = s.name;
@@ -73332,18 +77092,20 @@ function createCanvasMcpServer(store, options) {
     }
     const label = actor.agentName || "Agent";
     const prefix = focusSessionName ? `${label} [${focusSessionName}]` : label;
-    store.emitAgentActivity(action, `${prefix}: ${detail}`, {
+    targetStore.emitAgentActivity(action, `${prefix}: ${detail}`, {
       ...extra,
       agentName: label,
+      actorId: actor.principalId,
       focusSessionId,
       focusSessionName
     });
   }
-  async function renderVisualForNode(node, includePins, actor, timestampSec) {
-    const threads = store.getThreadsForNode(node.id, actor);
+  async function renderVisualForNode(targetStore, targetSnapshotCache, node, includePins, actor, timestampSec) {
+    const threads = targetStore.getThreadsForNode(node.id, actor);
     if (node.type === "image") {
+      const safeName = path9.basename(node.assetUrl.split("?")[0]);
       const rendered = await renderAnnotatedImage({
-        diskPath: store.getAssetDiskPath(node),
+        rawBuffer: targetStore.readContainedAssetBuffer(safeName).buffer,
         node,
         threads,
         includePins
@@ -73357,14 +77119,19 @@ function createCanvasMcpServer(store, options) {
     if (node.type === "video") {
       let frameBuffer = null;
       if (timestampSec !== void 0 && Number.isFinite(timestampSec) && timestampSec >= 0) {
-        frameBuffer = await extractVideoFrameBuffer(store.getAssetDiskPath(node), timestampSec);
+        frameBuffer = await targetStore.extractContainedVideoFrame(node, timestampSec);
       }
       if (!frameBuffer) {
-        const posterPath = store.getPosterDiskPath(node);
-        if (posterPath && fs9.existsSync(posterPath)) {
-          frameBuffer = fs9.readFileSync(posterPath);
-        } else {
-          frameBuffer = await extractVideoFrameBuffer(store.getAssetDiskPath(node), 0);
+        if (node.posterUrl) {
+          try {
+            const safePoster = path9.basename(node.posterUrl.split("?")[0]);
+            frameBuffer = targetStore.readContainedAssetBuffer(safePoster).buffer;
+          } catch {
+            frameBuffer = null;
+          }
+        }
+        if (!frameBuffer) {
+          frameBuffer = await targetStore.extractContainedVideoFrame(node, 0);
         }
       }
       if (!frameBuffer) return null;
@@ -73384,8 +77151,8 @@ function createCanvasMcpServer(store, options) {
       };
     }
     if (node.type === "web-preview") {
-      const targetUrl = node.source.kind === "url" ? node.source.url : `${getBaseUrl()}/previews/${encodeURIComponent(node.id)}?rev=${node.revision}`;
-      const shot = await snapshotCache.getOrBakeSnapshot({
+      const targetUrl = buildInternalBakeUrl(node, targetStore);
+      const shot = await targetSnapshotCache.getOrBakeSnapshot({
         node,
         targetUrl
       });
@@ -73410,15 +77177,26 @@ function createCanvasMcpServer(store, options) {
     "get_canvas",
     "Read the design canvas: named focus sessions, sandbox rules, groups (with shared context), images/videos/notes/web previews, and pinned comment threads. If bound to an isolated focus session, returns only items in that session.",
     {
+      boardId: boardIdField,
       focusSession: external_exports.string().optional().describe("Optional focus session ID or name to operate under"),
       agentName: external_exports.string().optional().describe("Optional display name for this agent")
     },
-    async ({ focusSession, agentName }) => {
+    async ({ boardId, focusSession, agentName }) => {
       try {
+        const { store } = resolveCallBoard(boardId);
         const actor = resolveCallActor({ focusSession, agentName });
         const doc = store.getCanvas(actor);
-        const markdown = store.buildAgentMarkdownContext(actor, focusSession);
-        emitScopedActivity("canvas:read", "read the canvas overview", actor);
+        let markdown = store.buildAgentMarkdownContext(actor, focusSession);
+        for (const n of doc.nodes) {
+          if (n.type === "web-preview" && n.source.kind === "html") {
+            const bareToken = `\`/previews/${n.id}\``;
+            const canonicalToken = `\`${buildPreviewUrl(n, store)}\``;
+            if (markdown.includes(bareToken)) {
+              markdown = markdown.split(bareToken).join(canonicalToken);
+            }
+          }
+        }
+        emitScopedActivity(store, "canvas:read", "read the canvas overview", actor);
         return {
           content: [
             {
@@ -73430,6 +77208,7 @@ JSON Summary:
 ${JSON.stringify(
                 {
                   id: doc.id,
+                  boardId: store.boardId,
                   name: doc.name,
                   currentVersion: doc.currentVersion,
                   activeFocusSessionId: doc.activeFocusSessionId,
@@ -73472,7 +77251,7 @@ ${JSON.stringify(
                       muted: n.muted ?? true
                     } : n.type === "note" ? { content: n.content, color: n.color } : {
                       sourceKind: n.source.kind,
-                      url: n.source.kind === "url" ? n.source.url : `/previews/${n.id}`,
+                      url: buildPreviewUrl(n, store),
                       viewportPreset: n.viewportPreset,
                       viewportWidth: n.viewportWidth,
                       viewportHeight: n.viewportHeight,
@@ -73500,11 +77279,13 @@ ${JSON.stringify(
       nodeId: external_exports.string().min(1).describe("The ID of the node to inspect"),
       includePins: external_exports.boolean().optional().default(true),
       timestamp: external_exports.number().min(0).optional().describe("Optional timestamp in seconds for video nodes"),
+      boardId: boardIdField,
       focusSession: external_exports.string().optional(),
       agentName: external_exports.string().optional()
     },
-    async ({ nodeId, includePins, timestamp, focusSession, agentName }) => {
+    async ({ nodeId, includePins, timestamp, boardId, focusSession, agentName }) => {
       try {
+        const { store, snapshotCache } = resolveCallBoard(boardId);
         const actor = resolveCallActor({ focusSession, agentName });
         const node = store.getNode(nodeId, actor);
         if (!node) {
@@ -73514,11 +77295,12 @@ ${JSON.stringify(
           };
         }
         const threads = store.getThreadsForNode(node.id, actor);
-        emitScopedActivity("node:inspected", `inspected "${node.title}"`, actor, { nodeId: node.id });
+        emitScopedActivity(store, "node:inspected", `inspected "${node.title}"`, actor, { nodeId: node.id });
         const textSummary = formatNodeDetails(store, node, threads);
         if (node.type === "image") {
+          const safeName = path9.basename(node.assetUrl.split("?")[0]);
           const rendered = await renderAnnotatedImage({
-            diskPath: store.getAssetDiskPath(node),
+            rawBuffer: store.readContainedAssetBuffer(safeName).buffer,
             node,
             threads,
             includePins
@@ -73540,7 +77322,7 @@ ${rendered.annotated ? "The image below has numbered pin markers (#1, #2, ...) d
           };
         }
         if (node.type === "video") {
-          const visual = await renderVisualForNode(node, includePins, actor, timestamp);
+          const visual = await renderVisualForNode(store, snapshotCache, node, includePins, actor, timestamp);
           if (visual) {
             const tsLabel = timestamp !== void 0 ? ` at ${formatVideoTimestamp(timestamp)}` : " (poster frame)";
             return {
@@ -73571,7 +77353,7 @@ Video frame extraction unavailable; returning video metadata and file path.`
           };
         }
         if (node.type === "web-preview") {
-          const targetUrl = node.source.kind === "url" ? node.source.url : `${getBaseUrl()}/previews/${encodeURIComponent(node.id)}?rev=${node.revision}`;
+          const targetUrl = buildInternalBakeUrl(node, store);
           try {
             const shot = await snapshotCache.getOrBakeSnapshot({ node, targetUrl });
             const rendered = await renderAnnotatedBuffer({
@@ -73628,11 +77410,13 @@ ${fallbackNote}${htmlSection}` }]
     {
       nodeId: external_exports.string().optional(),
       status: external_exports.enum(["open", "resolved", "all"]).optional().default("all"),
+      boardId: boardIdField,
       focusSession: external_exports.string().optional(),
       agentName: external_exports.string().optional()
     },
-    async ({ nodeId, status, focusSession, agentName }) => {
+    async ({ nodeId, status, boardId, focusSession, agentName }) => {
       try {
+        const { store } = resolveCallBoard(boardId);
         const actor = resolveCallActor({ focusSession, agentName });
         const doc = store.getCanvas(actor);
         let threads = doc.threads;
@@ -73663,10 +77447,12 @@ ${fallbackNote}${htmlSection}` }]
       y: external_exports.number().optional(),
       body: external_exports.string().min(1),
       authorName: external_exports.string().optional(),
+      boardId: boardIdField,
       focusSession: external_exports.string().optional()
     },
-    async ({ nodeId, nx, ny, timestamp, x, y, body, authorName, focusSession }) => {
+    async ({ nodeId, nx, ny, timestamp, x, y, body, authorName, boardId, focusSession }) => {
       try {
+        const { store } = resolveCallBoard(boardId, { forMutation: true });
         const actor = resolveCallActor({ focusSession, agentName: authorName });
         const anchor = nodeId ? {
           kind: "node-point",
@@ -73684,7 +77470,7 @@ ${fallbackNote}${htmlSection}` }]
           },
           actor
         );
-        emitScopedActivity("thread:created", `dropped pin #${thread.pinNumber}`, actor, {
+        emitScopedActivity(store, "thread:created", `dropped pin #${thread.pinNumber}`, actor, {
           threadId: thread.id,
           nodeId
         });
@@ -73703,10 +77489,12 @@ ${fallbackNote}${htmlSection}` }]
       threadId: external_exports.string().min(1),
       body: external_exports.string().min(1),
       authorName: external_exports.string().optional(),
+      boardId: boardIdField,
       focusSession: external_exports.string().optional()
     },
-    async ({ threadId, body, authorName, focusSession }) => {
+    async ({ threadId, body, authorName, boardId, focusSession }) => {
       try {
+        const { store } = resolveCallBoard(boardId, { forMutation: true });
         const actor = resolveCallActor({ focusSession, agentName: authorName });
         const updated = store.replyToThread(
           threadId,
@@ -73719,7 +77507,7 @@ ${fallbackNote}${htmlSection}` }]
             content: [{ type: "text", text: `Thread not found: ${threadId}` }]
           };
         }
-        emitScopedActivity("thread:replied", `replied to pin #${updated.pinNumber}`, actor, {
+        emitScopedActivity(store, "thread:replied", `replied to pin #${updated.pinNumber}`, actor, {
           threadId: updated.id,
           nodeId: updated.anchor.kind === "node-point" ? updated.anchor.nodeId : void 0
         });
@@ -73737,11 +77525,13 @@ ${fallbackNote}${htmlSection}` }]
     {
       threadId: external_exports.string().min(1),
       status: external_exports.enum(["open", "resolved"]),
+      boardId: boardIdField,
       focusSession: external_exports.string().optional(),
       agentName: external_exports.string().optional()
     },
-    async ({ threadId, status, focusSession, agentName }) => {
+    async ({ threadId, status, boardId, focusSession, agentName }) => {
       try {
+        const { store } = resolveCallBoard(boardId, { forMutation: true });
         const actor = resolveCallActor({ focusSession, agentName });
         const updated = store.updateThread(threadId, { status }, actor);
         if (!updated) {
@@ -73750,7 +77540,7 @@ ${fallbackNote}${htmlSection}` }]
             content: [{ type: "text", text: `Thread not found: ${threadId}` }]
           };
         }
-        emitScopedActivity("thread:status", `marked pin #${updated.pinNumber} as ${status}`, actor, {
+        emitScopedActivity(store, "thread:status", `marked pin #${updated.pinNumber} as ${status}`, actor, {
           threadId: updated.id
         });
         return {
@@ -73774,17 +77564,19 @@ ${fallbackNote}${htmlSection}` }]
       width: external_exports.number().optional(),
       height: external_exports.number().optional(),
       groupId: external_exports.string().nullable().optional(),
+      boardId: boardIdField,
       focusSession: external_exports.string().optional(),
       agentName: external_exports.string().optional()
     },
-    async ({ focusSession, agentName, ...args }) => {
+    async ({ boardId, focusSession, agentName, ...args }) => {
       try {
+        const { store } = resolveCallBoard(boardId, { forMutation: true });
         const actor = resolveCallActor({ focusSession, agentName });
         const node = store.addNoteNode(
           { ...args, createdBy: "agent", createdByName: actor.agentName },
           actor
         );
-        emitScopedActivity("node:added", `added note "${node.title}"`, actor, { nodeId: node.id });
+        emitScopedActivity(store, "node:added", `added note "${node.title}"`, actor, { nodeId: node.id });
         return {
           content: [{ type: "text", text: JSON.stringify(node, null, 2) }]
         };
@@ -73805,17 +77597,19 @@ ${fallbackNote}${htmlSection}` }]
       width: external_exports.number().optional(),
       height: external_exports.number().optional(),
       groupId: external_exports.string().nullable().optional(),
+      boardId: boardIdField,
       focusSession: external_exports.string().optional(),
       agentName: external_exports.string().optional()
     },
-    async ({ focusSession, agentName, ...args }) => {
+    async ({ boardId, focusSession, agentName, ...args }) => {
       try {
+        const { store } = resolveCallBoard(boardId, { forMutation: true });
         const actor = resolveCallActor({ focusSession, agentName });
         const node = await store.addImageNodeFromPath(
           { ...args, createdBy: "agent", createdByName: actor.agentName },
           actor
         );
-        emitScopedActivity("node:added", `placed image "${node.title}"`, actor, { nodeId: node.id });
+        emitScopedActivity(store, "node:added", `placed image "${node.title}"`, actor, { nodeId: node.id });
         return {
           content: [{ type: "text", text: JSON.stringify(node, null, 2) }]
         };
@@ -73838,17 +77632,19 @@ ${fallbackNote}${htmlSection}` }]
       loop: external_exports.boolean().optional(),
       muted: external_exports.boolean().optional(),
       groupId: external_exports.string().nullable().optional(),
+      boardId: boardIdField,
       focusSession: external_exports.string().optional(),
       agentName: external_exports.string().optional()
     },
-    async ({ focusSession, agentName, ...args }) => {
+    async ({ boardId, focusSession, agentName, ...args }) => {
       try {
+        const { store } = resolveCallBoard(boardId, { forMutation: true });
         const actor = resolveCallActor({ focusSession, agentName });
         const node = await store.addVideoNodeFromPath(
           { ...args, createdBy: "agent", createdByName: actor.agentName },
           actor
         );
-        emitScopedActivity("node:added", `placed video "${node.title}"`, actor, { nodeId: node.id });
+        emitScopedActivity(store, "node:added", `placed video "${node.title}"`, actor, { nodeId: node.id });
         return {
           content: [{ type: "text", text: JSON.stringify(node, null, 2) }]
         };
@@ -73874,10 +77670,11 @@ ${fallbackNote}${htmlSection}` }]
       width: external_exports.number().optional(),
       height: external_exports.number().optional(),
       groupId: external_exports.string().nullable().optional(),
+      boardId: boardIdField,
       focusSession: external_exports.string().optional(),
       agentName: external_exports.string().optional()
     },
-    async ({ url, html, css, focusSession, agentName, ...rest }) => {
+    async ({ url, html, css, boardId, focusSession, agentName, ...rest }) => {
       try {
         if (!url && !html) {
           return {
@@ -73885,13 +77682,14 @@ ${fallbackNote}${htmlSection}` }]
             content: [{ type: "text", text: "Provide either 'url' or 'html' to create a web preview." }]
           };
         }
+        const { store } = resolveCallBoard(boardId, { forMutation: true });
         const actor = resolveCallActor({ focusSession, agentName });
         const source = url ? { kind: "url", url } : { kind: "html", html, ...css ? { css } : {} };
         const node = store.addWebPreviewNode(
           { source, ...rest, createdBy: "agent", createdByName: actor.agentName },
           actor
         );
-        emitScopedActivity("node:added", `added web preview "${node.title}"`, actor, { nodeId: node.id });
+        emitScopedActivity(store, "node:added", `added web preview "${node.title}"`, actor, { nodeId: node.id });
         return {
           content: [{ type: "text", text: JSON.stringify(node, null, 2) }]
         };
@@ -73902,7 +77700,7 @@ ${fallbackNote}${htmlSection}` }]
   );
   server.tool(
     "update_web_preview",
-    "Update an existing website preview's URL, HTML/CSS source, viewport preset/dimensions, title, or description.",
+    "Update an existing website preview's URL, HTML/CSS source, viewport preset/dimensions, title, or description. Supports optional expectedVersion for multi-agent concurrency safety.",
     {
       nodeId: external_exports.string().min(1),
       url: httpUrlSchema.optional(),
@@ -73916,11 +77714,14 @@ ${fallbackNote}${htmlSection}` }]
       width: external_exports.number().optional(),
       height: external_exports.number().optional(),
       reload: external_exports.boolean().optional(),
+      expectedVersion: expectedVersionField,
+      boardId: boardIdField,
       focusSession: external_exports.string().optional(),
       agentName: external_exports.string().optional()
     },
-    async ({ nodeId, url, html, css, reload, focusSession, agentName, ...rest }) => {
+    async ({ nodeId, url, html, css, reload, expectedVersion, boardId, focusSession, agentName, ...rest }) => {
       try {
+        const { store, snapshotCache } = resolveCallBoard(boardId, { forMutation: true });
         const actor = resolveCallActor({ focusSession, agentName });
         const existing = store.getNode(nodeId, actor);
         if (!existing || existing.type !== "web-preview") {
@@ -73946,6 +77747,7 @@ ${fallbackNote}${htmlSection}` }]
           {
             ...rest,
             ...nextSource ? { source: nextSource } : {},
+            ...expectedVersion !== void 0 ? { expectedVersion } : {},
             bumpRevision: reload || Boolean(nextSource)
           },
           actor
@@ -73957,7 +77759,92 @@ ${fallbackNote}${htmlSection}` }]
           };
         }
         snapshotCache.invalidateNode(updated.id);
-        emitScopedActivity("node:updated", `updated preview "${updated.title}"`, actor, {
+        emitScopedActivity(store, "node:updated", `updated preview "${updated.title}"`, actor, {
+          nodeId: updated.id
+        });
+        return {
+          content: [{ type: "text", text: JSON.stringify(updated, null, 2) }]
+        };
+      } catch (err) {
+        return mcpError(err);
+      }
+    }
+  );
+  server.tool(
+    "patch_web_preview",
+    "Surgically find-and-replace a snippet inside an inline HTML or CSS web preview without rewriting the entire file. Safer for concurrent multi-agent edits; supports optional expectedVersion.",
+    {
+      nodeId: external_exports.string().min(1),
+      target: external_exports.enum(["html", "css"]).optional().default("html"),
+      find: external_exports.string().min(1).describe("Exact existing substring to match"),
+      replace: external_exports.string().describe("Replacement text"),
+      replaceAll: external_exports.boolean().optional().default(false),
+      expectedVersion: expectedVersionField,
+      boardId: boardIdField,
+      focusSession: external_exports.string().optional(),
+      agentName: external_exports.string().optional()
+    },
+    async ({ nodeId, target, find, replace, replaceAll, expectedVersion, boardId, focusSession, agentName }) => {
+      try {
+        const { store, snapshotCache } = resolveCallBoard(boardId, { forMutation: true });
+        const actor = resolveCallActor({ focusSession, agentName });
+        const existing = store.getNode(nodeId, actor);
+        if (!existing || existing.type !== "web-preview" || existing.source.kind !== "html") {
+          return {
+            isError: true,
+            content: [{ type: "text", text: `Inline HTML web preview node not found: ${nodeId}` }]
+          };
+        }
+        if (expectedVersion !== void 0) {
+          const liveDoc = store.getCanvas();
+          if (liveDoc.currentVersion !== expectedVersion) {
+            let diffHint = "";
+            try {
+              const cmp = store.compareVersions(expectedVersion, liveDoc.currentVersion, actor);
+              const actors = cmp.actors.length > 0 ? ` by ${cmp.actors.join(", ")}` : "";
+              diffHint = ` Intervening changes${actors}: ${cmp.summary}. Call get_canvas or compare_versions(${expectedVersion}, ${liveDoc.currentVersion}) before retrying.`;
+            } catch {
+              diffHint = " Call get_canvas to refresh before retrying.";
+            }
+            throw new SandboxError(
+              `Version conflict: expected canvas v${expectedVersion}, but current board "${liveDoc.name}" is at v${liveDoc.currentVersion}.${diffHint}`,
+              409,
+              "VERSION_CONFLICT"
+            );
+          }
+        }
+        const currentText = target === "css" ? existing.source.css ?? "" : existing.source.html;
+        if (!currentText.includes(find)) {
+          return {
+            isError: true,
+            content: [
+              {
+                type: "text",
+                text: `Target snippet not found in ${target} of "${existing.title}" (${nodeId}). Call inspect_node to check current source.`
+              }
+            ]
+          };
+        }
+        const nextText = replaceAll ? currentText.split(find).join(replace) : currentText.replace(find, () => replace);
+        const nextSource = target === "css" ? { kind: "html", html: existing.source.html, css: nextText } : {
+          kind: "html",
+          html: nextText,
+          ...existing.source.css !== void 0 ? { css: existing.source.css } : {}
+        };
+        const updated = store.updateNode(
+          nodeId,
+          {
+            source: nextSource,
+            bumpRevision: true,
+            ...expectedVersion !== void 0 ? { expectedVersion } : {}
+          },
+          actor
+        );
+        if (!updated) {
+          return { isError: true, content: [{ type: "text", text: `Failed to patch preview: ${nodeId}` }] };
+        }
+        snapshotCache.invalidateNode(updated.id);
+        emitScopedActivity(store, "node:updated", `patched ${target.toUpperCase()} on "${updated.title}"`, actor, {
           nodeId: updated.id
         });
         return {
@@ -73970,7 +77857,7 @@ ${fallbackNote}${htmlSection}` }]
   );
   server.tool(
     "update_node",
-    "Update an existing node's title, description, content (for notes), color, groupId, crop (for images: normalized {x,y,width,height} or null to reset), position, or size.",
+    "Update an existing node's title, description, content (for notes), color, groupId, crop (for images: normalized {x,y,width,height} or null to reset), position, or size. Supports optional expectedVersion for multi-agent concurrency safety.",
     {
       nodeId: external_exports.string().min(1),
       title: external_exports.string().optional(),
@@ -73983,11 +77870,14 @@ ${fallbackNote}${htmlSection}` }]
       y: external_exports.number().optional(),
       width: external_exports.number().optional(),
       height: external_exports.number().optional(),
+      expectedVersion: expectedVersionField,
+      boardId: boardIdField,
       focusSession: external_exports.string().optional(),
       agentName: external_exports.string().optional()
     },
-    async ({ nodeId, focusSession, agentName, ...patch }) => {
+    async ({ nodeId, boardId, focusSession, agentName, ...patch }) => {
       try {
+        const { store } = resolveCallBoard(boardId, { forMutation: true });
         const actor = resolveCallActor({ focusSession, agentName });
         const updated = store.updateNode(nodeId, patch, actor);
         if (!updated) {
@@ -73996,7 +77886,7 @@ ${fallbackNote}${htmlSection}` }]
             content: [{ type: "text", text: `Node not found: ${nodeId}` }]
           };
         }
-        emitScopedActivity("node:updated", `updated "${updated.title}"`, actor, { nodeId: updated.id });
+        emitScopedActivity(store, "node:updated", `updated "${updated.title}"`, actor, { nodeId: updated.id });
         return {
           content: [{ type: "text", text: JSON.stringify(updated, null, 2) }]
         };
@@ -74010,11 +77900,13 @@ ${fallbackNote}${htmlSection}` }]
     "Delete a node from the canvas (recoverable via Version History). Respects focus-session sandboxing and exclusive write-locks.",
     {
       nodeId: external_exports.string().min(1),
+      boardId: boardIdField,
       focusSession: external_exports.string().optional(),
       agentName: external_exports.string().optional()
     },
-    async ({ nodeId, focusSession, agentName }) => {
+    async ({ nodeId, boardId, focusSession, agentName }) => {
       try {
+        const { store, snapshotCache } = resolveCallBoard(boardId, { forMutation: true });
         const actor = resolveCallActor({ focusSession, agentName });
         const existing = store.getNode(nodeId, actor);
         if (!existing) {
@@ -74025,7 +77917,7 @@ ${fallbackNote}${htmlSection}` }]
           return { isError: true, content: [{ type: "text", text: `Node not found: ${nodeId}` }] };
         }
         snapshotCache.invalidateNode(nodeId);
-        emitScopedActivity("node:deleted", `deleted "${existing.title}"`, actor, { nodeId });
+        emitScopedActivity(store, "node:deleted", `deleted "${existing.title}"`, actor, { nodeId });
         return {
           content: [{ type: "text", text: JSON.stringify({ deleted: true, nodeId, title: existing.title }) }]
         };
@@ -74038,11 +77930,13 @@ ${fallbackNote}${htmlSection}` }]
     "list_focus_sessions",
     "List all named Focus Sessions on the canvas, including their item counts, sandbox restriction modes (unrestricted / write-scoped / isolated), exclusive write-locks, and assigned agents.",
     {
+      boardId: boardIdField,
       focusSession: external_exports.string().optional(),
       agentName: external_exports.string().optional()
     },
-    async ({ focusSession, agentName }) => {
+    async ({ boardId, focusSession, agentName }) => {
       try {
+        const { store } = resolveCallBoard(boardId);
         const actor = resolveCallActor({ focusSession, agentName });
         const result = store.listFocusSessions(actor);
         return {
@@ -74060,10 +77954,12 @@ ${fallbackNote}${htmlSection}` }]
       focusSession: external_exports.string().optional().describe("Focus session ID or name (optional; defaults to your bound session or active focus session)"),
       includeVisuals: external_exports.boolean().optional().default(true),
       includePins: external_exports.boolean().optional().default(true),
+      boardId: boardIdField,
       agentName: external_exports.string().optional()
     },
-    async ({ focusSession, includeVisuals, includePins, agentName }) => {
+    async ({ focusSession, includeVisuals, includePins, boardId, agentName }) => {
       try {
+        const { store, snapshotCache } = resolveCallBoard(boardId);
         const actor = resolveCallActor({ focusSession, agentName });
         const session = store.getFocusSession(focusSession, actor);
         if (!session) {
@@ -74080,18 +77976,19 @@ ${fallbackNote}${htmlSection}` }]
             content: [
               {
                 type: "text",
-                text: `Focus session "${session.name}" (id: ${session.id}, sandbox: ${session.restrictionMode}${session.exclusiveWriteLock ? ", exclusively write-locked" : ""}) currently has no highlighted items. Use list_focus_sessions or get_canvas to inspect other sessions/items.`
+                text: `Focus session "${session.name}" (id: ${session.id}, board: "${doc.name}" / ${store.boardId}, v${doc.currentVersion}, sandbox: ${session.restrictionMode}${session.exclusiveWriteLock ? ", exclusively write-locked" : ""}${session.note.trim() ? `, cue: ${session.note.trim()}` : ""}) currently has no highlighted items. Use list_focus_sessions or get_canvas to inspect other sessions/items.`
               }
             ]
           };
         }
         emitScopedActivity(
+          store,
           "focus:read",
           `read focus "${session.name}" (${focusedGroups.length + directNodes.length} targets)`,
           actor
         );
         const lines = [];
-        lines.push(`# \u{1F3AF} Focus Session: ${session.name} (id: ${session.id})`);
+        lines.push(`# \u{1F3AF} Focus Session: ${session.name} (id: ${session.id}, board: "${doc.name}" / \`${store.boardId}\`, v${doc.currentVersion})`);
         lines.push(
           `**Sandbox Policy:** \`${session.restrictionMode}\` | **Allow Create:** ${session.allowCreate ? "yes" : "no"} | **Exclusive Write-Lock:** ${session.exclusiveWriteLock ? "LOCKED \u{1F512}" : "no"}${session.assignedAgent ? ` | **Assigned Agent:** ${session.assignedAgent}` : ""}`
         );
@@ -74130,7 +78027,7 @@ ${fallbackNote}${htmlSection}` }]
             if (attached >= 4) break;
             if (candidate.type !== "image" && candidate.type !== "video" && candidate.type !== "web-preview") continue;
             try {
-              const visual = await renderVisualForNode(candidate, includePins, actor);
+              const visual = await renderVisualForNode(store, snapshotCache, candidate, includePins, actor);
               if (visual) {
                 content.push({
                   type: "text",
@@ -74167,13 +78064,15 @@ ${fallbackNote}${htmlSection}` }]
       exclusiveWriteLock: external_exports.boolean().optional().default(false),
       assignedAgent: external_exports.string().max(80).nullable().optional(),
       setActive: external_exports.boolean().optional().default(false),
+      boardId: boardIdField,
       agentName: external_exports.string().optional()
     },
-    async ({ agentName, ...input }) => {
+    async ({ boardId, agentName, ...input }) => {
       try {
+        const { store } = resolveCallBoard(boardId, { forMutation: true });
         const actor = resolveCallActor({ agentName });
         const created = store.createFocusSession(input, actor);
-        emitScopedActivity("focus:created", `created focus session "${created.name}"`, actor);
+        emitScopedActivity(store, "focus:created", `created focus session "${created.name}"`, actor);
         return {
           content: [{ type: "text", text: JSON.stringify(created, null, 2) }]
         };
@@ -74190,14 +78089,17 @@ ${fallbackNote}${htmlSection}` }]
       nodeIds: external_exports.array(external_exports.string().min(1)).optional(),
       groupIds: external_exports.array(external_exports.string().min(1)).optional(),
       note: external_exports.string().max(1e3).optional(),
+      boardId: boardIdField,
       agentName: external_exports.string().optional()
     },
-    async ({ focusSession, nodeIds, groupIds, note, agentName }) => {
+    async ({ focusSession, nodeIds, groupIds, note, boardId, agentName }) => {
       try {
+        const { store } = resolveCallBoard(boardId, { forMutation: true });
         const actor = resolveCallActor({ focusSession, agentName });
         const updated = store.setFocus({ sessionRef: focusSession, nodeIds, groupIds, note }, actor);
         const count = updated.nodeIds.length + updated.groupIds.length;
         emitScopedActivity(
+          store,
           "focus:updated",
           count > 0 ? `focused ${count} item${count === 1 ? "" : "s"}` : "cleared focus",
           actor
@@ -74215,16 +78117,18 @@ ${fallbackNote}${htmlSection}` }]
     "Claim an existing named Focus Session by setting its assignedAgent label so humans and peer agents see who is working in it.",
     {
       focusSession: external_exports.string().min(1).describe("Focus session ID or name to claim"),
-      agentName: external_exports.string().min(1).describe("Agent name claiming this session (e.g. 'claude-hero')")
+      agentName: external_exports.string().min(1).describe("Agent name claiming this session (e.g. 'claude-hero')"),
+      boardId: boardIdField
     },
-    async ({ focusSession, agentName }) => {
+    async ({ focusSession, agentName, boardId }) => {
       try {
+        const { store } = resolveCallBoard(boardId, { forMutation: true });
         const actor = resolveCallActor({ focusSession, agentName });
         const updated = store.updateFocusSession(focusSession, { assignedAgent: agentName }, actor);
         if (!updated) {
           return { isError: true, content: [{ type: "text", text: `Focus session not found: ${focusSession}` }] };
         }
-        emitScopedActivity("focus:claimed", `claimed focus session "${updated.name}"`, actor);
+        emitScopedActivity(store, "focus:claimed", `claimed focus session "${updated.name}"`, actor);
         return {
           content: [{ type: "text", text: JSON.stringify(updated, null, 2) }]
         };
@@ -74238,16 +78142,18 @@ ${fallbackNote}${htmlSection}` }]
     "Delete a named Focus Session (blocked for hard-bound sandboxed agents or exclusively locked sessions).",
     {
       focusSession: external_exports.string().min(1),
+      boardId: boardIdField,
       agentName: external_exports.string().optional()
     },
-    async ({ focusSession, agentName }) => {
+    async ({ focusSession, boardId, agentName }) => {
       try {
+        const { store } = resolveCallBoard(boardId, { forMutation: true });
         const actor = resolveCallActor({ agentName });
         const ok = store.deleteFocusSession(focusSession, actor);
         if (!ok) {
           return { isError: true, content: [{ type: "text", text: `Focus session not found: ${focusSession}` }] };
         }
-        emitScopedActivity("focus:deleted", `deleted focus session "${focusSession}"`, actor);
+        emitScopedActivity(store, "focus:deleted", `deleted focus session "${focusSession}"`, actor);
         return {
           content: [{ type: "text", text: JSON.stringify({ deleted: true, focusSession }) }]
         };
@@ -74269,17 +78175,19 @@ ${fallbackNote}${htmlSection}` }]
       width: external_exports.number().optional(),
       height: external_exports.number().optional(),
       collapsed: external_exports.boolean().optional().default(false),
+      boardId: boardIdField,
       focusSession: external_exports.string().optional(),
       agentName: external_exports.string().optional()
     },
-    async ({ focusSession, agentName, ...args }) => {
+    async ({ boardId, focusSession, agentName, ...args }) => {
       try {
+        const { store } = resolveCallBoard(boardId, { forMutation: true });
         const actor = resolveCallActor({ focusSession, agentName });
         const group = store.addGroup(
           { ...args, createdBy: "agent", createdByName: actor.agentName },
           actor
         );
-        emitScopedActivity("group:added", `created group "${group.title}"`, actor, { groupId: group.id });
+        emitScopedActivity(store, "group:added", `created group "${group.title}"`, actor, { groupId: group.id });
         return {
           content: [{ type: "text", text: JSON.stringify(group, null, 2) }]
         };
@@ -74290,7 +78198,7 @@ ${fallbackNote}${htmlSection}` }]
   );
   server.tool(
     "update_group",
-    "Update a group's title, shared context description, color, collapsed state, bounds, or member nodes.",
+    "Update a group's title, shared context description, color, collapsed state, bounds, or member nodes. Supports optional expectedVersion for multi-agent concurrency safety.",
     {
       groupId: external_exports.string().min(1),
       title: external_exports.string().optional(),
@@ -74304,17 +78212,20 @@ ${fallbackNote}${htmlSection}` }]
       addNodeIds: external_exports.array(external_exports.string().min(1)).optional(),
       removeNodeIds: external_exports.array(external_exports.string().min(1)).optional(),
       fitToMembers: external_exports.boolean().optional(),
+      expectedVersion: expectedVersionField,
+      boardId: boardIdField,
       focusSession: external_exports.string().optional(),
       agentName: external_exports.string().optional()
     },
-    async ({ groupId, focusSession, agentName, ...patch }) => {
+    async ({ groupId, boardId, focusSession, agentName, ...patch }) => {
       try {
+        const { store } = resolveCallBoard(boardId, { forMutation: true });
         const actor = resolveCallActor({ focusSession, agentName });
         const updated = store.updateGroup(groupId, patch, actor);
         if (!updated) {
           return { isError: true, content: [{ type: "text", text: `Group not found: ${groupId}` }] };
         }
-        emitScopedActivity("group:updated", `updated group "${updated.title}"`, actor, { groupId: updated.id });
+        emitScopedActivity(store, "group:updated", `updated group "${updated.title}"`, actor, { groupId: updated.id });
         return {
           content: [{ type: "text", text: JSON.stringify(updated, null, 2) }]
         };
@@ -74329,11 +78240,13 @@ ${fallbackNote}${htmlSection}` }]
     {
       groupId: external_exports.string().min(1),
       deleteMembers: external_exports.boolean().optional().default(false),
+      boardId: boardIdField,
       focusSession: external_exports.string().optional(),
       agentName: external_exports.string().optional()
     },
-    async ({ groupId, deleteMembers, focusSession, agentName }) => {
+    async ({ groupId, deleteMembers, boardId, focusSession, agentName }) => {
       try {
+        const { store, snapshotCache } = resolveCallBoard(boardId, { forMutation: true });
         const actor = resolveCallActor({ focusSession, agentName });
         const existing = store.getGroup(groupId, actor);
         if (!existing) {
@@ -74343,6 +78256,7 @@ ${fallbackNote}${htmlSection}` }]
         store.deleteGroup(groupId, { deleteMembers }, actor);
         for (const id of memberIds) snapshotCache.invalidateNode(id);
         emitScopedActivity(
+          store,
           "group:deleted",
           `${deleteMembers ? "deleted" : "ungrouped"} "${existing.title}"`,
           actor
@@ -74362,18 +78276,20 @@ ${fallbackNote}${htmlSection}` }]
       groupId: external_exports.string().min(1),
       includeVisuals: external_exports.boolean().optional().default(true),
       includePins: external_exports.boolean().optional().default(true),
+      boardId: boardIdField,
       focusSession: external_exports.string().optional(),
       agentName: external_exports.string().optional()
     },
-    async ({ groupId, includeVisuals, includePins, focusSession, agentName }) => {
+    async ({ groupId, includeVisuals, includePins, boardId, focusSession, agentName }) => {
       try {
+        const { store, snapshotCache } = resolveCallBoard(boardId);
         const actor = resolveCallActor({ focusSession, agentName });
         const group = store.getGroup(groupId, actor);
         if (!group) {
           return { isError: true, content: [{ type: "text", text: `Group not found: ${groupId}` }] };
         }
         const members = store.getNodesInGroup(groupId, actor);
-        emitScopedActivity("group:inspected", `inspected group "${group.title}"`, actor, { groupId: group.id });
+        emitScopedActivity(store, "group:inspected", `inspected group "${group.title}"`, actor, { groupId: group.id });
         const lines = [];
         lines.push(
           `Group: ${group.title} (id: ${group.id}, ${members.length} members, ${group.collapsed ? "collapsed" : "expanded"})`
@@ -74400,7 +78316,7 @@ ${fallbackNote}${htmlSection}` }]
             if (attached >= 4) break;
             if (member.type !== "image" && member.type !== "video" && member.type !== "web-preview") continue;
             try {
-              const visual = await renderVisualForNode(member, includePins, actor);
+              const visual = await renderVisualForNode(store, snapshotCache, member, includePins, actor);
               if (visual) {
                 content.push({
                   type: "text",
@@ -74434,6 +78350,7 @@ ${fallbackNote}${htmlSection}` }]
       filterFocusSession: external_exports.string().optional().describe("Filter history to a specific focus session ID or name"),
       entityId: external_exports.string().optional().describe("Filter history to changes affecting a specific node, group, or thread ID"),
       checkpointsOnly: external_exports.boolean().optional().default(false),
+      boardId: boardIdField,
       focusSession: external_exports.string().optional(),
       agentName: external_exports.string().optional()
     },
@@ -74445,10 +78362,12 @@ ${fallbackNote}${htmlSection}` }]
       filterFocusSession,
       entityId,
       checkpointsOnly,
+      boardId,
       focusSession,
       agentName
     }) => {
       try {
+        const { store } = resolveCallBoard(boardId);
         const actor = resolveCallActor({ focusSession, agentName });
         const result = store.listHistory(
           {
@@ -74475,11 +78394,13 @@ ${fallbackNote}${htmlSection}` }]
     "Inspect exact field-level and line-level diff documentation for a specific canvas version number (e.g. v12) to understand precisely what changed and deconflict concurrent edits.",
     {
       version: external_exports.number().int().min(1).describe("Version number to inspect"),
+      boardId: boardIdField,
       focusSession: external_exports.string().optional(),
       agentName: external_exports.string().optional()
     },
-    async ({ version: version2, focusSession, agentName }) => {
+    async ({ version: version2, boardId, focusSession, agentName }) => {
       try {
+        const { store } = resolveCallBoard(boardId);
         const actor = resolveCallActor({ focusSession, agentName });
         const detail = store.getVersion(version2, { includeSnapshot: false }, actor);
         if (!detail) {
@@ -74512,11 +78433,13 @@ ${fallbackNote}${htmlSection}` }]
     {
       fromVersion: external_exports.number().int().min(1),
       toVersion: external_exports.number().int().min(1),
+      boardId: boardIdField,
       focusSession: external_exports.string().optional(),
       agentName: external_exports.string().optional()
     },
-    async ({ fromVersion, toVersion, focusSession, agentName }) => {
+    async ({ fromVersion, toVersion, boardId, focusSession, agentName }) => {
       try {
+        const { store } = resolveCallBoard(boardId);
         const actor = resolveCallActor({ focusSession, agentName });
         const cmp = store.compareVersions(fromVersion, toVersion, actor);
         const md = [
@@ -74544,14 +78467,17 @@ ${fallbackNote}${htmlSection}` }]
     {
       label: external_exports.string().min(1).max(120).describe("Short checkpoint name, e.g. 'Before Hero refactor'"),
       note: external_exports.string().max(1e3).optional(),
+      boardId: boardIdField,
       focusSession: external_exports.string().optional(),
       agentName: external_exports.string().optional()
     },
-    async ({ label, note, focusSession, agentName }) => {
+    async ({ label, note, boardId, focusSession, agentName }) => {
       try {
+        const { store } = resolveCallBoard(boardId, { forMutation: true });
         const actor = resolveCallActor({ focusSession, agentName });
         const checkpoint = store.createCheckpoint({ label, note }, actor);
         emitScopedActivity(
+          store,
           "checkpoint:created",
           `saved checkpoint "${label}" (v${checkpoint.version})`,
           actor,
@@ -74575,11 +78501,13 @@ ${fallbackNote}${htmlSection}` }]
       entityId: external_exports.string().min(1).optional().describe("For surgical revert: optional specific entity ID"),
       restoreMode: external_exports.enum(["undo-change", "restore-snapshot"]).optional().default("undo-change").describe("'undo-change' inverts only the fields modified in that version; 'restore-snapshot' resets the entity to its exact state at that version"),
       includeFocus: external_exports.boolean().optional().default(false).describe("For full revert: also restore focus sessions"),
+      boardId: boardIdField,
       focusSession: external_exports.string().optional(),
       agentName: external_exports.string().optional()
     },
-    async ({ version: version2, mode, entityKind, entityId, restoreMode, includeFocus, focusSession, agentName }) => {
+    async ({ version: version2, mode, entityKind, entityId, restoreMode, includeFocus, boardId, focusSession, agentName }) => {
       try {
+        const { store, snapshotCache } = resolveCallBoard(boardId, { forMutation: true });
         const actor = resolveCallActor({ focusSession, agentName });
         const result = store.revertVersion(
           version2,
@@ -74590,6 +78518,7 @@ ${fallbackNote}${htmlSection}` }]
           snapshotCache.invalidateNode(id);
         }
         emitScopedActivity(
+          store,
           "version:reverted",
           `reverted v${version2} (${mode}) \u2192 v${result.version.version}`,
           actor,
@@ -74622,8 +78551,30 @@ ${fallbackNote}${htmlSection}` }]
 // server/app.ts
 function isLoopbackHost(hostHeader) {
   if (!hostHeader) return true;
-  const host = hostHeader.split(":")[0].toLowerCase();
+  const trimmed = hostHeader.trim().toLowerCase();
+  const host = trimmed.startsWith("[") ? trimmed.slice(0, trimmed.indexOf("]") + 1) : trimmed.split(":")[0];
   return host === "127.0.0.1" || host === "localhost" || host === "[::1]" || host === "::1";
+}
+function isAllowedBrowserOrigin(origin, options) {
+  if (!origin) return true;
+  const trimmed = origin.trim();
+  if (!trimmed) return false;
+  const portStr = String(options.actualPort);
+  const allowed = /* @__PURE__ */ new Set([
+    `http://127.0.0.1:${portStr}`,
+    `http://localhost:${portStr}`,
+    `http://[::1]:${portStr}`
+  ]);
+  if (portStr === "80") {
+    allowed.add("http://127.0.0.1");
+    allowed.add("http://localhost");
+    allowed.add("http://[::1]");
+  }
+  if (options.allowViteDev) {
+    allowed.add("http://localhost:5173");
+    allowed.add("http://127.0.0.1:5173");
+  }
+  return allowed.has(trimmed.toLowerCase());
 }
 function createCanvasApp(options) {
   const boardManager = options?.boardManager ?? new BoardManager({
@@ -74633,7 +78584,98 @@ function createCanvasApp(options) {
   const store = defaultBoard.store;
   const app = (0, import_express2.default)();
   const httpServer = http.createServer(app);
-  const bridgeToken = options?.orcaBridge ? crypto3.randomBytes(24).toString("hex") : null;
+  const bridgeToken = options?.orcaBridge ? crypto5.randomBytes(24).toString("hex") : null;
+  const capabilitySecret = options?.capabilitySecret?.trim() || createCapabilitySecret();
+  const issueScopedCapability = (claims) => issueCapabilityToken(capabilitySecret, claims);
+  const pendingBootstrapTickets = /* @__PURE__ */ new Map();
+  const BOOTSTRAP_TICKET_TTL_MS = 6e4;
+  const pruneExpiredBootstrapTickets = (now = Date.now()) => {
+    for (const [nonce, exp] of pendingBootstrapTickets) {
+      if (exp <= now) pendingBootstrapTickets.delete(nonce);
+    }
+  };
+  const issueBootstrapTicket = () => {
+    const now = Date.now();
+    pruneExpiredBootstrapTickets(now);
+    const nonce = crypto5.randomBytes(18).toString("base64url");
+    const exp = now + BOOTSTRAP_TICKET_TTL_MS;
+    pendingBootstrapTickets.set(nonce, exp);
+    const payload = `${nonce}.${exp}`;
+    const sig = crypto5.createHmac("sha256", capabilitySecret).update(`bootstrap:${payload}`).digest("base64url");
+    return `bt1.${payload}.${sig}`;
+  };
+  const consumeBootstrapTicket = (rawTicket) => {
+    if (!rawTicket || typeof rawTicket !== "string") return false;
+    const parts = rawTicket.trim().split(".");
+    if (parts.length !== 4 || parts[0] !== "bt1") return false;
+    const [, nonce, expStr, sig] = parts;
+    if (!nonce || !expStr || !sig) return false;
+    const exp = Number(expStr);
+    const now = Date.now();
+    if (!Number.isFinite(exp) || exp < now) {
+      pendingBootstrapTickets.delete(nonce);
+      return false;
+    }
+    const expectedSig = crypto5.createHmac("sha256", capabilitySecret).update(`bootstrap:${nonce}.${expStr}`).digest("base64url");
+    if (!constantTimeEquals(sig, expectedSig)) return false;
+    const storedExp = pendingBootstrapTickets.get(nonce);
+    if (storedExp === void 0 || storedExp < now) {
+      pendingBootstrapTickets.delete(nonce);
+      return false;
+    }
+    pendingBootstrapTickets.delete(nonce);
+    return true;
+  };
+  const getActualPort = () => {
+    const addr = httpServer.address();
+    if (addr && typeof addr === "object") {
+      return addr.port;
+    }
+    return Number(process.env.CANVAS_PORT || 4310);
+  };
+  const hasValidHumanSession2 = (req) => {
+    if (!bridgeToken) return false;
+    const headerTok = req.header("x-orca-bridge-token")?.trim();
+    if (headerTok && constantTimeEquals(headerTok, bridgeToken)) return true;
+    const queryTok = typeof req.query.token === "string" ? req.query.token.trim() : "";
+    if (queryTok && constantTimeEquals(queryTok, bridgeToken)) return true;
+    const cookieTok = parseCookieHeader(req.header("cookie"), ORCA_SESSION_COOKIE_NAME);
+    if (cookieTok && verifyOrcaSessionCookie(capabilitySecret, cookieTok, getActualPort())) return true;
+    return false;
+  };
+  const signInternalPreviewUrl = (targetUrl, boardId, nodeId) => {
+    try {
+      const parsed = new URL(targetUrl);
+      const h = parsed.hostname.toLowerCase();
+      const isLoopback = h === "127.0.0.1" || h === "localhost" || h === "::1" || h === "[::1]";
+      if (!isLoopback || !parsed.pathname.startsWith("/previews/")) return targetUrl;
+      if (parsed.searchParams.has("cap")) return targetUrl;
+      const previewCap = issueCapabilityToken(capabilitySecret, {
+        role: "agent",
+        boardId,
+        nodeId,
+        agentName: "snapshot-baker",
+        exp: Math.floor(Date.now() / 1e3) + 60
+      });
+      parsed.searchParams.set("cap", previewCap);
+      return parsed.toString();
+    } catch {
+      return targetUrl;
+    }
+  };
+  const managedBoards = /* @__PURE__ */ new Set();
+  const trackBoard = (managed) => {
+    if (!managed) return;
+    if (!managedBoards.has(managed)) {
+      managed.snapshotCache.setPreviewUrlSigner(
+        (url, node) => signInternalPreviewUrl(url, managed.id, node.id)
+      );
+      managedBoards.add(managed);
+    }
+  };
+  trackBoard(defaultBoard);
+  const allowViteDev = options?.serveStaticDist === false;
+  const checkAllowedOrigin = (origin) => isAllowedBrowserOrigin(origin, { actualPort: getActualPort(), allowViteDev });
   const getBaseUrl = () => {
     const addr = httpServer.address();
     if (addr && typeof addr === "object") {
@@ -74641,54 +78683,458 @@ function createCanvasApp(options) {
     }
     return `http://127.0.0.1:${process.env.CANVAS_PORT || 4310}`;
   };
-  const resolveRequestBoard = (req) => {
+  const extractExplicitBoardRef = (req) => {
     const qBoard = typeof req.query.board === "string" ? req.query.board.trim() : "";
     const hBoard = req.header("x-canvas-board")?.trim() || "";
-    const envBoard = process.env.DESIGN_CANVAS_BOARD?.trim() || "";
-    return boardManager.resolveBoard(qBoard || hBoard || envBoard || void 0);
+    return qBoard || hBoard || void 0;
   };
-  app.use((0, import_cors.default)());
+  const extractRawCap = (req) => {
+    const headerCap = req.header("x-canvas-capability")?.trim();
+    if (headerCap) return headerCap;
+    const authHeader = req.header("authorization")?.trim();
+    if (authHeader && /^bearer\s+/i.test(authHeader)) {
+      const bearer = authHeader.replace(/^bearer\s+/i, "").trim();
+      if (bearer) return bearer;
+    }
+    const queryCap = typeof req.query.cap === "string" ? req.query.cap.trim() : "";
+    return queryCap || void 0;
+  };
+  const extractOptionalScopedActor = (req) => {
+    const rawCap = extractRawCap(req);
+    if (rawCap) {
+      const claims = verifyCapabilityToken(capabilitySecret, rawCap);
+      if (!claims || claims.sessionCookie) {
+        return { invalidCapability: true };
+      }
+      return { actor: actorFromCapabilityClaims(claims), claims };
+    }
+    const focusHeader = req.header("x-canvas-focus")?.trim() || void 0;
+    const focusQuery = typeof req.query.focus === "string" ? req.query.focus.trim() || void 0 : void 0;
+    const boundFocusSession = focusHeader || focusQuery;
+    if (boundFocusSession) {
+      const agentHeader = req.header("x-canvas-agent")?.trim() || void 0;
+      const agentQuery = typeof req.query.agent === "string" ? req.query.agent.trim() || void 0 : void 0;
+      return {
+        actor: {
+          role: "agent",
+          agentName: agentHeader || agentQuery || "Design Agent",
+          boundFocusSession,
+          isHardBound: true
+        }
+      };
+    }
+    return {};
+  };
+  const resolveRequestBoardDetailed = (req, boundBoardId) => {
+    const explicitRef = extractExplicitBoardRef(req);
+    if (boundBoardId) {
+      const capBoard = boardManager.findBoard(boundBoardId);
+      if (!capBoard) {
+        return { board: null, errorStatus: 404, errorMessage: `Board not found: ${boundBoardId}` };
+      }
+      if (explicitRef) {
+        const expBoard = boardManager.findBoard(explicitRef);
+        if (!expBoard || expBoard.id !== capBoard.id) {
+          return {
+            board: null,
+            errorStatus: 403,
+            errorMessage: `Access denied: capability is bound to board "${capBoard.id}" and cannot access "${explicitRef}".`
+          };
+        }
+      }
+      trackBoard(capBoard);
+      return { board: capBoard };
+    }
+    if (explicitRef) {
+      const found = boardManager.findBoard(explicitRef);
+      if (!found) {
+        return { board: null, errorStatus: 404, errorMessage: `Board not found: ${explicitRef}` };
+      }
+      trackBoard(found);
+      return { board: found };
+    }
+    const envBoard = process.env.DESIGN_CANVAS_BOARD?.trim() || "";
+    if (envBoard) {
+      const envMatch = boardManager.findBoard(envBoard);
+      if (envMatch) {
+        trackBoard(envMatch);
+        return { board: envMatch };
+      }
+      return { board: null, errorStatus: 404, errorMessage: `Board not found: ${envBoard}` };
+    }
+    const resolved = boardManager.resolveBoard();
+    trackBoard(resolved);
+    return { board: resolved };
+  };
+  let closing = false;
+  app.use((req, res, next) => {
+    if (closing && (req.path.startsWith("/api") || req.path.startsWith("/mcp") || req.path.startsWith("/previews") || req.path.startsWith("/assets"))) {
+      res.status(503).json({ error: "Server is shutting down" });
+      return;
+    }
+    next();
+  });
+  app.use((req, res, next) => {
+    if (!isLoopbackHost(req.header("host"))) {
+      res.status(403).json({ error: "Forbidden host" });
+      return;
+    }
+    const origin = req.header("origin");
+    if (origin && !checkAllowedOrigin(origin)) {
+      res.status(403).json({ error: "Forbidden cross-origin request" });
+      return;
+    }
+    next();
+  });
+  app.use(
+    (0, import_cors.default)({
+      origin: (origin, callback) => {
+        if (!origin || checkAllowedOrigin(origin)) {
+          callback(null, true);
+        } else {
+          callback(null, false);
+        }
+      }
+    })
+  );
   app.use(import_express2.default.json({ limit: "10mb" }));
-  app.get("/assets/:filename", (req, res) => {
-    const safeFile = path8.basename(req.params.filename);
-    const primary = resolveRequestBoard(req);
-    const primaryPath = path8.join(primary.store.assetsDir, safeFile);
-    if (fs10.existsSync(primaryPath)) {
-      res.sendFile(primaryPath);
+  const SAFE_MEDIA_ASSET_EXTS = /* @__PURE__ */ new Set([
+    ".png",
+    ".jpg",
+    ".jpeg",
+    ".webp",
+    ".gif",
+    ".avif",
+    ".mp4",
+    ".webm",
+    ".mov",
+    ".m4v",
+    ".ogv",
+    ".avi"
+  ]);
+  const ASSET_EXT_MIME_TYPES = {
+    ".png": "image/png",
+    ".jpg": "image/jpeg",
+    ".jpeg": "image/jpeg",
+    ".webp": "image/webp",
+    ".gif": "image/gif",
+    ".avif": "image/avif",
+    ".svg": "image/svg+xml",
+    ".mp4": "video/mp4",
+    ".webm": "video/webm",
+    ".mov": "video/quicktime",
+    ".m4v": "video/mp4",
+    ".ogv": "video/ogg",
+    ".avi": "video/x-msvideo"
+  };
+  const staticDistDirResolved = options?.serveStaticDist !== false ? path10.resolve(options?.staticDistDir ?? path10.join(process.cwd(), "dist")) : null;
+  const isExistingStaticDistAsset = (safeFile) => {
+    if (!staticDistDirResolved) return false;
+    const distAssetsDir = path10.join(staticDistDirResolved, "assets");
+    const candidate = path10.join(distAssetsDir, safeFile);
+    try {
+      if (!fs9.existsSync(candidate)) return false;
+      const realDistAssets = fs9.realpathSync(distAssetsDir);
+      const realCandidate = fs9.realpathSync(candidate);
+      const rel = path10.relative(realDistAssets, realCandidate);
+      if (!rel || rel.startsWith("..") || path10.isAbsolute(rel)) return false;
+      return fs9.statSync(realCandidate).isFile();
+    } catch {
+      return false;
+    }
+  };
+  const isAssetReadableByActor = (targetStore, safeFile, actor) => {
+    if (!actor || actor.role === "human") return "allowed";
+    if (actor.boundNodeId) {
+      const boundNode = targetStore.getNode(actor.boundNodeId);
+      if (!boundNode) return "forbidden";
+      if (boundNode.type === "web-preview" && boundNode.source.kind === "html") {
+        const needle = `/assets/${safeFile}`;
+        const encodedNeedle = `/assets/${encodeURIComponent(safeFile)}`;
+        return boundNode.source.html.includes(needle) || Boolean(boundNode.source.css?.includes(needle)) || boundNode.source.html.includes(encodedNeedle) || Boolean(boundNode.source.css?.includes(encodedNeedle)) ? "allowed" : "forbidden";
+      }
+      return "forbidden";
+    }
+    let scopedDoc;
+    try {
+      scopedDoc = targetStore.getScopedCanvas(actor);
+    } catch {
+      return "forbidden";
+    }
+    const isIsolated = scopedDoc.focusSessions.length === 1 && scopedDoc.focusSessions[0]?.restrictionMode === "isolated";
+    if (!isIsolated) return "allowed";
+    const nodeOwnsFile = (n) => {
+      if (n.type === "image") {
+        return path10.basename(n.assetUrl) === safeFile;
+      }
+      if (n.type === "video") {
+        return path10.basename(n.assetUrl) === safeFile || Boolean(n.posterUrl && path10.basename(n.posterUrl) === safeFile);
+      }
+      if (n.type === "web-preview" && n.source.kind === "html") {
+        const needle = `/assets/${safeFile}`;
+        return n.source.html.includes(needle) || Boolean(n.source.css?.includes(needle));
+      }
+      return false;
+    };
+    if (scopedDoc.nodes.some(nodeOwnsFile)) {
+      return "allowed";
+    }
+    return "forbidden";
+  };
+  app.get("/assets/:filename", (req, res, next) => {
+    const safeFile = path10.basename(req.params.filename);
+    const { actor, claims, invalidCapability } = extractOptionalScopedActor(req);
+    if (invalidCapability) {
+      res.status(401).send("Invalid or expired capability token");
+      return;
+    }
+    const hasHumanSession = hasValidHumanSession2(req);
+    if (bridgeToken && !claims && !hasHumanSession) {
+      if (isExistingStaticDistAsset(safeFile)) {
+        next();
+        return;
+      }
+      res.status(401).send("Authentication required");
+      return;
+    }
+    const streamVerifiedFd = (opened) => {
+      let fdOwnedByStream = false;
+      const closeFdSafely = () => {
+        if (fdOwnedByStream) return;
+        try {
+          fs9.closeSync(opened.fd);
+        } catch {
+        }
+      };
+      try {
+        const ext = path10.extname(opened.diskPath).toLowerCase();
+        const contentType3 = ASSET_EXT_MIME_TYPES[ext] || "application/octet-stream";
+        const totalSize = opened.stat.size;
+        const etag = `W/"${totalSize.toString(16)}-${Math.floor(opened.stat.mtimeMs).toString(16)}"`;
+        res.setHeader("Content-Type", contentType3);
+        res.setHeader("Accept-Ranges", "bytes");
+        res.setHeader("ETag", etag);
+        res.setHeader("X-Content-Type-Options", "nosniff");
+        if (ext === ".svg") {
+          res.setHeader("Content-Security-Policy", "default-src 'none'; sandbox");
+        } else if (!SAFE_MEDIA_ASSET_EXTS.has(ext)) {
+          res.setHeader("Content-Security-Policy", "default-src 'none'; sandbox");
+          const safeDispositionName = path10.basename(opened.diskPath).replace(/["\r\n\\]/g, "_");
+          res.setHeader("Content-Disposition", `attachment; filename="${safeDispositionName}"`);
+        }
+        const rangeHeader = req.header("range")?.trim();
+        let start = 0;
+        let end = totalSize > 0 ? totalSize - 1 : -1;
+        let statusCode = 200;
+        if (rangeHeader) {
+          if (totalSize === 0) {
+            closeFdSafely();
+            res.setHeader("Content-Range", "bytes */0");
+            res.status(416).end();
+            return;
+          }
+          const match = /^bytes=(\d*)-(\d*)$/i.exec(rangeHeader);
+          if (!match || !match[1] && !match[2]) {
+            closeFdSafely();
+            res.setHeader("Content-Range", `bytes */${totalSize}`);
+            res.status(416).end();
+            return;
+          }
+          if (!match[1] && match[2]) {
+            const suffixLength = Number(match[2]);
+            if (!Number.isInteger(suffixLength) || suffixLength <= 0) {
+              closeFdSafely();
+              res.setHeader("Content-Range", `bytes */${totalSize}`);
+              res.status(416).end();
+              return;
+            }
+            start = Math.max(0, totalSize - suffixLength);
+            end = totalSize - 1;
+          } else {
+            start = Number(match[1]);
+            end = match[2] ? Math.min(totalSize - 1, Number(match[2])) : totalSize - 1;
+            if (!Number.isInteger(start) || !Number.isInteger(end) || start < 0 || start >= totalSize || end < start) {
+              closeFdSafely();
+              res.setHeader("Content-Range", `bytes */${totalSize}`);
+              res.status(416).end();
+              return;
+            }
+          }
+          statusCode = 206;
+          res.setHeader("Content-Range", `bytes ${start}-${end}/${totalSize}`);
+          res.setHeader("Content-Length", String(end - start + 1));
+        } else {
+          res.setHeader("Content-Length", String(totalSize));
+        }
+        if (req.method === "HEAD" || totalSize === 0) {
+          closeFdSafely();
+          res.status(statusCode).end();
+          return;
+        }
+        res.status(statusCode);
+        const stream = fs9.createReadStream("", {
+          fd: opened.fd,
+          start,
+          end,
+          autoClose: true
+        });
+        fdOwnedByStream = true;
+        stream.on("error", () => {
+          stream.destroy();
+          if (!res.headersSent) {
+            res.status(500).end();
+          } else {
+            res.end();
+          }
+        });
+        res.on("close", () => {
+          if (!stream.destroyed) {
+            stream.destroy();
+          }
+        });
+        stream.pipe(res);
+      } catch (err) {
+        closeFdSafely();
+        throw err;
+      }
+    };
+    const tryServeFromStore = (targetStore) => {
+      if (actor && isAssetReadableByActor(targetStore, safeFile, actor) === "forbidden") {
+        return "forbidden";
+      }
+      try {
+        const opened = targetStore.openContainedAssetFd(safeFile);
+        streamVerifiedFd(opened);
+        return "served";
+      } catch (err) {
+        const statusCode = err && typeof err === "object" && "statusCode" in err ? Number(err.statusCode) : 0;
+        if (statusCode === 404) return "missing";
+        return "forbidden";
+      }
+    };
+    const explicitBoardRef = extractExplicitBoardRef(req);
+    const isScopedRequest = Boolean(actor?.boundBoardId || actor?.isHardBound || actor?.boundNodeId);
+    const resolved = resolveRequestBoardDetailed(req, actor?.boundBoardId);
+    if (explicitBoardRef || isScopedRequest) {
+      if (!resolved.board) {
+        res.status(resolved.errorStatus).send(resolved.errorMessage);
+        return;
+      }
+      const outcome = tryServeFromStore(resolved.board.store);
+      if (outcome === "served") return;
+      if (outcome === "forbidden") {
+        res.status(403).send("Forbidden asset access");
+        return;
+      }
+      res.status(404).send("Asset not found");
+      return;
+    }
+    if (resolved.board) {
+      const outcome = tryServeFromStore(resolved.board.store);
+      if (outcome === "served") return;
+      if (outcome === "forbidden") {
+        res.status(403).send("Forbidden asset path");
+        return;
+      }
+    } else if (process.env.DESIGN_CANVAS_BOARD?.trim()) {
+      next();
       return;
     }
     for (const summary of boardManager.listBoards()) {
-      if (summary.id === primary.id) continue;
-      const candidate = boardManager.getOrLoadBoard(summary.id);
-      const candidatePath = path8.join(candidate.store.assetsDir, safeFile);
-      if (fs10.existsSync(candidatePath)) {
-        res.sendFile(candidatePath);
+      if (resolved.board && summary.id === resolved.board.id) continue;
+      const candidate = boardManager.findBoard(summary.id);
+      if (!candidate) continue;
+      trackBoard(candidate);
+      const outcome = tryServeFromStore(candidate.store);
+      if (outcome === "served") return;
+      if (outcome === "forbidden") {
+        res.status(403).send("Forbidden asset path");
         return;
       }
     }
-    res.status(404).send("Asset not found");
+    next();
   });
   app.get("/previews/:id", (req, res) => {
-    const managed = resolveRequestBoard(req);
-    const node = managed.store.getNode(req.params.id);
+    res.setHeader("Referrer-Policy", "no-referrer");
+    const { actor, claims, invalidCapability } = extractOptionalScopedActor(req);
+    if (invalidCapability) {
+      res.status(401).send("Invalid or expired capability token");
+      return;
+    }
+    const hasHumanSession = hasValidHumanSession2(req);
+    if (bridgeToken && !claims && !hasHumanSession) {
+      res.status(401).send("Authentication required");
+      return;
+    }
+    if (actor?.boundNodeId && actor.boundNodeId !== req.params.id) {
+      res.status(403).send("Access denied: capability is restricted to another preview node.");
+      return;
+    }
+    const resolved = resolveRequestBoardDetailed(req, actor?.boundBoardId);
+    if (!resolved.board) {
+      res.status(resolved.errorStatus).send(resolved.errorMessage);
+      return;
+    }
+    let node;
+    try {
+      node = resolved.board.store.getNode(req.params.id, actor);
+    } catch (err) {
+      if (err instanceof SandboxError) {
+        res.status(err.statusCode).send(err.message);
+        return;
+      }
+      res.status(403).send("Access denied");
+      return;
+    }
     if (!node || node.type !== "web-preview" || node.source.kind !== "html") {
       res.status(404).send("Preview not found");
       return;
     }
-    const html = managed.store.renderPreviewHtmlDocument(node);
+    if (req.query.rev !== void 0 && String(req.query.rev).trim() !== "") {
+      const requestedRev = Number(req.query.rev);
+      if (!Number.isFinite(requestedRev) || requestedRev !== node.revision) {
+        res.setHeader("Cache-Control", "no-store");
+        res.status(409).send(`Preview revision mismatch: requested rev ${String(req.query.rev)}, current rev ${node.revision}`);
+        return;
+      }
+    }
+    let html = resolved.board.store.renderPreviewHtmlDocument(node);
+    if (bridgeToken || claims) {
+      const assetCap = issueCapabilityToken(capabilitySecret, {
+        role: "agent",
+        boardId: resolved.board.id,
+        nodeId: node.id,
+        agentName: "snapshot-baker",
+        exp: Math.floor(Date.now() / 1e3) + 60
+      });
+      html = html.replace(
+        /(["'(])\/assets\/([a-zA-Z0-9._%-]+)(\?[^"')]*)?(["')])/g,
+        (_full, open, fileName, existingQuery, close2) => {
+          const qs = new URLSearchParams(existingQuery ? existingQuery.slice(1) : "");
+          qs.set("board", resolved.board.id);
+          qs.set("cap", assetCap);
+          return `${open}/assets/${fileName}?${qs.toString()}${close2}`;
+        }
+      );
+    }
     res.setHeader("Content-Type", "text/html; charset=utf-8");
     res.setHeader("Cache-Control", "no-store");
+    res.setHeader("X-Content-Type-Options", "nosniff");
+    res.setHeader(
+      "Content-Security-Policy",
+      "sandbox allow-scripts; frame-ancestors 'self' http://127.0.0.1:* http://localhost:*"
+    );
     res.send(html);
   });
   if (options?.orcaBridge && bridgeToken) {
     const bridge = options.orcaBridge;
     const requireOrcaAuth = (req, res, next) => {
+      res.setHeader("Referrer-Policy", "no-referrer");
       if (!isLoopbackHost(req.header("host"))) {
         res.status(403).json({ error: "Forbidden host" });
         return;
       }
-      const token = req.header("x-orca-bridge-token") || (typeof req.query.token === "string" ? req.query.token : "");
-      if (token !== bridgeToken) {
+      if (!hasValidHumanSession2(req)) {
         res.status(401).json({ error: "Invalid Orca bridge token" });
         return;
       }
@@ -74728,6 +79174,8 @@ function createCanvasApp(options) {
           threadId: typeof req.body?.threadId === "string" ? req.body.threadId : void 0,
           focusSessionRef: typeof req.body?.focusSessionRef === "string" ? req.body.focusSessionRef : void 0,
           text: typeof req.body?.text === "string" ? req.body.text : void 0,
+          allOpenPins: typeof req.body?.allOpenPins === "boolean" ? req.body.allOpenPins : void 0,
+          rawText: typeof req.body?.rawText === "boolean" ? req.body.rawText : void 0,
           enter: typeof req.body?.enter === "boolean" ? req.body.enter : true
         });
         res.json(result);
@@ -74779,7 +79227,12 @@ function createCanvasApp(options) {
     });
     app.post("/api/orca/selection", requireOrcaAuth, (req, res) => {
       try {
-        const managed = resolveRequestBoard(req);
+        const resolved = resolveRequestBoardDetailed(req);
+        if (!resolved.board) {
+          res.status(resolved.errorStatus).json({ error: resolved.errorMessage });
+          return;
+        }
+        const managed = resolved.board;
         const body = req.body ?? {};
         const selection = {
           boardId: typeof body.boardId === "string" && body.boardId.trim() ? body.boardId : managed.id,
@@ -74813,17 +79266,78 @@ function createCanvasApp(options) {
       }
     });
   }
-  app.use("/api", createApiRouter(boardManager, { getBaseUrl }));
+  app.use(
+    "/api",
+    createApiRouter(boardManager, {
+      getBaseUrl,
+      getActualPort,
+      bridgeToken,
+      capabilitySecret,
+      onBoardAccessed: trackBoard
+    })
+  );
   const handleMcpPost = async (req, res) => {
+    const rawCap = extractRawCap(req);
+    let verifiedClaims = null;
+    if (rawCap) {
+      verifiedClaims = verifyCapabilityToken(capabilitySecret, rawCap);
+      if (!verifiedClaims || verifiedClaims.nodeId || verifiedClaims.sessionCookie) {
+        res.status(401).json({
+          jsonrpc: "2.0",
+          error: {
+            code: -32001,
+            message: "Invalid or expired capability token"
+          },
+          id: req.body?.id ?? null
+        });
+        return;
+      }
+    }
     const paramFocus = typeof req.params?.sessionRef === "string" ? req.params.sessionRef : void 0;
     const queryFocus = typeof req.query.focus === "string" ? req.query.focus : void 0;
     const headerFocus = req.header("x-canvas-focus") ?? void 0;
-    const boundFocusSession = (paramFocus || queryFocus || headerFocus)?.trim() || void 0;
+    const boundFocusSession = verifiedClaims ? verifiedClaims.focusSessionId : (paramFocus || queryFocus || headerFocus)?.trim() || void 0;
     const queryAgent = typeof req.query.agent === "string" ? req.query.agent : void 0;
     const headerAgent = req.header("x-canvas-agent") ?? void 0;
-    const agentName = (queryAgent || headerAgent)?.trim() || void 0;
-    const managed = resolveRequestBoard(req);
-    const actor = {
+    const agentName = verifiedClaims ? verifiedClaims.agentName || (verifiedClaims.role === "human" ? "You" : "Design Agent") : (queryAgent || headerAgent)?.trim() || void 0;
+    const explicitBoardRef = extractExplicitBoardRef(req);
+    const envBoard = process.env.DESIGN_CANVAS_BOARD?.trim() || "";
+    const isOrcaLegacyUnsigned = Boolean(bridgeToken && !verifiedClaims);
+    const boundBoardId = verifiedClaims?.boardId;
+    const isBoardHardBound = Boolean(
+      boundBoardId || explicitBoardRef || envBoard || isOrcaLegacyUnsigned
+    );
+    let resolved;
+    if (isOrcaLegacyUnsigned) {
+      if (envBoard) {
+        const envMatch = boardManager.findBoard(envBoard);
+        if (!envMatch) {
+          resolved = { board: null, errorStatus: 404, errorMessage: `Board not found: ${envBoard}` };
+        } else {
+          trackBoard(envMatch);
+          resolved = { board: envMatch };
+        }
+      } else {
+        const active = boardManager.resolveBoard();
+        trackBoard(active);
+        resolved = { board: active };
+      }
+    } else {
+      resolved = resolveRequestBoardDetailed(req, boundBoardId);
+    }
+    if (!resolved.board) {
+      res.status(resolved.errorStatus).json({
+        jsonrpc: "2.0",
+        error: {
+          code: resolved.errorStatus === 403 ? -32003 : -32004,
+          message: resolved.errorMessage
+        },
+        id: req.body?.id ?? null
+      });
+      return;
+    }
+    const managed = resolved.board;
+    const actor = verifiedClaims ? actorFromCapabilityClaims(verifiedClaims) : {
       role: "agent",
       agentName,
       boundFocusSession,
@@ -74833,7 +79347,15 @@ function createCanvasApp(options) {
       getBaseUrl,
       snapshotCache: managed.snapshotCache,
       actor,
-      boardManager
+      boardManager,
+      isBoardHardBound,
+      issuePreviewCapability: (targetBoardId, nodeId) => issueScopedCapability({
+        role: "agent",
+        boardId: targetBoardId,
+        nodeId,
+        agentName: "snapshot-baker",
+        exp: Math.floor(Date.now() / 1e3) + 60
+      })
     });
     const transport = new StreamableHTTPServerTransport({
       sessionIdGenerator: void 0
@@ -74877,12 +79399,12 @@ function createCanvasApp(options) {
     });
   });
   if (options?.serveStaticDist !== false) {
-    const distDir = path8.resolve(options?.staticDistDir ?? path8.join(process.cwd(), "dist"));
-    const indexPath = path8.join(distDir, "index.html");
-    if (fs10.existsSync(indexPath)) {
-      const renderIndexHtml = () => {
-        const raw = fs10.readFileSync(indexPath, "utf-8");
-        if (!bridgeToken) return raw;
+    const distDir = path10.resolve(options?.staticDistDir ?? path10.join(process.cwd(), "dist"));
+    const indexPath = path10.join(distDir, "index.html");
+    if (fs9.existsSync(indexPath)) {
+      const renderIndexHtml = (injectOrcaBridgeMeta) => {
+        const raw = fs9.readFileSync(indexPath, "utf-8");
+        if (!bridgeToken || !injectOrcaBridgeMeta) return raw;
         const metaTags = [
           `<meta name="orca-bridge-token" content="${bridgeToken}" />`,
           `<meta name="orca-canvas-mode" content="orca-browser" />`
@@ -74890,36 +79412,104 @@ function createCanvasApp(options) {
         return raw.replace("</head>", `    ${metaTags}
   </head>`);
       };
-      app.get("/", (_req, res) => {
+      const setAppShellSecurityHeaders = (res) => {
         res.setHeader("Content-Type", "text/html; charset=utf-8");
         res.setHeader("Cache-Control", "no-store");
-        res.send(renderIndexHtml());
-      });
+        res.setHeader("X-Frame-Options", "DENY");
+        res.setHeader("Content-Security-Policy", "frame-ancestors 'none'");
+        res.setHeader("Referrer-Policy", "no-referrer");
+      };
+      const serveAppShell = (req, res) => {
+        setAppShellSecurityHeaders(res);
+        let authorizedForBridge = false;
+        if (bridgeToken) {
+          const rawTicket = typeof req.query.bootstrap === "string" ? req.query.bootstrap : void 0;
+          if (rawTicket && consumeBootstrapTicket(rawTicket)) {
+            const sessionCookieToken = issueOrcaSessionCookie(capabilitySecret, getActualPort());
+            res.setHeader(
+              "Set-Cookie",
+              `${ORCA_SESSION_COOKIE_NAME}=${encodeURIComponent(sessionCookieToken)}; HttpOnly; SameSite=Strict; Path=/`
+            );
+            authorizedForBridge = true;
+          } else {
+            const cookieTok = parseCookieHeader(req.header("cookie"), ORCA_SESSION_COOKIE_NAME);
+            if (cookieTok && verifyOrcaSessionCookie(capabilitySecret, cookieTok, getActualPort())) {
+              authorizedForBridge = true;
+            }
+          }
+        }
+        res.send(renderIndexHtml(authorizedForBridge));
+      };
+      app.get("/", serveAppShell);
       app.use(import_express2.default.static(distDir, { index: false }));
+      app.use("/assets", (_req, res) => {
+        res.status(404).send("Asset not found");
+      });
       app.get("/{*splat}", (req, res, next) => {
         if (req.path.startsWith("/api") || req.path.startsWith("/assets") || req.path.startsWith("/previews") || req.path.startsWith("/mcp")) {
           next();
           return;
         }
-        res.setHeader("Content-Type", "text/html; charset=utf-8");
-        res.setHeader("Cache-Control", "no-store");
-        res.send(renderIndexHtml());
+        serveAppShell(req, res);
       });
     }
+  } else {
+    app.use("/assets", (_req, res) => {
+      res.status(404).send("Asset not found");
+    });
   }
   const wsHub = attachWebSocketHub(httpServer, boardManager, {
     getInitialTheme: options?.orcaBridge ? () => options.orcaBridge.getTheme() : void 0,
-    getInitialContext: options?.orcaBridge ? () => options.orcaBridge.getContext() : void 0
+    getInitialContext: options?.orcaBridge ? () => options.orcaBridge.getContext() : void 0,
+    bridgeToken,
+    capabilitySecret,
+    isAllowedOrigin: checkAllowedOrigin,
+    onBoardAccessed: trackBoard
   });
+  let closePromise = null;
   const close = async () => {
-    await wsHub.close();
-    await new Promise((resolve) => {
-      if (!httpServer.listening) {
-        resolve();
-        return;
+    if (closePromise) return closePromise;
+    closing = true;
+    closePromise = (async () => {
+      cancelAllScreenshots();
+      await boardManager.drainAllCaches(2e3);
+      const extraDrains = [];
+      for (const managed of managedBoards) {
+        try {
+          managed.snapshotCache.dispose();
+        } catch {
+        }
+        try {
+          managed.store.dispose();
+        } catch {
+        }
+        try {
+          extraDrains.push(managed.snapshotCache.drain(2e3));
+        } catch {
+        }
       }
-      httpServer.close(() => resolve());
-    });
+      if (extraDrains.length > 0) {
+        await Promise.allSettled(extraDrains);
+      }
+      await wsHub.close();
+      await new Promise((resolve) => {
+        if (!httpServer.listening) {
+          resolve();
+          return;
+        }
+        httpServer.closeIdleConnections?.();
+        const closeTimer = setTimeout(() => {
+          httpServer.closeAllConnections?.();
+          resolve();
+        }, 2e3);
+        closeTimer.unref?.();
+        httpServer.close(() => {
+          clearTimeout(closeTimer);
+          resolve();
+        });
+      });
+    })();
+    return closePromise;
   };
   return {
     app,
@@ -74929,6 +79519,9 @@ function createCanvasApp(options) {
     store,
     boardManager,
     bridgeToken,
+    capabilitySecret,
+    issueBootstrapTicket,
+    issueScopedCapability,
     broadcastTheme: wsHub.broadcastTheme,
     broadcastContext: wsHub.broadcastContext,
     broadcastNavigate: wsHub.broadcastNavigate,
@@ -74940,8 +79533,8 @@ function createCanvasApp(options) {
 
 // plugin/orca-browser.ts
 import { execFile as execFile3 } from "node:child_process";
-import { promisify as promisify3 } from "node:util";
-var execFileAsync3 = promisify3(execFile3);
+import { promisify as promisify2 } from "node:util";
+var execFileAsync2 = promisify2(execFile3);
 function resolveOrcaExecutable() {
   const fromEnv = process.env.ORCA_CLI_COMMAND?.trim();
   if (fromEnv) return fromEnv;
@@ -74951,7 +79544,7 @@ function resolveOrcaExecutable() {
 async function runOrcaCliJson(args, timeoutMs = 4500) {
   const bin = resolveOrcaExecutable();
   try {
-    const { stdout } = await execFileAsync3(bin, [...args, "--json"], {
+    const { stdout } = await execFileAsync2(bin, [...args, "--json"], {
       timeout: timeoutMs,
       maxBuffer: 2 * 1024 * 1024
     });
@@ -74996,6 +79589,28 @@ async function probeBrowserUseAvailability(workspacePath) {
     reason: res.error?.message || "Orca Embedded Browser CLI unavailable."
   };
 }
+function matchesOrcaCanvasTabUrl(tabUrl, targetUrl, boardId) {
+  if (!tabUrl) return false;
+  try {
+    const parsedTab = new URL(tabUrl);
+    const parsedTarget = new URL(targetUrl);
+    if (parsedTab.origin !== parsedTarget.origin) return false;
+    const normPath = (p) => p.length > 1 && p.endsWith("/") ? p.slice(0, -1) : p;
+    if (normPath(parsedTab.pathname) !== normPath(parsedTarget.pathname)) return false;
+    const tabBoard = parsedTab.searchParams.get("board")?.trim() || "";
+    const targetBoard = (parsedTarget.searchParams.get("board")?.trim() || boardId).trim();
+    return Boolean(tabBoard) && tabBoard === targetBoard;
+  } catch {
+    return false;
+  }
+}
+function urlHasBootstrapTicket(url) {
+  try {
+    return Boolean(new URL(url).searchParams.get("bootstrap")?.trim());
+  } catch {
+    return false;
+  }
+}
 async function openOrFocusOrcaBrowserTab(params) {
   const selector = buildWorktreeSelector(params.workspacePath);
   const listRes = await runOrcaCliJson(["tab", "list", "--worktree", selector], 4e3);
@@ -75018,16 +79633,8 @@ async function openOrFocusOrcaBrowserTab(params) {
     }
   }
   const tabs = listRes.result?.tabs ?? [];
-  const matchingTab = tabs.find((tab) => {
-    if (!tab.url || !tab.url.startsWith(params.originPrefix)) return false;
-    try {
-      const parsed = new URL(tab.url);
-      const tabBoard = parsed.searchParams.get("board");
-      return !tabBoard || tabBoard === params.boardId;
-    } catch {
-      return true;
-    }
-  });
+  const matchingTab = tabs.find((tab) => matchesOrcaCanvasTabUrl(tab.url, params.url, params.boardId));
+  const requiresBootstrapNavigation = urlHasBootstrapTicket(params.url);
   if (matchingTab?.browserPageId) {
     const switchRes = await runOrcaCliJson([
       "tab",
@@ -75039,12 +79646,39 @@ async function openOrFocusOrcaBrowserTab(params) {
       "--focus"
     ]);
     if (switchRes.ok) {
-      return {
-        ok: true,
-        reused: true,
-        pageId: matchingTab.browserPageId,
-        url: params.url
-      };
+      if (!requiresBootstrapNavigation) {
+        return {
+          ok: true,
+          reused: true,
+          pageId: matchingTab.browserPageId,
+          url: params.url
+        };
+      }
+      const gotoRes = await runOrcaCliJson([
+        "goto",
+        "--url",
+        params.url,
+        "--page",
+        matchingTab.browserPageId,
+        "--worktree",
+        selector
+      ]);
+      if (gotoRes.ok) {
+        return {
+          ok: true,
+          reused: true,
+          pageId: matchingTab.browserPageId,
+          url: params.url
+        };
+      }
+      if (gotoRes.error?.code === "browser_use_disabled") {
+        return {
+          ok: false,
+          url: params.url,
+          reason: "browser_use_disabled",
+          message: gotoRes.error.message || "Agent Browser Use is turned off in Settings \u2192 Browser."
+        };
+      }
     }
   }
   const createRes = await runOrcaCliJson([
@@ -75083,24 +79717,52 @@ var DEFAULT_SETTINGS = {
   injectAgentEnv: true,
   themeMode: "orca"
 };
+var MANIFEST_MCP_PORT = 4310;
 var MAX_POST_SYNC_BYTES = 18e4;
+var MAX_SRCDOC_RESPONSE_BYTES = 700 * 1024;
+var MAX_SRCDOC_IPC_BYTES = 75e4;
 var DEFAULT_ASSET_CHUNK_BYTES = 45e4;
 var UPLOAD_TTL_MS = 5 * 60 * 1e3;
+var MAX_CONCURRENT_UPLOADS = 8;
+var MAX_IMAGE_UPLOAD_BYTES = 50 * 1024 * 1024;
+var MAX_VIDEO_UPLOAD_BYTES = 250 * 1024 * 1024;
+var MAX_UPLOAD_CHUNK_BYTES = 2 * 1024 * 1024;
+var MAX_UPLOAD_CHUNKS = 1024;
+var TRANSFER_CACHE_TTL_MS = 3e4;
+var MAX_TRANSFER_CACHE_ENTRIES = 8;
+var PENDING_LAUNCH_TTL_MS = 15e3;
+var MAX_NOTIFICATION_KEYS = 200;
+var SHUTDOWN_DRAIN_TIMEOUT_MS = 2e3;
+var READ_ONLY_CANVAS_RPC_ACTIONS = /* @__PURE__ */ new Set([
+  "getCanvas",
+  "fetchFocusSessions",
+  "fetchHistory",
+  "fetchVersionDetail",
+  "compareVersions",
+  "fetchExportContext",
+  "listBoards"
+]);
+var NON_BOARD_MUTATION_RPC_ACTIONS = /* @__PURE__ */ new Set([
+  ...READ_ONLY_CANVAS_RPC_ACTIONS,
+  "createBoard",
+  "activateBoard",
+  "deleteBoard"
+]);
 var activeShutdown = null;
 function resolveStaticWebDir() {
   try {
-    const dir = path9.dirname(fileURLToPath2(import.meta.url));
+    const dir = path11.dirname(fileURLToPath2(import.meta.url));
     const candidates = [
-      path9.resolve(dir, "../web"),
-      path9.resolve(dir, "../../dist"),
-      path9.resolve(process.cwd(), "dist")
+      path11.resolve(dir, "../web"),
+      path11.resolve(dir, "../../dist"),
+      path11.resolve(process.cwd(), "dist")
     ];
     for (const c of candidates) {
-      if (fs11.existsSync(path9.join(c, "index.html"))) return c;
+      if (fs10.existsSync(path11.join(c, "index.html"))) return c;
     }
     return candidates[0];
   } catch {
-    return path9.resolve(process.cwd(), "dist");
+    return path11.resolve(process.cwd(), "dist");
   }
 }
 async function listenWithFallback(httpServer, preferredPort, maxAttempts = 6) {
@@ -75130,40 +79792,110 @@ async function listenWithFallback(httpServer, preferredPort, maxAttempts = 6) {
   }
   throw new Error(`Unable to bind local Design Canvas port starting at ${preferredPort}`);
 }
+var READ_ONLY_ACTIVITY_ACTIONS = /* @__PURE__ */ new Set([
+  "canvas:read",
+  "focus:read",
+  "node:inspected",
+  "group:inspected"
+]);
+var NOTIFICATION_COOLDOWN_MS = 2500;
+function slugifyAgentTag(raw) {
+  return raw.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 24);
+}
 function buildAgentLaunchPrompt(params) {
   const parts = [
-    `Use the \`design-canvas\` MCP server (board "${params.boardName}", id \`${params.boardId}\`).`
+    `Use the \`design-canvas\` MCP server for board "${params.boardName}" (boardId: \`${params.boardId}\`).`
   ];
+  const requiredArgs = [`boardId: "${params.boardId}"`];
   if (params.focusSessionName) {
+    requiredArgs.push(`focusSession: "${params.focusSessionName}"`);
+  }
+  if (params.agentName?.trim()) {
+    requiredArgs.push(`agentName: "${params.agentName.trim()}"`);
+  }
+  parts.push(
+    `IMPORTANT: Pass \`{ ${requiredArgs.join(", ")} }\` on EVERY \`design-canvas\` MCP tool call so your reads, edits, comments, and Version History attribution stay scoped to the right board and agent.`
+  );
+  if (params.focusSessionName) {
+    const policyBits = [];
+    if (params.restrictionMode && params.restrictionMode !== "unrestricted") {
+      policyBits.push(`sandbox: ${params.restrictionMode}`);
+    }
+    if (params.exclusiveWriteLock) {
+      policyBits.push("exclusive write-lock active");
+    }
+    const policyNote = policyBits.length > 0 ? ` (${policyBits.join(", ")})` : "";
     parts.push(
-      `Start by calling \`get_focus\` for focus session "${params.focusSessionName}" (and \`inspect_node\` on any visual nodes with comment pins).`
+      `Start by calling \`get_focus\` for focus session "${params.focusSessionName}"${policyNote}, and \`inspect_node\` on any visual nodes with comment pins. When updating existing HTML previews or notes, prefer \`patch_web_preview\` or pass \`expectedVersion\` to avoid overwriting peer agents.`
     );
     if (params.focusNote?.trim()) {
       parts.push(`Focus instruction: ${params.focusNote.trim()}`);
     }
   } else {
     parts.push(
-      `Start by calling \`get_canvas\` and \`inspect_node\` on relevant visual nodes (${params.openPinCount} open comment pin${params.openPinCount === 1 ? "" : "s"}).`
+      `Start by calling \`get_canvas\` and \`inspect_node\` on relevant visual nodes (${params.openPinCount} open comment pin${params.openPinCount === 1 ? "" : "s"}). When editing existing HTML previews or notes alongside other agents, prefer \`patch_web_preview\` or pass \`expectedVersion\`.`
     );
   }
   if (params.extraPrompt?.trim()) {
-    parts.push(`Additional user request: ${params.extraPrompt.trim()}`);
+    parts.push(`User instruction: ${params.extraPrompt.trim()}`);
   }
   return parts.join("\n\n");
 }
-function formatThreadPromptText(boardName, thread, node) {
-  const header = node ? `Design Canvas ("${boardName}") \u2014 Pin #${thread.pinNumber} on "${node.title}" (${node.type}, nodeId: ${node.id}):` : `Design Canvas ("${boardName}") \u2014 Canvas Pin #${thread.pinNumber} (threadId: ${thread.id}):`;
+function formatThreadPromptText(params) {
+  const { boardName, boardId, thread, node, focusSessionName, agentName, extraText } = params;
+  const header = node ? `Design Canvas ("${boardName}", boardId: \`${boardId}\`) \u2014 Pin #${thread.pinNumber} on "${node.title}" (${node.type}, nodeId: ${node.id}):` : `Design Canvas ("${boardName}", boardId: \`${boardId}\`) \u2014 Canvas Pin #${thread.pinNumber} (threadId: ${thread.id}):`;
   const lines = [header];
   for (const msg of thread.messages) {
     lines.push(`- ${msg.authorName} (${msg.author}): ${msg.body}`);
   }
+  const args = [`boardId: "${boardId}"`];
+  if (focusSessionName) args.push(`focusSession: "${focusSessionName}"`);
+  if (agentName) args.push(`agentName: "${agentName}"`);
   lines.push(
-    `Inspect with \`design-canvas\` MCP (\`inspect_node\`${node ? ` for nodeId "${node.id}"` : ""}) and reply to threadId "${thread.id}" once addressed.`
+    `Use the \`design-canvas\` MCP with \`{ ${args.join(", ")} }\` \u2014 call \`inspect_node\`${node ? ` for nodeId "${node.id}"` : ""} and reply to threadId "${thread.id}" once addressed.`
   );
+  if (extraText?.trim()) {
+    lines.push(`Additional user note: ${extraText.trim()}`);
+  }
   return lines.join("\n");
 }
+function formatBatchPinsPromptText(params) {
+  const { boardName, boardId, threads, nodesById, focusSessionName, agentName, extraText } = params;
+  const scopeLabel = focusSessionName ? `Focus Session "${focusSessionName}"` : "Active Board";
+  const lines = [
+    `Design Canvas ("${boardName}", boardId: \`${boardId}\`) \u2014 ${threads.length} Open Comment Pin${threads.length === 1 ? "" : "s"} in ${scopeLabel}:`
+  ];
+  for (const t of threads) {
+    const node = t.anchor.kind === "node-point" ? nodesById.get(t.anchor.nodeId) : null;
+    const latest = t.messages[t.messages.length - 1];
+    const target = node ? `"${node.title}" (nodeId: ${node.id})` : "Canvas";
+    lines.push(`- Pin #${t.pinNumber} on ${target} (threadId: ${t.id}): ${latest?.body ?? ""}`);
+  }
+  const args = [`boardId: "${boardId}"`];
+  if (focusSessionName) args.push(`focusSession: "${focusSessionName}"`);
+  if (agentName) args.push(`agentName: "${agentName}"`);
+  lines.push(
+    `Pass \`{ ${args.join(", ")} }\` on every \`design-canvas\` MCP tool call. Call \`inspect_node\` on visual items, apply changes, and reply to each threadId once resolved.`
+  );
+  if (extraText?.trim()) {
+    lines.push(`Additional user instruction: ${extraText.trim()}`);
+  }
+  return lines.join("\n");
+}
+function isThreadInFocusSession(doc, session, thread) {
+  if (thread.anchor.kind === "node-point") {
+    if (session.nodeIds.includes(thread.anchor.nodeId)) return true;
+    const node = doc.nodes.find((n) => n.id === thread.anchor.nodeId);
+    return Boolean(node?.groupId && session.groupIds.includes(node.groupId));
+  }
+  return thread.focusSessionId === session.id;
+}
+function readContainedAssetBuffer(store, assetUrlOrName) {
+  const safeName = path11.basename(assetUrlOrName.split("?")[0]);
+  return store.readContainedAssetBuffer(safeName).buffer;
+}
 function guessMimeFromExt(filePath) {
-  const ext = path9.extname(filePath).toLowerCase();
+  const ext = path11.extname(filePath).toLowerCase();
   const map = {
     ".png": "image/png",
     ".jpg": "image/jpeg",
@@ -75195,11 +79927,26 @@ async function activate(orca) {
   let browserUseReason = null;
   let serverPort = DEFAULT_SETTINGS.port;
   let portConflict = false;
+  let shuttingDown = false;
+  let workspaceEventGen = 0;
+  let agentRefreshGen = 0;
   let statusFlashTimer = null;
   let cleanupTimer = null;
   const pendingUploads = /* @__PURE__ */ new Map();
+  const activeFinalizations = /* @__PURE__ */ new Set();
+  const transferCache = /* @__PURE__ */ new Map();
+  const pendingLaunchOverrides = [];
+  const terminalScopeBindings = /* @__PURE__ */ new Map();
+  const readOnlyClients = /* @__PURE__ */ new Set();
   const selectionByBoard = /* @__PURE__ */ new Map();
+  const lastNotificationAt = /* @__PURE__ */ new Map();
+  const seenActivityEventIds = /* @__PURE__ */ new Set();
+  const inFlightNotifications = /* @__PURE__ */ new Set();
   const disposables = [];
+  const resolveClientKey = (clientId, boardId) => {
+    const trimmed = clientId?.trim();
+    return trimmed ? trimmed : `__default_client__::${boardId}`;
+  };
   const getBoardSelection = (boardId) => {
     const resolvedId = boardManager.resolveBoard(boardId).id;
     return selectionByBoard.get(resolvedId) ?? {
@@ -75249,7 +79996,7 @@ async function activate(orca) {
     }
   };
   settings = await readSettings();
-  const dataRoot = process.env.CANVAS_DATA_DIR || path9.join(os4.homedir(), ".orca-design-canvas");
+  const dataRoot = process.env.CANVAS_DATA_DIR || path11.join(os5.homedir(), ".orca-design-canvas");
   const boardManager = new BoardManager({ rootDir: dataRoot });
   const resolveWorkspacePath = async (workspaceId) => {
     if (!workspaceId) return null;
@@ -75262,10 +80009,13 @@ async function activate(orca) {
     }
   };
   const refreshWorkspaceAndAgents = async () => {
+    const myWsGen = ++workspaceEventGen;
     try {
       const ctx = await orca.host.call("workspace.readContext");
+      if (shuttingDown || myWsGen !== workspaceEventGen) return;
       if (ctx && ctx.workspaceId) {
         const wsPath = await resolveWorkspacePath(ctx.workspaceId);
+        if (shuttingDown || myWsGen !== workspaceEventGen) return;
         currentWorkspace = {
           workspaceId: ctx.workspaceId,
           branch: ctx.branch,
@@ -75279,15 +80029,19 @@ async function activate(orca) {
         boardManager.setActiveWorkspace(null, null);
       }
     } catch (err) {
+      if (shuttingDown || myWsGen !== workspaceEventGen) return;
       orca.log(`[design-canvas] workspace.readContext skipped: ${err instanceof Error ? err.message : String(err)}`);
     }
+    const myAgentGen = ++agentRefreshGen;
     try {
       const agentRes = await orca.host.call(
         "agents.list",
         currentWorkspace?.workspaceId ? { workspaceId: currentWorkspace.workspaceId } : void 0
       );
+      if (shuttingDown || myAgentGen !== agentRefreshGen || myWsGen !== workspaceEventGen) return;
       currentAgents = agentRes.agents;
     } catch {
+      if (shuttingDown || myAgentGen !== agentRefreshGen || myWsGen !== workspaceEventGen) return;
       currentAgents = [];
     }
   };
@@ -75295,6 +80049,11 @@ async function activate(orca) {
     const base = `http://127.0.0.1:${serverPort}`;
     if (!boardId) return base;
     return `${base}/?board=${encodeURIComponent(boardId)}`;
+  };
+  const getAuthenticatedServerUrl = (boardId) => {
+    const baseUrl = getServerUrl(boardId);
+    const ticket = appInstance?.issueBootstrapTicket();
+    return ticket ? `${baseUrl}${baseUrl.includes("?") ? "&" : "?"}bootstrap=${encodeURIComponent(ticket)}` : baseUrl;
   };
   const getMcpUrl = () => `http://127.0.0.1:${serverPort}/mcp`;
   const buildSummary = () => {
@@ -75351,6 +80110,7 @@ async function activate(orca) {
       serverPort,
       configuredPort: settings.port,
       portConflict,
+      manifestMcpPort: MANIFEST_MCP_PORT,
       serverUrl: getServerUrl(activeBoard.id),
       mcpUrl: getMcpUrl(),
       defaultOpenMode: settings.defaultOpenMode,
@@ -75374,6 +80134,9 @@ async function activate(orca) {
       defaultOpenMode: summary.defaultOpenMode,
       defaultAgent: summary.defaultAgent,
       serverPort: summary.serverPort,
+      configuredPort: summary.configuredPort,
+      portConflict: summary.portConflict,
+      manifestMcpPort: MANIFEST_MCP_PORT,
       mcpUrl: summary.mcpUrl,
       browserUseAvailable: summary.browserUseAvailable,
       browserUseReason: summary.browserUseReason
@@ -75381,75 +80144,97 @@ async function activate(orca) {
   };
   let appInstance = null;
   const updateStatusBar = async (flashAccent = false) => {
+    if (shuttingDown) return;
     try {
       const board = boardManager.resolveBoard();
       const doc = board.store.getCanvas();
       const openPins = doc.threads.filter((t) => t.status === "open").length;
       const shortName = doc.name.length > 22 ? `${doc.name.slice(0, 21)}\u2026` : doc.name;
       const pinSuffix = openPins > 0 ? ` \xB7 ${openPins} pin${openPins === 1 ? "" : "s"}` : "";
-      const text = portConflict ? `Canvas (:${serverPort}!)` : `${shortName}${pinSuffix}`;
-      const tooltip = portConflict ? `Port ${settings.port} was occupied, so Design Canvas bound :${serverPort}. Auto-injected MCP expects :${settings.port}. Click to open.` : `Design Canvas \u2014 "${doc.name}" (${doc.nodes.length} nodes, ${openPins} open pins) \xB7 MCP: ${getMcpUrl()}`;
+      const hasManifestPortDrift = serverPort !== MANIFEST_MCP_PORT;
+      const text = portConflict || hasManifestPortDrift ? `Canvas (:${serverPort}!)` : `${shortName}${pinSuffix}`;
+      const tooltip = portConflict ? `Port ${settings.port} was occupied, so Design Canvas bound :${serverPort} (MCP: ${getMcpUrl()}). Manifest MCP expects :${MANIFEST_MCP_PORT}. Click to open.` : hasManifestPortDrift ? `Design Canvas is bound to custom port :${serverPort} (MCP: ${getMcpUrl()}), which differs from manifest MCP port :${MANIFEST_MCP_PORT}. Click to open.` : `Design Canvas \u2014 "${doc.name}" (${doc.nodes.length} nodes, ${openPins} open pins) \xB7 MCP: ${getMcpUrl()}`;
+      if (shuttingDown) return;
       await orca.host.call("statusBar.update", {
         id: "design-canvas-status",
         text,
         icon: "layers",
-        tone: portConflict ? "warning" : flashAccent ? "accent" : "neutral",
+        tone: portConflict || hasManifestPortDrift ? "warning" : flashAccent ? "accent" : "neutral",
         tooltip,
         visible: true
       });
-      if (flashAccent) {
+      if (flashAccent && !shuttingDown) {
         if (statusFlashTimer) clearTimeout(statusFlashTimer);
         statusFlashTimer = setTimeout(() => {
-          void updateStatusBar(false);
+          statusFlashTimer = null;
+          if (!shuttingDown) {
+            void updateStatusBar(false);
+          }
         }, 4e3);
       }
     } catch {
     }
   };
   const pushSummaryEverywhere = () => {
+    if (shuttingDown) return;
     const summary = buildSummary();
     try {
       orca.panels.post("orca:summary", summary);
     } catch {
     }
     if (appInstance) {
-      void buildBridgeContext().then((ctx) => appInstance?.broadcastContext(ctx));
+      void buildBridgeContext().then((ctx) => {
+        if (!shuttingDown) appInstance?.broadcastContext(ctx);
+      });
     }
   };
   const openBoardInEditor = async (boardId) => {
-    if (!currentWorkspace?.workspaceId || !currentWorkspace.path) {
-      return { opened: false, error: "No local workspace is currently focused in Orca." };
-    }
-    let targetFilePath = null;
-    if (boardId) {
-      const managed = boardManager.resolveBoard(boardId);
-      targetFilePath = managed.record.filePath ?? null;
-    }
-    if (!targetFilePath) {
-      const ensured = boardManager.ensureWorkspaceBoard({
-        workspaceId: currentWorkspace.workspaceId,
-        workspacePath: currentWorkspace.path,
-        workspaceName: currentWorkspace.displayName,
-        relativePath: settings.workspaceBoardPath,
-        autoExclude: settings.autoExcludeWorkspaceBoard
-      });
-      targetFilePath = ensured.absolutePath;
-    }
-    const rel = path9.relative(currentWorkspace.path, targetFilePath);
-    if (!rel || rel.startsWith("..")) {
-      const ensured = boardManager.ensureWorkspaceBoard({
-        workspaceId: currentWorkspace.workspaceId,
-        workspacePath: currentWorkspace.path,
-        workspaceName: currentWorkspace.displayName,
-        relativePath: settings.workspaceBoardPath,
-        autoExclude: settings.autoExcludeWorkspaceBoard
-      });
-      targetFilePath = ensured.absolutePath;
-    }
-    const finalRel = path9.relative(currentWorkspace.path, targetFilePath);
     try {
+      let targetWorkspaceId = currentWorkspace?.workspaceId ?? null;
+      let finalRel;
+      if (boardId) {
+        const existingBoard = boardManager.resolveBoard(boardId);
+        if (existingBoard.record.filePath) {
+          const canonicalExisting = path11.resolve(existingBoard.record.filePath);
+          const ownerWsId = existingBoard.record.workspaceId || currentWorkspace?.workspaceId;
+          const ownerWsPath = existingBoard.record.workspacePath || currentWorkspace?.path || null;
+          if (!ownerWsId) {
+            return { opened: false, error: "No local workspace is currently focused in Orca." };
+          }
+          const rel = ownerWsPath ? path11.relative(ownerWsPath, canonicalExisting) : "";
+          targetWorkspaceId = ownerWsId;
+          finalRel = rel && !rel.startsWith("..") && !path11.isAbsolute(rel) ? rel : canonicalExisting;
+        } else {
+          if (!currentWorkspace?.workspaceId || !currentWorkspace.path) {
+            return { opened: false, error: "No local workspace is currently focused in Orca." };
+          }
+          const materialized = boardManager.materializeBoardToFile(boardId, {
+            workspaceId: currentWorkspace.workspaceId,
+            workspacePath: currentWorkspace.path,
+            autoExclude: settings.autoExcludeWorkspaceBoard
+          });
+          targetWorkspaceId = materialized.workspaceId || currentWorkspace.workspaceId;
+          finalRel = materialized.relativePath;
+        }
+      } else {
+        if (!currentWorkspace?.workspaceId || !currentWorkspace.path) {
+          return { opened: false, error: "No local workspace is currently focused in Orca." };
+        }
+        const ensured = boardManager.ensureWorkspaceBoard({
+          workspaceId: currentWorkspace.workspaceId,
+          workspacePath: currentWorkspace.path,
+          workspaceName: currentWorkspace.displayName,
+          relativePath: settings.workspaceBoardPath,
+          autoExclude: settings.autoExcludeWorkspaceBoard
+        });
+        targetWorkspaceId = currentWorkspace.workspaceId;
+        finalRel = ensured.relativePath;
+      }
+      if (!targetWorkspaceId) {
+        return { opened: false, error: "No local workspace is currently focused in Orca." };
+      }
       await orca.host.call("editor.open", {
-        workspaceId: currentWorkspace.workspaceId,
+        workspaceId: targetWorkspaceId,
         path: finalRel
       });
       return { opened: true, path: finalRel };
@@ -75457,9 +80242,20 @@ async function activate(orca) {
       return { opened: false, error: err instanceof Error ? err.message : "Failed to open editor tab" };
     }
   };
+  const buildInternalPreviewUrl = (nodeId, revision, boardId) => {
+    const base = `http://127.0.0.1:${serverPort}/previews/${encodeURIComponent(nodeId)}?rev=${revision}&board=${encodeURIComponent(boardId)}`;
+    const cap = appInstance?.issueScopedCapability({
+      role: "agent",
+      boardId,
+      nodeId,
+      agentName: "snapshot-baker",
+      exp: Math.floor(Date.now() / 1e3) + 60
+    });
+    return cap ? `${base}&cap=${encodeURIComponent(cap)}` : base;
+  };
   const openBoardInBrowser = async (boardId) => {
     const managed = boardId ? boardManager.setActiveBoard(boardId) : boardManager.resolveBoard();
-    const url = getServerUrl(managed.id);
+    const url = getAuthenticatedServerUrl(managed.id);
     const res = await openOrFocusOrcaBrowserTab({
       url,
       originPrefix: `http://127.0.0.1:${serverPort}`,
@@ -75482,14 +80278,13 @@ async function activate(orca) {
   const openBoardSmart = async (input) => {
     const managed = input?.boardId ? boardManager.setActiveBoard(input.boardId) : boardManager.resolveBoard();
     const mode = input?.mode && input.mode !== "auto" ? input.mode : settings.defaultOpenMode;
-    const url = getServerUrl(managed.id);
     if (mode === "custom-editor") {
       const ed2 = await openBoardInEditor(managed.id);
       return {
         ok: ed2.opened,
         surface: "custom-editor",
         boardId: managed.id,
-        url,
+        url: getAuthenticatedServerUrl(managed.id),
         filePath: ed2.path ?? null,
         reason: ed2.error ?? null
       };
@@ -75514,7 +80309,7 @@ async function activate(orca) {
         ok: true,
         surface: "custom-editor",
         boardId: managed.id,
-        url,
+        url: browser.url,
         filePath: ed.path ?? null,
         reason: browser.reason ?? "browser_use_disabled",
         fallbackUsed: true
@@ -75524,9 +80319,17 @@ async function activate(orca) {
       ok: false,
       surface: "fallback",
       boardId: managed.id,
-      url,
+      url: browser.url,
       reason: browser.reason ?? ed.error ?? "Unable to open Design Canvas tab"
     };
+  };
+  const prunePendingLaunchOverrides = () => {
+    const now = Date.now();
+    for (let i = pendingLaunchOverrides.length - 1; i >= 0; i--) {
+      if (pendingLaunchOverrides[i].expiresAt <= now) {
+        pendingLaunchOverrides.splice(i, 1);
+      }
+    }
   };
   const launchOrcaAgent = async (input) => {
     if (!currentWorkspace?.workspaceId) {
@@ -75534,47 +80337,162 @@ async function activate(orca) {
     }
     const managed = boardManager.resolveBoard(input.boardId);
     const doc = managed.store.getCanvas();
-    const session = input.focusSessionRef ? doc.focusSessions.find(
-      (s) => s.id === input.focusSessionRef || s.name.trim().toLowerCase() === input.focusSessionRef.trim().toLowerCase()
-    ) : doc.focusSessions.find((s) => s.id === doc.activeFocusSessionId) ?? null;
+    const explicitSessionRef = input.focusSessionRef?.trim() || "";
+    const session = explicitSessionRef ? doc.focusSessions.find(
+      (s) => s.id === explicitSessionRef || s.name.trim().toLowerCase() === explicitSessionRef.toLowerCase()
+    ) ?? null : doc.focusSessions.find((s) => s.id === doc.activeFocusSessionId) ?? null;
+    if (explicitSessionRef && !session) {
+      throw new Error(`Focus session not found: ${explicitSessionRef}`);
+    }
+    const useSession = Boolean(
+      session && (explicitSessionRef || session.nodeIds.length > 0 || session.groupIds.length > 0 || session.restrictionMode !== "unrestricted" || session.exclusiveWriteLock || session.note.trim().length > 0)
+    );
+    const agentKind = input.agent?.trim() || settings.defaultAgent || "claude";
+    const resolvedAgentName = useSession && session?.assignedAgent?.trim() || (useSession && session ? `${agentKind}-${slugifyAgentTag(session.name) || "focus"}` : `${agentKind}-canvas`);
     const openPinCount = doc.threads.filter((t) => t.status === "open").length;
     const prompt = buildAgentLaunchPrompt({
       boardName: doc.name,
       boardId: managed.id,
-      focusSessionName: session && (session.nodeIds.length > 0 || session.groupIds.length > 0) ? session.name : null,
-      focusNote: session?.note ?? null,
+      agentName: resolvedAgentName,
+      focusSessionName: useSession && session ? session.name : null,
+      focusNote: useSession ? session?.note ?? null : null,
+      restrictionMode: useSession ? session?.restrictionMode : void 0,
+      exclusiveWriteLock: useSession ? session?.exclusiveWriteLock : void 0,
       openPinCount,
       extraPrompt: input.prompt
     });
-    const agentKind = input.agent?.trim() || settings.defaultAgent || "claude";
-    const result = await orca.host.call("agent.launch", {
+    prunePendingLaunchOverrides();
+    const launchNonce = nanoid(12);
+    const overrideEntry = {
+      launchNonce,
       workspaceId: currentWorkspace.workspaceId,
-      agent: agentKind,
-      prompt
-    });
+      agentKind: agentKind.toLowerCase(),
+      boardId: managed.id,
+      focusSessionId: useSession && session ? session.id : null,
+      focusSessionName: useSession && session ? session.name : null,
+      agentName: resolvedAgentName,
+      expiresAt: Date.now() + PENDING_LAUNCH_TTL_MS
+    };
+    pendingLaunchOverrides.push(overrideEntry);
+    let result;
+    try {
+      result = await orca.host.call("agent.launch", {
+        workspaceId: currentWorkspace.workspaceId,
+        agent: agentKind,
+        prompt
+      });
+    } catch (err) {
+      const idx = pendingLaunchOverrides.indexOf(overrideEntry);
+      if (idx !== -1) pendingLaunchOverrides.splice(idx, 1);
+      throw err;
+    }
+    const targetSession = useSession && session ? session : null;
+    if (result.terminalId) {
+      terminalScopeBindings.set(result.terminalId, {
+        boardId: managed.id,
+        focusSessionId: targetSession?.id
+      });
+    }
+    if (targetSession && !targetSession.assignedAgent?.trim()) {
+      try {
+        managed.store.updateFocusSession(targetSession.id, { assignedAgent: resolvedAgentName });
+      } catch {
+      }
+    }
     return { terminalId: result.terminalId };
   };
   const sendToOrcaAgent = async (input) => {
     const managed = boardManager.resolveBoard(input.boardId);
     const doc = managed.store.getCanvas();
-    let payloadText = input.text?.trim() || "";
-    if (!payloadText && input.threadId) {
-      const thread = doc.threads.find((t) => t.id === input.threadId);
-      if (thread) {
-        const node = thread.anchor.kind === "node-point" ? doc.nodes.find((n) => n.id === thread.anchor.nodeId) ?? null : null;
-        payloadText = formatThreadPromptText(doc.name, thread, node);
+    const extraText = input.text?.trim() || "";
+    const targetAgent = currentAgents.find((a) => a.terminalId === input.terminalId);
+    const explicitSessionRef = input.focusSessionRef?.trim() || "";
+    const boundTerminalScope = terminalScopeBindings.get(input.terminalId);
+    const session = explicitSessionRef ? doc.focusSessions.find(
+      (s) => s.id === explicitSessionRef || s.name.trim().toLowerCase() === explicitSessionRef.toLowerCase()
+    ) ?? null : doc.focusSessions.find((s) => s.id === doc.activeFocusSessionId) ?? null;
+    if (explicitSessionRef && !session) {
+      return { accepted: false };
+    }
+    let boundSession = null;
+    if (boundTerminalScope) {
+      if (boundTerminalScope.boardId !== managed.id) {
+        return { accepted: false };
+      }
+      if (boundTerminalScope.focusSessionId) {
+        boundSession = doc.focusSessions.find((s) => s.id === boundTerminalScope.focusSessionId) ?? null;
+        if (!boundSession) {
+          return { accepted: false };
+        }
+        if (explicitSessionRef && session && session.id !== boundSession.id) {
+          return { accepted: false };
+        }
       }
     }
+    const enforcedSession = explicitSessionRef ? session : boundSession;
+    const effectiveSession = enforcedSession ?? session;
+    const agentLabel = effectiveSession?.assignedAgent?.trim() || targetAgent?.title?.trim() || targetAgent?.agent?.trim() || void 0;
+    let payloadText = "";
+    if (input.rawText && extraText) {
+      payloadText = extraText;
+    } else if (input.threadId) {
+      const thread = doc.threads.find((t) => t.id === input.threadId);
+      if (!thread) {
+        return { accepted: false };
+      }
+      if (enforcedSession && !isThreadInFocusSession(doc, enforcedSession, thread)) {
+        return { accepted: false };
+      }
+      const node = thread.anchor.kind === "node-point" ? doc.nodes.find((n) => n.id === thread.anchor.nodeId) ?? null : null;
+      const owningSession = enforcedSession ?? (node ? doc.focusSessions.find(
+        (s) => s.nodeIds.includes(node.id) || Boolean(node.groupId && s.groupIds.includes(node.groupId))
+      ) ?? null : null);
+      payloadText = formatThreadPromptText({
+        boardName: doc.name,
+        boardId: managed.id,
+        thread,
+        node,
+        focusSessionName: owningSession?.name ?? null,
+        agentName: owningSession?.assignedAgent?.trim() || agentLabel,
+        extraText: extraText || void 0
+      });
+    } else if (input.allOpenPins) {
+      const nodesById = new Map(doc.nodes.map((n) => [n.id, n]));
+      let openThreads = doc.threads.filter((t) => t.status === "open");
+      const enforceSessionScope = Boolean(
+        enforcedSession || effectiveSession && (effectiveSession.nodeIds.length > 0 || effectiveSession.groupIds.length > 0 || effectiveSession.restrictionMode !== "unrestricted" || effectiveSession.exclusiveWriteLock)
+      );
+      if (enforceSessionScope && effectiveSession) {
+        openThreads = openThreads.filter((t) => isThreadInFocusSession(doc, effectiveSession, t));
+      }
+      openThreads.sort((a, b) => a.pinNumber - b.pinNumber);
+      if (openThreads.length === 0) {
+        return { accepted: false };
+      }
+      payloadText = formatBatchPinsPromptText({
+        boardName: doc.name,
+        boardId: managed.id,
+        threads: openThreads,
+        nodesById,
+        focusSessionName: enforceSessionScope && effectiveSession ? effectiveSession.name : null,
+        agentName: agentLabel,
+        extraText: extraText || void 0
+      });
+    }
     if (!payloadText) {
-      const session = input.focusSessionRef ? doc.focusSessions.find(
-        (s) => s.id === input.focusSessionRef || s.name.trim().toLowerCase() === input.focusSessionRef.trim().toLowerCase()
-      ) : doc.focusSessions.find((s) => s.id === doc.activeFocusSessionId) ?? null;
+      const useSession = Boolean(
+        effectiveSession && (enforcedSession || effectiveSession.nodeIds.length > 0 || effectiveSession.groupIds.length > 0 || effectiveSession.restrictionMode !== "unrestricted" || effectiveSession.exclusiveWriteLock || effectiveSession.note.trim().length > 0)
+      );
       payloadText = buildAgentLaunchPrompt({
         boardName: doc.name,
         boardId: managed.id,
-        focusSessionName: session?.name ?? null,
-        focusNote: session?.note ?? null,
-        openPinCount: doc.threads.filter((t) => t.status === "open").length
+        agentName: agentLabel,
+        focusSessionName: useSession && effectiveSession ? effectiveSession.name : null,
+        focusNote: useSession ? effectiveSession?.note ?? null : null,
+        restrictionMode: useSession ? effectiveSession?.restrictionMode : void 0,
+        exclusiveWriteLock: useSession ? effectiveSession?.exclusiveWriteLock : void 0,
+        openPinCount: doc.threads.filter((t) => t.status === "open").length,
+        extraPrompt: extraText || void 0
       });
     }
     const res = await orca.host.call("terminal.sendText", {
@@ -75609,9 +80527,16 @@ async function activate(orca) {
   orca.log(
     `[design-canvas] Worker server ready at http://127.0.0.1:${serverPort} (MCP: ${getMcpUrl()}${portConflict ? `, fallback from ${settings.port}` : ""})`
   );
+  if (serverPort !== MANIFEST_MCP_PORT) {
+    const reason = portConflict ? `configured port :${settings.port} was occupied and the server fell back to :${serverPort}` : `configured port :${serverPort} differs from static manifest MCP port :${MANIFEST_MCP_PORT}`;
+    orca.log(
+      `[design-canvas] WARNING: ${reason}. Static manifest MCP integration still targets http://127.0.0.1:${MANIFEST_MCP_PORT}/mcp, which will not reach this worker. Connect MCP clients to ${getMcpUrl()} or free/configure port ${MANIFEST_MCP_PORT} and reload.`
+    );
+  }
   await refreshWorkspaceAndAgents();
-  if (process.env.ORCA_PLUGIN_SKIP_CLI_PROBE !== "1" && currentWorkspace?.path && fs11.existsSync(currentWorkspace.path)) {
+  if (!shuttingDown && process.env.ORCA_PLUGIN_SKIP_CLI_PROBE !== "1" && currentWorkspace?.path && fs10.existsSync(currentWorkspace.path)) {
     void probeBrowserUseAvailability(currentWorkspace.path).then((probe) => {
+      if (shuttingDown) return;
       browserUseAvailable = probe.available;
       browserUseReason = probe.reason ?? null;
       pushSummaryEverywhere();
@@ -75619,19 +80544,23 @@ async function activate(orca) {
   }
   await updateStatusBar(false);
   const unsubBoardChange = boardManager.onChange(({ boardId, document: document2 }) => {
+    if (shuttingDown) return;
+    const fileWriteError = boardManager.getFileWriteError(boardId);
     const serialized = JSON.stringify(document2);
     try {
       if (Buffer.byteLength(serialized, "utf-8") <= MAX_POST_SYNC_BYTES) {
         orca.panels.post("canvas:sync", {
           boardId,
           version: document2.currentVersion,
-          document: document2
+          document: document2,
+          fileWriteError
         });
       } else {
         orca.panels.post("canvas:sync", {
           boardId,
           version: document2.currentVersion,
-          truncated: true
+          truncated: true,
+          fileWriteError
         });
       }
     } catch {
@@ -75639,7 +80568,22 @@ async function activate(orca) {
     void updateStatusBar(false);
     pushSummaryEverywhere();
   });
+  const unsubFileWriteError = boardManager.onFileWriteError(({ boardId, error: error2 }) => {
+    if (shuttingDown) return;
+    try {
+      const managed = boardManager.findBoard(boardId);
+      if (managed) {
+        orca.panels.post("canvas:sync", {
+          boardId: managed.id,
+          version: managed.store.getCanvas().currentVersion,
+          fileWriteError: error2
+        });
+      }
+    } catch {
+    }
+  });
   const unsubBoardActivity = boardManager.onActivity(({ boardId, activity }) => {
+    if (shuttingDown) return;
     try {
       orca.panels.post("canvas:activity", {
         boardId,
@@ -75648,15 +80592,59 @@ async function activate(orca) {
     } catch {
     }
     void updateStatusBar(true);
-    if (settings.notifyOnAgentActivity) {
-      void orca.host.call("notifications.show", {
-        title: `Design Canvas \xB7 ${activity.agentName || "Agent"}`,
-        body: activity.detail
-      }).catch(() => {
-      });
+    if (settings.notifyOnAgentActivity && !READ_ONLY_ACTIVITY_ACTIONS.has(activity.action)) {
+      const eventId = activity.id?.trim() || "";
+      if (eventId && (seenActivityEventIds.has(eventId) || inFlightNotifications.has(`evt::${eventId}`))) {
+        return;
+      }
+      const actorName = activity.agentName || "Agent";
+      const explicitActorId = activity.actorId?.trim() || "";
+      const matchedAgent = !explicitActorId ? currentAgents.find(
+        (a) => a.title && a.title.trim().toLowerCase() === actorName.trim().toLowerCase() || a.agent && a.agent.trim().toLowerCase() === actorName.trim().toLowerCase()
+      ) : void 0;
+      const matchedTerminalId = matchedAgent?.terminalId || matchedAgent?.sessionId || void 0;
+      const stablePrincipal = explicitActorId || matchedTerminalId || activity.agentName?.trim() || "agent";
+      const cooldownKey = activity.focusSessionId ? `${boardId}::${stablePrincipal}::session:${activity.focusSessionId}` : `${boardId}::${stablePrincipal}`;
+      const nowMs = Date.now();
+      if (lastNotificationAt.size >= MAX_NOTIFICATION_KEYS) {
+        for (const [k, ts] of lastNotificationAt.entries()) {
+          if (nowMs - ts >= NOTIFICATION_COOLDOWN_MS) {
+            lastNotificationAt.delete(k);
+          }
+        }
+        while (lastNotificationAt.size >= MAX_NOTIFICATION_KEYS) {
+          const oldestKey = lastNotificationAt.keys().next().value;
+          if (oldestKey === void 0) break;
+          lastNotificationAt.delete(oldestKey);
+        }
+      }
+      while (seenActivityEventIds.size >= MAX_NOTIFICATION_KEYS) {
+        const oldestEvent = seenActivityEventIds.values().next().value;
+        if (oldestEvent === void 0) break;
+        seenActivityEventIds.delete(oldestEvent);
+      }
+      const prevMs = lastNotificationAt.get(cooldownKey) ?? 0;
+      if (!inFlightNotifications.has(cooldownKey) && nowMs - prevMs >= NOTIFICATION_COOLDOWN_MS) {
+        inFlightNotifications.add(cooldownKey);
+        if (eventId) inFlightNotifications.add(`evt::${eventId}`);
+        void orca.host.call("notifications.show", {
+          title: `Design Canvas \xB7 ${actorName}`,
+          body: activity.detail
+        }).then((res) => {
+          if (!shuttingDown && res?.delivered !== false) {
+            lastNotificationAt.set(cooldownKey, Date.now());
+            if (eventId) seenActivityEventIds.add(eventId);
+          }
+        }).catch(() => {
+        }).finally(() => {
+          inFlightNotifications.delete(cooldownKey);
+          if (eventId) inFlightNotifications.delete(`evt::${eventId}`);
+        });
+      }
     }
   });
   const unsubBoardHistory = boardManager.onHistory(({ boardId, latestVersion, totalVersions }) => {
+    if (shuttingDown) return;
     try {
       orca.panels.post("canvas:history", {
         boardId,
@@ -75667,13 +80655,17 @@ async function activate(orca) {
     }
   });
   const unsubRegistry = boardManager.onRegistryChanged(() => {
+    if (shuttingDown) return;
     void updateStatusBar(false);
     pushSummaryEverywhere();
   });
   disposables.push(
     orca.events.on("workspace.changed", async ({ context }) => {
+      if (shuttingDown) return;
+      const myWsGen = ++workspaceEventGen;
       if (context?.workspaceId) {
         const wsPath = await resolveWorkspacePath(context.workspaceId);
+        if (shuttingDown || myWsGen !== workspaceEventGen) return;
         currentWorkspace = {
           workspaceId: context.workspaceId,
           branch: context.branch,
@@ -75683,38 +80675,50 @@ async function activate(orca) {
         };
         boardManager.setActiveWorkspace(context.workspaceId, wsPath);
       } else {
+        if (shuttingDown || myWsGen !== workspaceEventGen) return;
         currentWorkspace = null;
         boardManager.setActiveWorkspace(null, null);
       }
+      const myAgentGen = ++agentRefreshGen;
       try {
         const agentRes = await orca.host.call(
           "agents.list",
           currentWorkspace?.workspaceId ? { workspaceId: currentWorkspace.workspaceId } : void 0
         );
+        if (shuttingDown || myAgentGen !== agentRefreshGen || myWsGen !== workspaceEventGen) return;
         currentAgents = agentRes.agents;
       } catch {
+        if (shuttingDown || myAgentGen !== agentRefreshGen || myWsGen !== workspaceEventGen) return;
         currentAgents = [];
       }
+      if (shuttingDown || myWsGen !== workspaceEventGen) return;
       await updateStatusBar(false);
       pushSummaryEverywhere();
     })
   );
   disposables.push(
     orca.events.on("agent.status.changed", async () => {
+      if (shuttingDown) return;
+      const myWsGen = workspaceEventGen;
+      const myAgentGen = ++agentRefreshGen;
       try {
         const agentRes = await orca.host.call(
           "agents.list",
           currentWorkspace?.workspaceId ? { workspaceId: currentWorkspace.workspaceId } : void 0
         );
+        if (shuttingDown || myAgentGen !== agentRefreshGen || myWsGen !== workspaceEventGen) return;
         currentAgents = agentRes.agents;
       } catch {
+        if (shuttingDown || myAgentGen !== agentRefreshGen || myWsGen !== workspaceEventGen) return;
       }
       pushSummaryEverywhere();
     })
   );
   disposables.push(
     orca.settings.onDidChange(async () => {
+      if (shuttingDown) return;
       settings = await readSettings();
+      if (shuttingDown) return;
       appInstance?.broadcastTheme(themeScheme, settings.themeMode);
       pushSummaryEverywhere();
     })
@@ -75722,13 +80726,53 @@ async function activate(orca) {
   disposables.push(
     orca.hooks.on("agent.launch.before", (event, next) => {
       if (!settings.injectAgentEnv) return next(event);
-      const boardId = boardManager.getActiveBoardId(event.workspaceId ?? null);
+      prunePendingLaunchOverrides();
+      const wsKey = event.workspaceId ?? "";
+      const agentKey = (event.agent ?? "").toLowerCase();
+      const requestedNonce = event.env?.DESIGN_CANVAS_LAUNCH_NONCE?.trim() || "";
+      let override;
+      if (requestedNonce) {
+        const idx = pendingLaunchOverrides.findIndex((entry) => entry.launchNonce === requestedNonce);
+        if (idx !== -1) {
+          [override] = pendingLaunchOverrides.splice(idx, 1);
+        }
+      } else {
+        const idx = pendingLaunchOverrides.findIndex(
+          (entry) => entry.workspaceId === wsKey && entry.agentKind === agentKey
+        );
+        if (idx !== -1) {
+          [override] = pendingLaunchOverrides.splice(idx, 1);
+        }
+      }
+      const boardId = override?.boardId || boardManager.getActiveBoardId(event.workspaceId ?? null);
+      const urlParams = new URLSearchParams({ board: boardId });
+      if (override?.focusSessionId) {
+        urlParams.set("focus", override.focusSessionId);
+      }
+      if (override?.agentName) {
+        urlParams.set("agent", override.agentName);
+      }
+      const signedCap = appInstance?.issueScopedCapability({
+        role: "agent",
+        boardId,
+        focusSessionId: override?.focusSessionId,
+        agentName: override?.agentName || agentKey || void 0,
+        principalId: `launch_${crypto6.randomUUID()}`
+      });
+      if (signedCap) {
+        urlParams.set("cap", signedCap);
+      }
       return next({
         ...event,
         env: {
           ...event.env,
           DESIGN_CANVAS_BOARD: boardId,
-          DESIGN_CANVAS_URL: `http://127.0.0.1:${serverPort}/mcp?board=${encodeURIComponent(boardId)}`
+          DESIGN_CANVAS_URL: `http://127.0.0.1:${serverPort}/mcp?${urlParams.toString()}`,
+          ...signedCap ? { CANVAS_CAPABILITY: signedCap } : {},
+          ...override?.focusSessionId ? { CANVAS_FOCUS: override.focusSessionId } : {},
+          ...override?.focusSessionName ? { CANVAS_FOCUS_NAME: override.focusSessionName } : {},
+          ...override?.agentName ? { CANVAS_AGENT: override.agentName } : {},
+          ...override?.launchNonce ? { DESIGN_CANVAS_LAUNCH_NONCE: override.launchNonce } : {}
         }
       });
     })
@@ -75853,16 +80897,56 @@ async function activate(orca) {
     })
   );
   disposables.push(
-    orca.panels.handle("canvas.attach", async ({ boardId, document: document2 }) => {
-      const managed = boardManager.attachEditorDocument({
-        boardId,
-        document: document2,
-        workspaceId: currentWorkspace?.workspaceId ?? null,
-        workspacePath: currentWorkspace?.path ?? null
+    orca.panels.handle("canvas.attach", async (input) => {
+      if (shuttingDown) {
+        throw new Error("Design Canvas worker is shutting down");
+      }
+      const isReadOnly = Boolean(input.readOnly);
+      const explicitClientId = input.clientId?.trim();
+      if (isReadOnly && explicitClientId) {
+        readOnlyClients.add(explicitClientId);
+      }
+      let attachWorkspaceId = currentWorkspace?.workspaceId ?? null;
+      let attachWorkspacePath = currentWorkspace?.path ?? null;
+      const incomingFilePath = input.filePath?.trim() || null;
+      if (incomingFilePath) {
+        if (currentWorkspace?.path) {
+          const rel = path11.relative(path11.resolve(currentWorkspace.path), path11.resolve(incomingFilePath));
+          if (!rel || rel.startsWith("..") || path11.isAbsolute(rel)) {
+            attachWorkspaceId = void 0;
+            attachWorkspacePath = void 0;
+          }
+        } else {
+          attachWorkspaceId = void 0;
+          attachWorkspacePath = void 0;
+        }
+      }
+      const externalMerge = Boolean(input.externalMerge);
+      const attached = boardManager.attachEditorDocument({
+        boardId: input.boardId,
+        document: input.document,
+        workspaceId: attachWorkspaceId,
+        workspacePath: attachWorkspacePath,
+        filePath: incomingFilePath,
+        baseVersion: input.baseVersion,
+        readOnly: isReadOnly,
+        clientId: input.clientId,
+        externalMerge
       });
+      const managed = attached.board;
+      const clientKey = resolveClientKey(input.clientId, managed.id);
+      if (isReadOnly) {
+        readOnlyClients.add(clientKey);
+      } else {
+        readOnlyClients.delete(clientKey);
+      }
       return {
         boardId: managed.id,
         document: managed.store.getCanvas(),
+        fileBacked: attached.fileBacked,
+        attachStatus: attached.status,
+        readOnly: readOnlyClients.has(clientKey),
+        fileWriteError: boardManager.getFileWriteError(managed.id),
         serverPort,
         serverUrl: getServerUrl(managed.id),
         mcpUrl: getMcpUrl()
@@ -75870,16 +80954,29 @@ async function activate(orca) {
     })
   );
   disposables.push(
-    orca.panels.handle("canvas.rpc", async ({ boardId, action, payload }) => {
+    orca.panels.handle("canvas.rpc", async ({ boardId, clientId, action, payload }) => {
+      if (shuttingDown) {
+        throw new Error("Design Canvas worker is shutting down");
+      }
+      const explicitClientId = clientId?.trim();
+      if (explicitClientId && readOnlyClients.has(explicitClientId) && !READ_ONLY_CANVAS_RPC_ACTIONS.has(action)) {
+        throw new Error("This canvas attachment is read-only");
+      }
       const managed = boardManager.resolveBoard(boardId);
+      const clientKey = resolveClientKey(clientId, managed.id);
+      if (!READ_ONLY_CANVAS_RPC_ACTIONS.has(action) && readOnlyClients.has(clientKey)) {
+        throw new Error("This canvas attachment is read-only");
+      }
       const { store, snapshotCache } = managed;
       const p = payload ?? {};
       const dispatch = async (act) => {
         switch (act) {
           case "getCanvas":
             return store.getCanvas();
-          case "renameCanvas":
-            return store.renameCanvas(String(p.name || ""));
+          case "renameCanvas": {
+            const expectedVersion = typeof p.expectedVersion === "number" && Number.isInteger(p.expectedVersion) ? p.expectedVersion : void 0;
+            return store.renameCanvas(String(p.name || ""), void 0, expectedVersion);
+          }
           case "createNote":
             return store.addNoteNode({
               title: typeof p.title === "string" ? p.title : void 0,
@@ -75946,7 +81043,19 @@ async function activate(orca) {
           case "createFocusSession":
             return store.createFocusSession(p);
           case "updateFocusSession": {
-            const updated = store.updateFocusSession(String(p.ref || ""), p.patch ?? {});
+            const patch = { ...p.patch ?? {} };
+            if (patch.expectedVersion === void 0 && typeof p.expectedVersion === "number" && Number.isInteger(p.expectedVersion)) {
+              patch.expectedVersion = p.expectedVersion;
+            }
+            if (patch.expectedVersion !== void 0) {
+              const liveVersion = store.getCanvas().currentVersion;
+              if (liveVersion !== patch.expectedVersion) {
+                throw new Error(
+                  `VERSION_CONFLICT: Canvas moved to version ${liveVersion} (expected ${patch.expectedVersion}). Reload or reconcile before updating focus session.`
+                );
+              }
+            }
+            const updated = store.updateFocusSession(String(p.ref || ""), patch);
             if (!updated) throw new Error("Focus session not found");
             return updated;
           }
@@ -76018,9 +81127,9 @@ async function activate(orca) {
           case "createCheckpoint":
             return store.createCheckpoint(p);
           case "revertVersion": {
-            const result = store.revertVersion(Number(p.version), p.input ?? {});
-            for (const id of result.affectedWebPreviewIds) snapshotCache.invalidateNode(id);
-            return result;
+            const result2 = store.revertVersion(Number(p.version), p.input ?? {});
+            for (const id of result2.affectedWebPreviewIds) snapshotCache.invalidateNode(id);
+            return result2;
           }
           case "fetchExportContext": {
             const focusSession = typeof p.focusSession === "string" ? p.focusSession : void 0;
@@ -76048,234 +81157,602 @@ async function activate(orca) {
             const next = boardManager.setActiveBoard(String(p.boardId || ""), currentWorkspace?.workspaceId ?? null);
             return { activeBoardId: next.id, document: next.store.getCanvas() };
           }
+          case "deleteBoard": {
+            const res = boardManager.deleteBoard(String(p.boardId || ""), {
+              purgeData: Boolean(p.purgeData)
+            });
+            if (!res.deleted) throw new Error("Board not found");
+            const next = boardManager.resolveBoard(res.nextActiveBoardId);
+            return { deleted: true, activeBoardId: next.id, document: next.store.getCanvas() };
+          }
         }
       };
-      return dispatch(action);
+      const mutatesManagedBoard = !NON_BOARD_MUTATION_RPC_ACTIONS.has(action);
+      if (mutatesManagedBoard && managed.record.filePath) {
+        boardManager.assertBackingFileClean(managed.id);
+      }
+      let result;
+      try {
+        result = await dispatch(action);
+      } catch (err) {
+        if (err instanceof Error && "code" in err && typeof err.code === "string" && !err.message.includes(String(err.code))) {
+          throw new Error(`[${err.code}] ${err.message}`);
+        }
+        throw err;
+      }
+      if (mutatesManagedBoard && managed.record.filePath) {
+        const writeErr = boardManager.getFileWriteError(managed.id);
+        if (writeErr) {
+          throw new Error(writeErr);
+        }
+      }
+      return result;
     })
   );
   disposables.push(
-    orca.panels.handle("canvas.preview.srcdoc", async ({ boardId, nodeId }) => {
+    orca.panels.handle("canvas.preview.srcdoc", async ({ boardId, nodeId, expectedRevision }) => {
+      if (shuttingDown) {
+        throw new Error("Design Canvas worker is shutting down");
+      }
       const managed = boardManager.resolveBoard(boardId);
       const node = managed.store.getNode(nodeId);
       if (!node || node.type !== "web-preview" || node.source.kind !== "html") {
         throw new Error("Inline HTML web preview node not found");
       }
-      return {
-        html: managed.store.renderInlineSrcDocHtml(node),
-        revision: node.revision
+      if (expectedRevision !== void 0 && node.revision !== expectedRevision) {
+        throw new Error(`PREVIEW_REVISION_MISMATCH: expected rev ${expectedRevision}, got ${node.revision}`);
+      }
+      const baseRendered = managed.store.renderPreviewHtmlWithStats(node, {
+        maxTotalInlinedBytes: 0
+      });
+      const baseResult = {
+        html: baseRendered.html,
+        revision: node.revision,
+        totalBytes: baseRendered.totalBytes,
+        omittedAssets: baseRendered.omittedAssets
       };
+      const baseIpcBytes = Buffer.byteLength(JSON.stringify(baseResult), "utf-8");
+      if (baseRendered.totalBytes > MAX_SRCDOC_RESPONSE_BYTES || baseIpcBytes > MAX_SRCDOC_IPC_BYTES) {
+        throw new Error(
+          `Inline HTML preview exceeds maximum RPC payload size (${MAX_SRCDOC_IPC_BYTES} bytes).`
+        );
+      }
+      let inlinedBudget = Math.max(
+        0,
+        Math.min(MAX_SRCDOC_RESPONSE_BYTES - baseRendered.totalBytes, MAX_SRCDOC_IPC_BYTES - baseIpcBytes)
+      );
+      let rendered = managed.store.renderPreviewHtmlWithStats(node, {
+        maxTotalInlinedBytes: inlinedBudget
+      });
+      let result = {
+        html: rendered.html,
+        revision: node.revision,
+        totalBytes: rendered.totalBytes,
+        omittedAssets: rendered.omittedAssets
+      };
+      let ipcBytes = Buffer.byteLength(JSON.stringify(result), "utf-8");
+      while (ipcBytes > MAX_SRCDOC_IPC_BYTES && inlinedBudget > 0) {
+        const overflow = ipcBytes - MAX_SRCDOC_IPC_BYTES;
+        inlinedBudget = Math.max(
+          0,
+          Math.min(Math.floor(inlinedBudget * 0.75), inlinedBudget - overflow - 4096)
+        );
+        rendered = managed.store.renderPreviewHtmlWithStats(node, {
+          maxTotalInlinedBytes: inlinedBudget
+        });
+        result = {
+          html: rendered.html,
+          revision: node.revision,
+          totalBytes: rendered.totalBytes,
+          omittedAssets: rendered.omittedAssets
+        };
+        ipcBytes = Buffer.byteLength(JSON.stringify(result), "utf-8");
+      }
+      if (ipcBytes > MAX_SRCDOC_IPC_BYTES) {
+        return baseResult;
+      }
+      return result;
     })
   );
+  const pruneTransferCache = () => {
+    const now = Date.now();
+    for (const [id, entry] of transferCache.entries()) {
+      if (entry.expiresAt <= now) {
+        transferCache.delete(id);
+      }
+    }
+    while (transferCache.size > MAX_TRANSFER_CACHE_ENTRIES) {
+      const oldestKey = transferCache.keys().next().value;
+      if (oldestKey === void 0) break;
+      transferCache.delete(oldestKey);
+    }
+  };
   disposables.push(
     orca.panels.handle("canvas.asset.read", async (input) => {
+      if (shuttingDown) {
+        throw new Error("Design Canvas worker is shutting down");
+      }
       const managed = boardManager.resolveBoard(input.boardId);
       const { store, snapshotCache } = managed;
-      let buffer;
-      let mimeType = "application/octet-stream";
+      const chunkSize = Math.max(64e3, Math.min(5e5, input.chunkSize ?? DEFAULT_ASSET_CHUNK_BYTES));
       if (input.kind === "asset") {
-        const safeName = path9.basename(input.ref.split("?")[0]);
-        let diskPath = path9.join(store.assetsDir, safeName);
-        if (!fs11.existsSync(diskPath)) {
-          for (const b of boardManager.listBoards()) {
-            const cand = path9.join(boardManager.getOrLoadBoard(b.id).store.assetsDir, safeName);
-            if (fs11.existsSync(cand)) {
-              diskPath = cand;
-              break;
-            }
+        const safeName = path11.basename(input.ref.split("?")[0]);
+        let opened;
+        try {
+          opened = store.openContainedAssetFd(safeName);
+        } catch (err) {
+          const code = err?.code;
+          if (code === "ENOENT") {
+            throw new Error(`Asset not found: ${safeName}`);
           }
+          throw err;
         }
-        if (!fs11.existsSync(diskPath)) {
-          throw new Error(`Asset not found: ${safeName}`);
-        }
-        buffer = fs11.readFileSync(diskPath);
-        mimeType = guessMimeFromExt(diskPath);
-      } else if (input.kind === "snapshot") {
-        const node = store.getNode(input.ref);
-        if (!node || node.type !== "web-preview") {
-          throw new Error("Web preview node not found");
-        }
-        const targetUrl = node.source.kind === "url" ? node.source.url : `http://127.0.0.1:${serverPort}/previews/${encodeURIComponent(node.id)}?rev=${node.revision}&board=${encodeURIComponent(managed.id)}`;
-        const shot = await snapshotCache.getOrBakeSnapshot({
-          node,
-          targetUrl,
-          forceRefresh: Boolean(input.refresh)
-        });
-        buffer = shot.buffer;
-        mimeType = "image/png";
-      } else {
-        const node = store.getNode(input.ref);
-        if (!node || node.type !== "image" && node.type !== "video" && node.type !== "web-preview") {
-          throw new Error("Visual node not found");
-        }
-        const includePins = input.pins !== false;
-        if (node.type === "image") {
-          const res = await renderAnnotatedImage({
-            diskPath: store.getAssetDiskPath(node),
-            node,
-            threads: store.getThreadsForNode(node.id),
-            includePins
-          });
-          buffer = res.buffer;
-          mimeType = res.mimeType;
-        } else if (node.type === "video") {
-          let frameBuf = null;
-          if (typeof input.timestamp === "number" && input.timestamp >= 0) {
-            frameBuf = await extractVideoFrameBuffer(store.getAssetDiskPath(node), input.timestamp);
+        const { fd, diskPath, stat, fileKey } = opened;
+        try {
+          const totalBytes2 = stat.size;
+          const totalChunks2 = Math.max(1, Math.ceil(totalBytes2 / chunkSize));
+          const chunkIndex2 = Math.max(0, Math.min(totalChunks2 - 1, input.chunkIndex ?? 0));
+          const offset = chunkIndex2 * chunkSize;
+          const readLen = Math.max(0, Math.min(chunkSize, totalBytes2 - offset));
+          const sliceBuf = Buffer.allocUnsafe(readLen);
+          let bytesRead = 0;
+          if (readLen > 0) {
+            bytesRead = fs10.readSync(fd, sliceBuf, 0, readLen, offset);
           }
-          if (!frameBuf) {
-            const posterPath = store.getPosterDiskPath(node);
-            if (posterPath && fs11.existsSync(posterPath)) {
-              frameBuf = fs11.readFileSync(posterPath);
-            } else {
-              frameBuf = await extractVideoFrameBuffer(store.getAssetDiskPath(node), 0);
-            }
+          return {
+            mimeType: guessMimeFromExt(diskPath),
+            totalBytes: totalBytes2,
+            chunkIndex: chunkIndex2,
+            totalChunks: totalChunks2,
+            base64: sliceBuf.subarray(0, bytesRead).toString("base64"),
+            docVersion: store.getCanvas().currentVersion,
+            fileKey
+          };
+        } finally {
+          fs10.closeSync(fd);
+        }
+      }
+      pruneTransferCache();
+      let cached2;
+      if (input.transferId) {
+        const existing = transferCache.get(input.transferId);
+        if (existing && existing.expiresAt > Date.now() && existing.boardId === managed.id && existing.kind === input.kind && existing.ref === input.ref) {
+          cached2 = existing;
+        } else if ((input.chunkIndex ?? 0) > 0) {
+          return {
+            expired: true,
+            mimeType: "",
+            totalBytes: 0,
+            chunkIndex: input.chunkIndex ?? 0,
+            totalChunks: 0,
+            base64: ""
+          };
+        }
+      }
+      if (!cached2) {
+        let buffer;
+        let mimeType = "image/png";
+        const docVersion = store.getCanvas().currentVersion;
+        if (input.kind === "snapshot") {
+          const node = store.getNode(input.ref);
+          if (!node || node.type !== "web-preview") {
+            throw new Error("Web preview node not found");
           }
-          if (!frameBuf) throw new Error("Video frame preview unavailable");
-          const res = await renderAnnotatedBuffer({
-            rawBuffer: frameBuf,
-            nodeId: node.id,
-            fallbackWidth: node.naturalWidth,
-            fallbackHeight: node.naturalHeight,
-            fallbackMimeType: "image/png",
-            threads: store.getThreadsForNode(node.id),
-            includePins
-          });
-          buffer = res.buffer;
-          mimeType = res.mimeType;
-        } else {
-          const targetUrl = node.source.kind === "url" ? node.source.url : `http://127.0.0.1:${serverPort}/previews/${encodeURIComponent(node.id)}?rev=${node.revision}&board=${encodeURIComponent(managed.id)}`;
+          const targetUrl = node.source.kind === "url" ? node.source.url : buildInternalPreviewUrl(node.id, node.revision, managed.id);
           const shot = await snapshotCache.getOrBakeSnapshot({
             node,
             targetUrl,
             forceRefresh: Boolean(input.refresh)
           });
-          const res = await renderAnnotatedBuffer({
-            rawBuffer: shot.buffer,
-            nodeId: node.id,
-            fallbackWidth: shot.width,
-            fallbackHeight: shot.height,
-            fallbackMimeType: "image/png",
-            threads: store.getThreadsForNode(node.id),
-            includePins
-          });
-          buffer = res.buffer;
-          mimeType = res.mimeType;
+          buffer = shot.buffer;
+          mimeType = "image/png";
+        } else {
+          const node = store.getNode(input.ref);
+          if (!node || node.type !== "image" && node.type !== "video" && node.type !== "web-preview") {
+            throw new Error("Visual node not found");
+          }
+          const includePins = input.pins !== false;
+          if (node.type === "image") {
+            const rawBuffer = readContainedAssetBuffer(store, node.assetUrl);
+            const res = await renderAnnotatedBuffer({
+              rawBuffer,
+              nodeId: node.id,
+              fallbackWidth: node.naturalWidth,
+              fallbackHeight: node.naturalHeight,
+              fallbackMimeType: node.mimeType,
+              threads: store.getThreadsForNode(node.id),
+              includePins,
+              crop: node.crop ?? null
+            });
+            buffer = res.buffer;
+            mimeType = res.mimeType;
+          } else if (node.type === "video") {
+            let frameBuf = null;
+            if (typeof input.timestamp === "number" && input.timestamp >= 0) {
+              frameBuf = await store.extractContainedVideoFrame(node, input.timestamp);
+            }
+            if (!frameBuf) {
+              if (node.posterUrl) {
+                try {
+                  frameBuf = readContainedAssetBuffer(store, node.posterUrl);
+                } catch {
+                  frameBuf = null;
+                }
+              }
+              if (!frameBuf) {
+                frameBuf = await store.extractContainedVideoFrame(node, 0);
+              }
+            }
+            if (!frameBuf) throw new Error("Video frame preview unavailable");
+            const res = await renderAnnotatedBuffer({
+              rawBuffer: frameBuf,
+              nodeId: node.id,
+              fallbackWidth: node.naturalWidth,
+              fallbackHeight: node.naturalHeight,
+              fallbackMimeType: "image/png",
+              threads: store.getThreadsForNode(node.id),
+              includePins
+            });
+            buffer = res.buffer;
+            mimeType = res.mimeType;
+          } else {
+            const targetUrl = node.source.kind === "url" ? node.source.url : buildInternalPreviewUrl(node.id, node.revision, managed.id);
+            const shot = await snapshotCache.getOrBakeSnapshot({
+              node,
+              targetUrl,
+              forceRefresh: Boolean(input.refresh)
+            });
+            const res = await renderAnnotatedBuffer({
+              rawBuffer: shot.buffer,
+              nodeId: node.id,
+              fallbackWidth: shot.width,
+              fallbackHeight: shot.height,
+              fallbackMimeType: "image/png",
+              threads: store.getThreadsForNode(node.id),
+              includePins
+            });
+            buffer = res.buffer;
+            mimeType = res.mimeType;
+          }
         }
+        const transferId = nanoid(12);
+        cached2 = {
+          id: transferId,
+          boardId: managed.id,
+          kind: input.kind,
+          ref: input.ref,
+          mimeType,
+          docVersion,
+          buffer,
+          expiresAt: Date.now() + TRANSFER_CACHE_TTL_MS
+        };
+        transferCache.set(transferId, cached2);
+        pruneTransferCache();
       }
-      const chunkSize = Math.max(64e3, Math.min(5e5, input.chunkSize ?? DEFAULT_ASSET_CHUNK_BYTES));
-      const totalBytes = buffer.length;
+      const totalBytes = cached2.buffer.length;
       const totalChunks = Math.max(1, Math.ceil(totalBytes / chunkSize));
       const chunkIndex = Math.max(0, Math.min(totalChunks - 1, input.chunkIndex ?? 0));
       const start = chunkIndex * chunkSize;
-      const slice = buffer.subarray(start, Math.min(totalBytes, start + chunkSize));
+      const slice = cached2.buffer.subarray(start, Math.min(totalBytes, start + chunkSize));
       return {
-        mimeType,
+        mimeType: cached2.mimeType,
         totalBytes,
         chunkIndex,
         totalChunks,
-        base64: slice.toString("base64")
+        base64: slice.toString("base64"),
+        transferId: cached2.id,
+        docVersion: cached2.docVersion
       };
     })
   );
   disposables.push(
     orca.panels.handle("canvas.upload.start", async (input) => {
+      if (shuttingDown) {
+        throw new Error("Design Canvas worker is shutting down");
+      }
+      if (pendingUploads.size >= MAX_CONCURRENT_UPLOADS) {
+        throw new Error(`Too many concurrent uploads (max ${MAX_CONCURRENT_UPLOADS}).`);
+      }
+      const managed = boardManager.resolveBoard(input.boardId);
+      const clientKey = resolveClientKey(input.clientId, managed.id);
+      if (readOnlyClients.has(clientKey)) {
+        throw new Error("This canvas attachment is read-only");
+      }
+      const isVideo = isVideoMimeOrExt(input.mimeType, input.filename);
+      const maxAllowedBytes = isVideo ? MAX_VIDEO_UPLOAD_BYTES : MAX_IMAGE_UPLOAD_BYTES;
+      if (!Number.isFinite(input.totalBytes) || !Number.isInteger(input.totalBytes) || input.totalBytes <= 0 || input.totalBytes > maxAllowedBytes) {
+        throw new Error(
+          `Upload size (${input.totalBytes} bytes) exceeds the ${Math.round(maxAllowedBytes / (1024 * 1024))} MiB limit for ${isVideo ? "videos" : "images"}.`
+        );
+      }
+      if (!Number.isFinite(input.totalChunks) || !Number.isInteger(input.totalChunks) || input.totalChunks < 1 || input.totalChunks > MAX_UPLOAD_CHUNKS) {
+        throw new Error(`Invalid upload chunk count (must be 1..${MAX_UPLOAD_CHUNKS}).`);
+      }
       const uploadId = nanoid(12);
-      const tempDir = fs11.mkdtempSync(path9.join(os4.tmpdir(), "dc-upload-"));
+      const tempDir = fs10.mkdtempSync(path11.join(os5.tmpdir(), "dc-upload-"));
       pendingUploads.set(uploadId, {
         id: uploadId,
+        boardId: managed.id,
+        clientKey,
+        storeRef: managed.store,
         input,
         tempDir,
-        chunks: new Array(Math.max(1, input.totalChunks)).fill(null),
+        maxAllowedBytes,
+        chunkSizes: new Array(input.totalChunks).fill(null),
+        receivedBytes: 0,
         receivedCount: 0,
-        createdAt: Date.now()
+        createdAt: Date.now(),
+        finalizing: false,
+        cancelled: false
       });
       return { uploadId };
     })
   );
   disposables.push(
     orca.panels.handle("canvas.upload.chunk", async ({ uploadId, index, base64: base642 }) => {
+      if (shuttingDown) {
+        throw new Error("Design Canvas worker is shutting down");
+      }
       const up = pendingUploads.get(uploadId);
-      if (!up) throw new Error("Upload session expired or not found");
-      if (index < 0 || index >= up.chunks.length) throw new Error("Invalid chunk index");
-      if (up.chunks[index] === null) up.receivedCount++;
-      up.chunks[index] = base642;
+      if (!up || up.cancelled) throw new Error("Upload session expired or not found");
+      if (up.finalizing) throw new Error("Upload is already finalizing");
+      if (!Number.isInteger(index) || index < 0 || index >= up.chunkSizes.length) {
+        throw new Error("Invalid chunk index");
+      }
+      const maxEncodedLen = Math.ceil(MAX_UPLOAD_CHUNK_BYTES * 4 / 3) + 8;
+      if (typeof base642 !== "string" || base642.length > maxEncodedLen) {
+        throw new Error(`Upload chunk exceeds maximum chunk size (${Math.round(MAX_UPLOAD_CHUNK_BYTES / (1024 * 1024))} MiB).`);
+      }
+      const decoded = Buffer.from(base642, "base64");
+      if (decoded.length > MAX_UPLOAD_CHUNK_BYTES) {
+        throw new Error(`Upload chunk exceeds maximum chunk size (${Math.round(MAX_UPLOAD_CHUNK_BYTES / (1024 * 1024))} MiB).`);
+      }
+      const prevSize = up.chunkSizes[index] ?? 0;
+      const nextReceivedBytes = up.receivedBytes - prevSize + decoded.length;
+      if (nextReceivedBytes > up.input.totalBytes || nextReceivedBytes > up.maxAllowedBytes) {
+        throw new Error("Upload exceeds declared or maximum byte limit.");
+      }
+      const chunkPath = path11.join(up.tempDir, `chunk-${String(index).padStart(5, "0")}.bin`);
+      fs10.writeFileSync(chunkPath, decoded);
+      if (up.chunkSizes[index] === null) up.receivedCount++;
+      up.chunkSizes[index] = decoded.length;
+      up.receivedBytes = nextReceivedBytes;
+      return { ok: true };
+    })
+  );
+  disposables.push(
+    orca.panels.handle("canvas.upload.cancel", async ({ uploadId }) => {
+      if (shuttingDown) {
+        throw new Error("Design Canvas worker is shutting down");
+      }
+      const up = pendingUploads.get(uploadId);
+      if (up) {
+        up.cancelled = true;
+        if (!up.finalizing) {
+          pendingUploads.delete(uploadId);
+          try {
+            fs10.rmSync(up.tempDir, { recursive: true, force: true });
+          } catch {
+          }
+        }
+      }
       return { ok: true };
     })
   );
   disposables.push(
     orca.panels.handle("canvas.upload.finish", async ({ uploadId }) => {
+      if (shuttingDown) {
+        throw new Error("Design Canvas worker is shutting down");
+      }
       const up = pendingUploads.get(uploadId);
-      if (!up) throw new Error("Upload session expired or not found");
-      pendingUploads.delete(uploadId);
-      try {
-        const buffers = up.chunks.map((c, idx) => {
-          if (c === null) throw new Error(`Missing upload chunk ${idx}`);
-          return Buffer.from(c, "base64");
-        });
-        const fullBuffer = Buffer.concat(buffers);
-        const managed = boardManager.resolveBoard(up.input.boardId);
-        const isVideo = isVideoMimeOrExt(up.input.mimeType, up.input.filename);
-        if (isVideo) {
-          const tempFile = path9.join(up.tempDir, path9.basename(up.input.filename || "upload.mp4"));
-          fs11.writeFileSync(tempFile, fullBuffer);
-          const node2 = await managed.store.addVideoNodeFromFile({
-            sourceFilePath: tempFile,
-            filename: up.input.filename || "uploaded-video.mp4",
+      if (!up || up.cancelled) throw new Error("Upload session expired or not found");
+      if (up.finalizing) throw new Error("Upload is already finalizing");
+      up.finalizing = true;
+      const finalizationJob = (async () => {
+        try {
+          for (let idx = 0; idx < up.chunkSizes.length; idx++) {
+            if (up.chunkSizes[idx] === null) {
+              throw new Error(`Missing upload chunk ${idx}`);
+            }
+          }
+          if (up.receivedBytes !== up.input.totalBytes) {
+            throw new Error(
+              `Upload byte count mismatch: expected ${up.input.totalBytes} bytes, received ${up.receivedBytes} bytes.`
+            );
+          }
+          if (shuttingDown || up.cancelled) {
+            throw new Error("Upload cancelled or worker shutting down");
+          }
+          const managed = boardManager.findBoard(up.boardId);
+          if (!managed || managed.store !== up.storeRef || managed.store.isDisposed()) {
+            throw new Error("Target board was deleted or replaced during upload");
+          }
+          if (readOnlyClients.has(up.clientKey)) {
+            throw new Error("This canvas attachment is read-only");
+          }
+          const isVideo = isVideoMimeOrExt(up.input.mimeType, up.input.filename);
+          const safeFilename = path11.basename(up.input.filename || (isVideo ? "upload.mp4" : "pasted-image.png"));
+          const assembledPath = path11.join(up.tempDir, `assembled-${safeFilename}`);
+          let writtenBytes = 0;
+          const outFd = fs10.openSync(assembledPath, "w");
+          try {
+            for (let idx = 0; idx < up.chunkSizes.length; idx++) {
+              const chunkPath = path11.join(up.tempDir, `chunk-${String(idx).padStart(5, "0")}.bin`);
+              const chunkBuf = fs10.readFileSync(chunkPath);
+              fs10.writeSync(outFd, chunkBuf);
+              writtenBytes += chunkBuf.length;
+              try {
+                fs10.rmSync(chunkPath, { force: true });
+              } catch {
+              }
+            }
+          } finally {
+            fs10.closeSync(outFd);
+          }
+          if (writtenBytes !== up.input.totalBytes) {
+            throw new Error(
+              `Assembled upload size mismatch: expected ${up.input.totalBytes} bytes, wrote ${writtenBytes} bytes.`
+            );
+          }
+          if (shuttingDown || up.cancelled || managed.store.isDisposed()) {
+            throw new Error("Upload aborted before commit");
+          }
+          if (managed.record.filePath) {
+            boardManager.assertBackingFileClean(managed.id);
+          }
+          if (isVideo) {
+            const videoInput = {
+              sourceFilePath: assembledPath,
+              filename: up.input.filename || "uploaded-video.mp4",
+              mimeType: up.input.mimeType,
+              title: up.input.title,
+              description: up.input.description ?? "",
+              x: up.input.x,
+              y: up.input.y,
+              createdBy: "human",
+              isCancelled: () => Boolean(shuttingDown || up.cancelled)
+            };
+            const node2 = await managed.store.addVideoNodeFromFile(videoInput);
+            if (shuttingDown || up.cancelled) {
+              try {
+                if (!managed.store.isDisposed()) {
+                  managed.store.deleteNode(node2.id);
+                }
+              } catch {
+              }
+              throw new Error("Upload cancelled during video finalization");
+            }
+            if (managed.record.filePath) {
+              const writeErr = boardManager.getFileWriteError(managed.id);
+              if (writeErr) throw new Error(writeErr);
+            }
+            return node2;
+          }
+          const fullBuffer = fs10.readFileSync(assembledPath);
+          if (shuttingDown || up.cancelled || managed.store.isDisposed()) {
+            throw new Error("Upload aborted before commit");
+          }
+          const imageInput = {
+            buffer: fullBuffer,
+            filename: up.input.filename || "pasted-image.png",
             mimeType: up.input.mimeType,
             title: up.input.title,
             description: up.input.description ?? "",
             x: up.input.x,
             y: up.input.y,
-            createdBy: "human"
-          });
-          return node2;
+            createdBy: "human",
+            isCancelled: () => Boolean(shuttingDown || up.cancelled)
+          };
+          const node = await managed.store.addImageNodeFromBuffer(imageInput);
+          if (managed.record.filePath) {
+            const writeErr = boardManager.getFileWriteError(managed.id);
+            if (writeErr) throw new Error(writeErr);
+          }
+          return node;
+        } finally {
+          pendingUploads.delete(uploadId);
+          try {
+            fs10.rmSync(up.tempDir, { recursive: true, force: true });
+          } catch {
+          }
         }
-        const node = await managed.store.addImageNodeFromBuffer({
-          buffer: fullBuffer,
-          filename: up.input.filename || "pasted-image.png",
-          mimeType: up.input.mimeType,
-          title: up.input.title,
-          description: up.input.description ?? "",
-          x: up.input.x,
-          y: up.input.y,
-          createdBy: "human"
-        });
-        return node;
+      })();
+      activeFinalizations.add(finalizationJob);
+      try {
+        return await finalizationJob;
       } finally {
-        fs11.rmSync(up.tempDir, { recursive: true, force: true });
+        activeFinalizations.delete(finalizationJob);
       }
     })
   );
   cleanupTimer = setInterval(() => {
+    if (shuttingDown) return;
     const cutoff = Date.now() - UPLOAD_TTL_MS;
     for (const [id, up] of pendingUploads.entries()) {
-      if (up.createdAt < cutoff) {
+      if (!up.finalizing && up.createdAt < cutoff) {
         pendingUploads.delete(id);
-        fs11.rmSync(up.tempDir, { recursive: true, force: true });
+        try {
+          fs10.rmSync(up.tempDir, { recursive: true, force: true });
+        } catch {
+        }
       }
     }
+    pruneTransferCache();
+    prunePendingLaunchOverrides();
   }, 6e4);
   cleanupTimer.unref();
   activeShutdown = async () => {
-    if (statusFlashTimer) clearTimeout(statusFlashTimer);
-    if (cleanupTimer) clearInterval(cleanupTimer);
-    unsubBoardChange();
-    unsubBoardActivity();
-    unsubBoardHistory();
-    unsubRegistry();
-    for (const d of disposables) {
+    shuttingDown = true;
+    for (const up of pendingUploads.values()) {
+      up.cancelled = true;
+    }
+    try {
       try {
-        d.dispose();
+        if (statusFlashTimer) {
+          clearTimeout(statusFlashTimer);
+          statusFlashTimer = null;
+        }
       } catch {
       }
-    }
-    for (const up of pendingUploads.values()) {
-      fs11.rmSync(up.tempDir, { recursive: true, force: true });
-    }
-    pendingUploads.clear();
-    if (appInstance) {
-      await appInstance.close();
-      appInstance = null;
+      try {
+        if (cleanupTimer) {
+          clearInterval(cleanupTimer);
+          cleanupTimer = null;
+        }
+      } catch {
+      }
+      for (const unsub of [
+        unsubBoardChange,
+        unsubFileWriteError,
+        unsubBoardActivity,
+        unsubBoardHistory,
+        unsubRegistry
+      ]) {
+        try {
+          unsub();
+        } catch {
+        }
+      }
+      for (const d of disposables) {
+        try {
+          d.dispose();
+        } catch {
+        }
+      }
+      try {
+        await boardManager.drainAllCaches(SHUTDOWN_DRAIN_TIMEOUT_MS);
+      } catch {
+      }
+      if (activeFinalizations.size > 0) {
+        await Promise.race([
+          Promise.allSettled(Array.from(activeFinalizations)),
+          new Promise((resolve) => setTimeout(resolve, SHUTDOWN_DRAIN_TIMEOUT_MS))
+        ]);
+      }
+      for (const up of pendingUploads.values()) {
+        try {
+          fs10.rmSync(up.tempDir, { recursive: true, force: true });
+        } catch {
+        }
+      }
+      pendingUploads.clear();
+      activeFinalizations.clear();
+      transferCache.clear();
+      pendingLaunchOverrides.length = 0;
+      terminalScopeBindings.clear();
+      readOnlyClients.clear();
+      lastNotificationAt.clear();
+      seenActivityEventIds.clear();
+      inFlightNotifications.clear();
+    } finally {
+      if (appInstance) {
+        const closing = appInstance;
+        appInstance = null;
+        try {
+          await closing.close();
+        } catch {
+        }
+      }
     }
   };
 }
