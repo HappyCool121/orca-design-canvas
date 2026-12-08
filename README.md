@@ -23,7 +23,7 @@ orca plugin update HappyCool121.design-canvas
 - **Auto-Wired MCP Server** — Registers `design-canvas` (`http://127.0.0.1:4310/mcp`) automatically for launched agents and injects `DESIGN_CANVAS_BOARD` / `DESIGN_CANVAS_URL` via `agent.launch.before`.
 - **Spatial Media & Live Previews** — Drop/paste images (with non-destructive cropping), videos (with timestamped comment pins), sticky notes, inline HTML/CSS prototypes, and live website previews.
   - Turn on **Settings → Browser → Agent Browser Use** in Orca for 1-click Live Browser tabs with unrestricted interactive `http://localhost:*` previews.
-- **Smart Grouping & Card Stacking** — Group related items (`G` / `⌘G`), attach shared Group Context for agents, collapse groups to reclaim GPU/DOM budget, or resize a group smaller to smoothly tile its cards into an interactive displaced stack.
+- **Smart Grouping & Card Stacking** — Group related items (`G` / `⌘G`), drag cards freely in or out of groups (or directly between groups), attach shared Group Context for agents, collapse groups to reclaim GPU/DOM budget, or resize a group smaller to smoothly tile its cards into an interactive displaced stack.
 - **Focus Sessions & Agent Sandboxing** — Spotlight items (`F`), lock write scopes (`Open`, `Write-Scoped`, `Isolated`, `Exclusive Write-Lock`), and launch or message Orca agents scoped directly to a focus collection.
 
 ## Quick Shortcuts
