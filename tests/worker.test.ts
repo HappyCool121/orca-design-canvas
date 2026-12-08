@@ -1,4 +1,7 @@
+import crypto from "node:crypto";
 import fs from "node:fs";
+import http from "node:http";
+import type net from "node:net";
 import os from "node:os";
 import path from "node:path";
 import { assert, mockHost, mountWorker, test } from "orca/testing";
@@ -1038,5 +1041,248 @@ console.log(JSON.stringify({ ok: false, error: { code: "failed", message: "unkno
     else process.env.DESIGN_CANVAS_URL = prevUrl;
     if (prevCli === undefined) delete process.env.ORCA_CLI_COMMAND;
     else process.env.ORCA_CLI_COMMAND = prevCli;
+  }
+});
+
+function encodeWsTextFrame(text: string): Buffer {
+  const payload = Buffer.from(text, "utf-8");
+  if (payload.length < 126) {
+    return Buffer.concat([Buffer.from([0x81, payload.length]), payload]);
+  }
+  const header = Buffer.alloc(4);
+  header[0] = 0x81;
+  header[1] = 126;
+  header.writeUInt16BE(payload.length, 2);
+  return Buffer.concat([header, payload]);
+}
+
+async function waitForCondition(predicate: () => boolean, timeoutMs = 15_000): Promise<void> {
+  const start = Date.now();
+  while (Date.now() - start < timeoutMs) {
+    if (predicate()) return;
+    await new Promise((r) => setTimeout(r, 40));
+  }
+  throw new Error(`Timed out after ${timeoutMs}ms waiting for condition`);
+}
+
+test("R4: worker opens shared MUR WebSocket watcher on Custom Editor attach, rebakes on manifest/assets-changed, and cleans up on detach/shutdown", async () => {
+  const prevDataDir = process.env.CANVAS_DATA_DIR;
+  const prevSkipProbe = process.env.ORCA_PLUGIN_SKIP_CLI_PROBE;
+  const prevBoard = process.env.DESIGN_CANVAS_BOARD;
+  const prevUrl = process.env.DESIGN_CANVAS_URL;
+  const tempRoot = fs.mkdtempSync(path.join(os.tmpdir(), "dc-plugin-mur-watcher-"));
+  process.env.CANVAS_DATA_DIR = tempRoot;
+  process.env.ORCA_PLUGIN_SKIP_CLI_PROBE = "1";
+  delete process.env.DESIGN_CANVAS_BOARD;
+  delete process.env.DESIGN_CANVAS_URL;
+
+  const wsConnections: Array<{ socket: net.Socket; origin: string | undefined; url: string | undefined; closed: boolean }> = [];
+  let embedHttpHits = 0;
+
+  const mockMurServer = http.createServer((req, res) => {
+    if (req.url?.startsWith("/embed")) {
+      embedHttpHits += 1;
+      res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
+      res.end("<!doctype html><html><body style='background:#0f172a;color:#fff'><h1>MUR Screen</h1></body></html>");
+      return;
+    }
+    res.writeHead(404);
+    res.end("Not found");
+  });
+
+  mockMurServer.on("upgrade", (req, socket) => {
+    const key = req.headers["sec-websocket-key"];
+    if (!key || typeof key !== "string") {
+      socket.destroy();
+      return;
+    }
+    const accept = crypto
+      .createHash("sha1")
+      .update(`${key}258EAFA5-E914-47DA-95CA-C5AB0DC85B11`)
+      .digest("base64");
+    socket.write(
+      [
+        "HTTP/1.1 101 Switching Protocols",
+        "Upgrade: websocket",
+        "Connection: Upgrade",
+        `Sec-WebSocket-Accept: ${accept}`,
+        "",
+        "",
+      ].join("\r\n"),
+    );
+    const conn = {
+      socket,
+      origin: typeof req.headers.origin === "string" ? req.headers.origin : undefined,
+      url: req.url,
+      closed: false,
+    };
+    wsConnections.push(conn);
+    socket.on("data", (chunk) => {
+      if (chunk.length > 0 && (chunk[0] & 0x0f) === 0x8) {
+        try {
+          socket.end(Buffer.from([0x88, 0x00]));
+        } catch {
+          // Ignore
+        }
+      }
+    });
+    socket.on("close", () => {
+      conn.closed = true;
+    });
+    socket.on("error", () => {
+      conn.closed = true;
+    });
+  });
+
+  await new Promise<void>((resolve) => mockMurServer.listen(0, "127.0.0.1", resolve));
+  const murAddr = mockMurServer.address();
+  const murPort = typeof murAddr === "object" && murAddr ? murAddr.port : 0;
+  assert.ok(murPort > 0);
+  const murOrigin = `http://127.0.0.1:${murPort}`;
+  const murEmbedUrl1 = `${murOrigin}/embed?source=ws&device=iphone16pro&screen=meet&bg=transparent`;
+  const murEmbedUrl2 = `http://localhost:${murPort}/embed?source=ws&device=iphone16pro&screen=ask&bg=transparent`;
+
+  const host = mockHost({
+    settings: { port: 4492, defaultAgent: "claude", injectAgentEnv: false },
+    results: {
+      "workspace.readContext": {
+        workspaceId: "ws-mur",
+        branch: "main",
+        displayName: "mur-test",
+        terminals: [],
+      },
+      "workspace.list": {
+        workspaces: [
+          {
+            id: "ws-mur",
+            kind: "worktree",
+            name: "mur-test",
+            path: tempRoot,
+            branch: "main",
+            hostId: "local",
+          },
+        ],
+        truncated: false,
+      },
+      "agents.list": { agents: [] },
+      "statusBar.update": { ok: true },
+      "notifications.show": { delivered: true },
+    },
+  });
+
+  const worker = await mountWorker(workerMod, { host });
+  try {
+    const summary = (await worker.request("orca.getSummary")) as { activeBoardId: string };
+    const boardId = summary.activeBoardId;
+
+    // Add 2 MUR nodes targeting the same MUR port (127.0.0.1 and localhost) -> should share ONE WS watcher
+    const wp1 = (await worker.request("canvas.rpc", {
+      boardId,
+      action: "createWebPreview",
+      payload: {
+        title: "Meet Slarpy",
+        source: { kind: "url", url: murEmbedUrl1 },
+        viewportPreset: "mobile",
+        viewportWidth: 390,
+        viewportHeight: 844,
+      },
+    })) as { id: string };
+    const wp2 = (await worker.request("canvas.rpc", {
+      boardId,
+      action: "createWebPreview",
+      payload: {
+        title: "Ask Slarpy",
+        source: { kind: "url", url: murEmbedUrl2 },
+        viewportPreset: "mobile",
+        viewportWidth: 390,
+        viewportHeight: 844,
+      },
+    })) as { id: string };
+
+    // Before Custom Editor attaches, no MUR watcher socket should be open
+    assert.equal(wsConnections.length, 0);
+
+    const doc = (await worker.request("canvas.rpc", {
+      boardId,
+      action: "getCanvas",
+    })) as Record<string, unknown>;
+
+    // Attach Custom Editor tab -> opens exactly ONE shared WS watcher to /__mur/ws with Origin: http://127.0.0.1:<port>
+    await worker.request("canvas.attach", {
+      boardId,
+      document: doc,
+      clientId: "editor-mur-tab-1",
+    });
+
+    await waitForCondition(() => wsConnections.length === 1, 5_000);
+    assert.equal(wsConnections.length, 1);
+    assert.equal(wsConnections[0].url, "/__mur/ws");
+    assert.equal(wsConnections[0].origin, murOrigin);
+
+    // Send rapid manifest + assets-changed burst -> debounced into a rebake + canvas:snapshot-updated post
+    wsConnections[0].socket.write(encodeWsTextFrame(JSON.stringify({ type: "manifest" })));
+    wsConnections[0].socket.write(encodeWsTextFrame(JSON.stringify({ type: "assets-changed" })));
+
+    const chromeCandidates = [
+      process.env.CHROME_PATH,
+      "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+      "/Applications/Chromium.app/Contents/MacOS/Chromium",
+      "/usr/bin/google-chrome",
+      "/usr/bin/chromium",
+    ].filter((p): p is string => Boolean(p));
+    const hasChrome = chromeCandidates.some((p) => fs.existsSync(p));
+    if (hasChrome) {
+      await waitForCondition(
+        () => worker.posts.some((p) => p.event === "canvas:snapshot-updated"),
+        20_000,
+      );
+      const snapEvent = worker.posts.find((p) => p.event === "canvas:snapshot-updated") as
+        | { event: string; payload: { boardId: string; nodeIds: string[]; origin?: string } }
+        | undefined;
+      assert.ok(snapEvent);
+      assert.equal(snapEvent.payload.boardId, boardId);
+      assert.equal(snapEvent.payload.origin, murOrigin);
+      assert.ok(snapEvent.payload.nodeIds.includes(wp1.id));
+      assert.ok(snapEvent.payload.nodeIds.includes(wp2.id));
+      assert.ok(embedHttpHits >= 2);
+    }
+
+    // Detach Custom Editor tab -> MUR watcher socket closes cleanly
+    await worker.request("canvas.detach", {
+      boardId,
+      clientId: "editor-mur-tab-1",
+    });
+    await waitForCondition(() => wsConnections[0].closed, 5_000);
+    assert.equal(wsConnections[0].closed, true);
+
+    // Re-attach and verify worker deactivate() cleanly closes active MUR watcher socket
+    await worker.request("canvas.attach", {
+      boardId,
+      document: doc,
+      clientId: "editor-mur-tab-2",
+    });
+    await waitForCondition(() => wsConnections.length === 2, 5_000);
+    await worker.deactivate();
+    await waitForCondition(() => wsConnections[1].closed, 5_000);
+    assert.equal(wsConnections[1].closed, true);
+  } finally {
+    await worker.deactivate().catch(() => {});
+    for (const c of wsConnections) {
+      try {
+        c.socket.destroy();
+      } catch {
+        // Ignore
+      }
+    }
+    await new Promise<void>((resolve) => mockMurServer.close(() => resolve()));
+    fs.rmSync(tempRoot, { recursive: true, force: true });
+    if (prevDataDir === undefined) delete process.env.CANVAS_DATA_DIR;
+    else process.env.CANVAS_DATA_DIR = prevDataDir;
+    if (prevSkipProbe === undefined) delete process.env.ORCA_PLUGIN_SKIP_CLI_PROBE;
+    else process.env.ORCA_PLUGIN_SKIP_CLI_PROBE = prevSkipProbe;
+    if (prevBoard === undefined) delete process.env.DESIGN_CANVAS_BOARD;
+    else process.env.DESIGN_CANVAS_BOARD = prevBoard;
+    if (prevUrl === undefined) delete process.env.DESIGN_CANVAS_URL;
+    else process.env.DESIGN_CANVAS_URL = prevUrl;
   }
 });
